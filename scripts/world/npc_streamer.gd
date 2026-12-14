@@ -21,6 +21,7 @@ var active: int = 0
 var asleep: int = 0
 var _timer: float = 0.0
 var _anim_timer: float = 0.0
+var _anim_slot: int = 0
 var _mid: Array[Pedestrian] = []
 
 
@@ -77,12 +78,20 @@ func _viewers() -> Array[Dictionary]:
 
 
 func _process(delta: float) -> void:
+	# MID NPCs animate at mid_anim_hz, but spread over the frames (a slice each frame, every NPC with its own
+	# elapsed time) instead of all in one frame: no frame-time spike 10x a second.
 	_anim_timer += delta
-	if _anim_timer >= 1.0 / config.mid_anim_hz:
-		for npc: Pedestrian in _mid:
+	var n: int = _mid.size()
+	if n > 0:
+		var share: int = mini(n, ceili(float(n) * delta * config.mid_anim_hz) + 1)
+		var now: float = _anim_timer
+		for i: int in share:
+			_anim_slot = (_anim_slot + 1) % n
+			var npc: Pedestrian = _mid[_anim_slot]
 			if is_instance_valid(npc):
-				npc.lod_animate(_anim_timer)
-		_anim_timer = 0.0
+				var last: float = float(npc.get_meta(&"lod_anim_t", now - 1.0 / config.mid_anim_hz))
+				npc.lod_animate(clampf(now - last, 0.0, 0.5))
+				npc.set_meta(&"lod_anim_t", now)
 	_timer -= delta
 	if _timer > 0.0:
 		return

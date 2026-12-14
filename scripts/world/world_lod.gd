@@ -19,6 +19,9 @@ const MEDIUM_RANGE: float = 160.0
 const BUILDING_PART_RANGE: float = 220.0
 const TREE_RANGE: float = 250.0
 const LAMP_RANGE: float = 100.0
+## Furniture / stations inside a building: only drawn near it (seen through windows from up close).
+const INTERIOR_RANGE: float = 45.0
+const INTERIOR_DIRS: Array[String] = ["res://prefabs/interiors/", "res://prefabs/stations/"]
 const LIGHT_FADE_BEGIN: float = 70.0
 const LIGHT_FADE_LENGTH: float = 25.0
 ## Classes whose small parts are part of a facade (window frames, trim): kept further.
@@ -91,6 +94,8 @@ func apply(root: Node) -> void:
 				_add_occluder(n as Node3D)
 		elif n.scene_file_path.contains("street_lamp"):
 			ctx = "lamp"
+		elif ctx in FACADE_CLASSES and _is_interior(n):
+			ctx = "interior"
 		if k in FAR_PROCESS_CLASSES:
 			far_nodes.append(n)
 		_one(n, ctx)
@@ -101,6 +106,7 @@ func apply(root: Node) -> void:
 func _context(n: Node) -> String:
 	var p: Node = n
 	var ctx: String = ""
+	var interior: bool = false
 	while p:
 		var k: String = _class_of(p)
 		if k in SKIP_CLASSES:
@@ -109,8 +115,17 @@ func _context(n: Node) -> String:
 			ctx = k
 		elif ctx == "" and p.scene_file_path.contains("street_lamp"):
 			ctx = "lamp"
+		elif ctx == "" and _is_interior(p):
+			interior = true
 		p = p.get_parent()
-	return ctx
+	return "interior" if interior and ctx in FACADE_CLASSES else ctx
+
+
+static func _is_interior(n: Node) -> bool:
+	for d: String in INTERIOR_DIRS:
+		if n.scene_file_path.begins_with(d):
+			return true
+	return false
 
 
 func _one(n: Node, ctx: String) -> void:
@@ -127,7 +142,10 @@ func _one(n: Node, ctx: String) -> void:
 			shadow_lights.append(light)
 		return
 	var g := n as GeometryInstance3D
-	if g == null or g.visibility_range_end > 0.0 or g is MultiMeshInstance3D and ctx == "":
+	if g == null:
+		return
+	_flat_no_shadow(g)
+	if g.visibility_range_end > 0.0 or g is MultiMeshInstance3D and ctx == "":
 		return
 	var vi := g as VisualInstance3D
 	var box: AABB = vi.get_aabb()
@@ -138,6 +156,8 @@ func _one(n: Node, ctx: String) -> void:
 		end = TREE_RANGE
 	elif ctx == "lamp":
 		end = LAMP_RANGE
+	elif ctx == "interior":
+		end = INTERIOR_RANGE
 	elif ctx in FACADE_CLASSES:
 		end = BUILDING_PART_RANGE if size < MEDIUM else 0.0
 	elif size < SMALL:
@@ -151,6 +171,26 @@ func _one(n: Node, ctx: String) -> void:
 		done += 1
 	if size < TINY and ctx != "lamp":
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Perf (detail round): flat wide pieces on the ground (road tiles, paving, kerbs, water) cast no shadow: nothing to see,
+## but each one is drawn again in every sun shadow cascade. They still receive shadows.
+const FLAT_HEIGHT: float = 0.35
+const FLAT_WIDTH: float = 1.5
+var flat_off: int = 0
+
+
+func _flat_no_shadow(g: GeometryInstance3D) -> void:
+	if g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or g is Label3D or g is SpriteBase3D:
+		return
+	var box: AABB = (g as VisualInstance3D).get_aabb()
+	if box.size == Vector3.ZERO:
+		return
+	var wb: AABB = g.global_transform * box
+	# Only on the ground: a flat roof, awning or upper floor slab must keep its shadow (else sun falls inside).
+	if wb.size.y < FLAT_HEIGHT and maxf(wb.size.x, wb.size.z) > FLAT_WIDTH and wb.position.y < 0.6 and wb.position.y > -2.0:
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		flat_off += 1
 
 
 func _process(delta: float) -> void:

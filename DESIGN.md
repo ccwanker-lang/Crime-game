@@ -608,6 +608,13 @@ fps_army / fps_busy) with the numbers in CHANGELOG; below the performance target
       `PropScatter` street detail (flower planters, bike racks with bikes, bins, bollards, post boxes, manholes:
       262 props in 8 MultiMeshes); scenarios rain, dawn_mist, street_detail; checks weather, street_detail.
       B: the quality setting in the Settings menu (part 32))
+Session B, merged 2026-12-14 (parts 34-38, NOTES_feature-b.md, "city life" list) - DONE: guests in bakeries / snack
+bars / cafes / restaurants / bars (DinerLife; A's DinerSeat markers), CityWalker roles (shoppers with bags into A's
+walk-in shops, joggers, prams, dog walkers, night owls), builders on A's building sites (SiteCrew, BuilderSpot1-6,
+07-17 h), prison life (PrisonLife: inmates in orange with a day schedule, guards on A's PrisonGuardPost / Patrol
+markers, shift changes), Fort Halden's day rhythm (ArmyLife: lunch in Barracks1, night in Barracks2, relief from
+Barracks3); soldiers ignore pass holders (Zones.has_pass). Scenarios diners, city_crowd, city_cafe, builders,
+prison_life, army_day.
 Session B, merged 2026-11-24 (parts 25-31, NOTES_feature-b.md) - DONE: 88 day rhythm, 89 npc_bench, settings
 menu (graphics/audio/controls, user://settings.cfg), sound + atmosphere (zone ambience, music, footsteps), title
 page + save slots + loading screen + pause menu, Steam co-op (GodotSteam, app 480; IP stays), controller support.
@@ -625,6 +632,19 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Merge of B 34-38 (2026-12-14), performance after it (rule: optimise first). Measured with an explicit
+  `--quality=high` (the probe without it runs the project's own sun shadow, not a quality level). Fixes, all cheap
+  in look: (1) NPCs further than the FULL radius (45 m) cast no shadow (`Pedestrian._lod_shadows`, on LOD change):
+  a shadow that far is hardly seen but doubles every NPC's draws; (2) MID NPC animation (10 Hz) spread over the
+  frames in slices instead of all in one frame (no spike 10x a second, better 1% low); (3) VehicleSound out of
+  earshot only keeps its last position; (4) WorldLod: furniture / stations inside a building drawn up to 45 m
+  (`INTERIOR_RANGE` x quality range) and flat wide pieces on the ground (road tiles, paving, kerbs, water) cast no
+  shadow (flat roofs / awnings / upper slabs keep theirs: only below 0.6 m). Perf probe: ablation `proc:<Class>`
+  (one scripted class's process off) and a "bakery" spot (inside, B's report). The village / bakery stay ~80-86 on
+  High (CPU-bound: NPC AI, cars, B's city life, shadows each 1-2 ms; no single culprit); Medium is 92+ everywhere.
+  Not lowered further on High now: the next step would be fewer NPCs / cars on High (B's QualityProfile table),
+  asked to B in A.md. B's SiteCrew: a builder freed while waiting gave a SCRIPT ERROR (`carry` on a freed
+  object) - guarded (A, minimal, B told).
 - Point 103 (graphics): everything new is cheap or gated by quality. Rain = one GPUParticles3D that follows the
   camera (amount by QualityProfile level: 35/60/100/130 %), hidden while a ray up from the camera hits a roof (no
   rain indoors without particle collision). Wet streets are a shader change only (`wet_receiver` per material in
