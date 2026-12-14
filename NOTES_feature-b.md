@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-33 MERGED (A, 2026-11-25): in DESIGN/CHANGELOG/CLAUDE.md.
+Parts 25-33 MERGED (A, 2026-11-25): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 34 (diners), part 35 (city crowd), part 36 (builders), part 37 (prison life), part 38 (army day).
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 
@@ -1475,3 +1475,205 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
   burger geeft +28 health, je ziet de balk stijgen. In de bakkerij ernaast staat ook iemand.
 - `fps_busy` (F9): de drukste plek (stad, middag, extra mensen en auto's) met het F3-overzicht. Settings > Graphics >
   Quality: zet hem op Low/Medium/High en kijk naar de FPS (mensen/verkeer pas na herladen).
+
+
+# Part 34: guests in restaurants, cafes and bars (city life list 2026-11-25, item 2)
+
+## How it works
+- `DinerLife` (scripts/shops/diner_life.gd, node World/DinerLife, made by Zones._on_world on every peer, group
+  net_state). Places = buildings of a food type (ShopTypes: bakery, snack_bar, restaurant, cafe, bar) with a seller.
+  Seats: Marker3D `DinerSeat*` (A's, -Z = table) or else the chairs (dining/plastic chair, stool, armchair...) on the
+  ground floor with a table within 1.7 m. Bars / snack bars also get standing spots at the counter.
+- Host, every second: per place the wanted guests = seats x `busy(type, hour)` x crowd (quality level), only when a
+  player is within 150 m. Bakery 7-18 h, cafes busiest at lunch, restaurants at lunch + dinner, bars 17-02 h
+  (fullest 20-01 h). A guest comes from the street, through the door, sits, gets food + a drink on the table (ProcGoods
+  on the table top, `_dish_rpc` to every peer, late joiners via get_net_state), stays 70-160 s and leaves; standers
+  chat (TALK). When nobody looks (player just arrived, or outside) a guest simply is already sitting there.
+- A gunshot: the guests jump up and run, the table is cleared. Leaving guests disappear out of sight (8 s of walking
+  at the latest).
+- Today on the map: Bakery (2 chairs at its table) and Snack Bar (4 counter spots). A's walk-in cafes / restaurants with
+  DinerSeat markers join by themselves after the merge.
+- After merging main 458049a: A's walk-in city shops join by themselves. One place per SELLER (a tower holds several
+  shops; seats belong to the nearest seller in the same building), A's DinerSeat markers on chairs count once. City
+  shops have no door node: `ShopStaff.entrance(seller)` finds the gap in the glass front with rays (cached) and guests
+  / shoppers walk street -> gap -> inside. No navmesh in the city: `_walk` tries one detour point round the target
+  (tables), a seat that fails twice is only used for "already seated" guests, and `_go_timed` ends every move (an NPC
+  put to sleep by the streamer would never arrive). Now: ShopTower7 cafe (4 seats), ShopTower3 snack bar (counter),
+  Bakery, Snack Bar.
+- Scenarios diners (Bakery, 12:30, 4x faster) and city_cafe (A's walk-in cafe), self-test check diners
+  (`DinerLife.clear_all()` first), flags `--diner-debug`, `--no-diners` (A-B).
+
+## Decisions (what + why)
+- Guests are normal host NPCs (Zones.add_resident): synced like every resident, counted by the NPC streamer's cap,
+  no new network code. Food on the table is the only new sync (small RPC + net_state).
+- No navmesh in the city: guests walk straight lines there and use the navmesh where one exists.
+- Only the ground floor: upstairs chairs are behind stairwells the guests can't reach reliably.
+
+## Measurements (RTX 5060 Ti, 1080p, High)
+- diners (inside the Bakery, 4x speed): 69 FPS with guests, 77 without (`--no-diners`), A-B-A. About 1.5 ms for ~6
+  extra awake NPCs churning at 4x speed. The spot itself is heavy: ~4300 draws through the Bakery windows (village
+  interiors?) - for A: below 90 FPS here even without guests.
+
+# Part 35: a busier city (city life list 2026-11-25, item 3)
+
+## How it works
+- `CityWalker` (scripts/npc/city_walker.gd, prefabs/npc/city_walker.tscn, Pedestrian subclass, spawnable added to
+  NPCSpawner by Zones on every peer). `role` synced at spawn: WALK, SHOPPER, JOGGER, PRAM, DOG; synced `carry`
+  (shopping bags 0-2, hang from the palms) and `inside` (hidden in a shop).
+  - SHOPPER: walks the CityLife sidewalk graph; without bags it now and then (25% per step) goes to a shop within 45 m
+    (`CityWalker.shops()` = every ShopSeller's building + its door), in through the door, 20-60 s inside, out with 1-2
+    coloured bags.
+  - JOGGER: runs (RUN anim, 2.7 m/s). PRAM: pushes a procedural pram, 1.0 m/s. DOG: walks a real `Dog` (Ambience
+    makes it like for the park's dog walkers; Dog.owner_npc is a Pedestrian now).
+  - Joggers, prams, dog walkers and shoppers in a shop don't become customers.
+- `CityLife.role_groups()`: the hours come from the day rhythm config (data/npc/day_rhythm.tres, point 88): shoppers
+  from the morning block till 3 h into the evening (9-19), joggers 06:30-09:30 + 17:30-21:30, prams 09:30-17:30, dog
+  walkers 07-21, night owls 19-01:30. Counts x crowd (quality). Plain walkers 26 -> 18 (8 still at night): by day
+  34 walkers (was 26) + bus stops + benches + offices; at night 14 (8 + 6 night owls) and the bars fill up (part 34).
+- Scenario city_crowd (`--crowd-close` = bags/pram up close for a screenshot), self-test check city_crowd; check zones
+  now counts the expected walkers per hour (`_walkers_at`).
+
+## Decisions (what + why)
+- Roles on one subclass instead of a new system: the residents tick (Zones) keeps spawning, despawning, streaming and
+  customers; a role only changes the step.
+- Bags are visuals from a synced int, not items: no inventory work for NPCs.
+- Shoppers go to the shops ShopStaff knows: A's city shops count as soon as they have a seller.
+
+## Measurements 2026-11-25 (RTX 5060 Ti, 1920x1080, High, vsync off)
+| spot | quality | avg FPS | 1% low | draws |
+|---|---|---|---|---|
+| fps_docks | High | 154 | 60 | 1286 |
+| fps_city | High | 140 | 58 | 1035 |
+| fps_army | High | 156 | 65 | 1208 |
+| fps_busy | High | 126 | 53 | 1081 |
+| city_crowd | High | 126 | 51 | 1347 |
+| fps_busy | Low | 179 | 63 | 644 |
+- Same or better than part 32 (A's traffic stagger may help). 1% lows still below 90 on High (spikes while turning).
+
+## Te testen door Curry
+- `diners` (F9): je staat in de bakkerij om 12:30, alles 4x sneller. Gasten komen binnen, gaan aan tafel zitten, krijgen
+  koffie en gebak, en gaan weer weg. Schiet een keer: ze rennen weg. In de snackbar staan mensen aan de toonbank te
+  praten.
+- `city_cafe` (F9): je staat in een stadscafe (A's winkeltorens) om 12:30, 4x sneller: gasten komen door de opening in
+  de pui binnen, zitten aan de twee tafels met koffie en eten.
+- `city_crowd` (F9): een stadshoek om 10:00. Drie mensen lopen recht op je af: een met twee tasjes, een met een
+  kinderwagen en een met een hond. Druk F7 om de tijd te versnellen: 's avonds is het rustiger op straat.
+
+
+# Part 36: builders on the building sites (city life list 2026-11-25, item 4)
+
+## How it works
+- `SiteCrew` (scripts/world/site_crew.gd, node World/SiteCrew, made by Zones._on_world on every peer, host logic):
+  for every `BuildingSite` (A's group building_sites) within 110 m of a player, 07:00-17:00, one builder per
+  `BuilderSpot` (meta task). Builders = CityWalker role BUILDER (zone &"site", never customers), model variants
+  worker / longsleeve / casual / t-shirt / hoodie, local gear: hard hat (yellow / white / orange) on the head bone and
+  a hi-vis vest with reflective stripes on the torso.
+- Arrival: seen -> they walk in through SiteGate; nobody looking -> already at work. Spots on the floors ("upper",
+  "scaffold", "floor"): walk to the stair foot (`BuildingSite.flight(0)`), appear up there once nobody looks (A's
+  advice: no navmesh in the city).
+- Tasks: mixer / scaffold / upper / floor = hammering (`carry` CARRY_HAMMER: a hammer in the right hand that swings,
+  local, only within 35 m of the camera), now and then a break + a chat; bricks = carries a stack of bricks
+  (CARRY_BRICKS) from the pallet to the mixer and back; office = stands at the site office and talks.
+- 17:00: tools down, down from the floors, out through the gate, gone where nobody looks. Night: empty. A gunshot: they
+  run (Pedestrian flee), a new one comes after 90 s.
+- Quality: the number of staffed spots per site scales with QualityProfile crowd (TASK_ORDER keeps mixer, scaffold,
+  bricks first; at least 2 per site).
+- Scenario builders (site gate, 10:00), self-test check builders, flag `--no-builders` (A-B).
+
+## Decisions (what + why)
+- Builders reuse CityWalker (role + carry already synced): no new network code, the gear and tools follow from two ints.
+- Hammering is a procedural tool swing instead of a new animation: the Quaternius models have no hammer animation.
+- Every move ends (`_go`: straight line, else put there when nobody looks / after 20 s; asleep NPCs are put there).
+
+## Performance
+- First version cost ~8 FPS in fps_city (A-B-A with `--no-builders`): 7 gear meshes per builder, each its own mesh
+  resource, all casting shadows. Fix: shared meshes (`CityWalker._mesh`), no shadows and a 70 m visibility range on
+  the gear (`_gear`), bags / tools only re-posed within 35 m, sim range 160 -> 110 m. Now ~2 FPS (noise level).
+- Diners cost ~0 in fps_city (`--no-diners`).
+
+## Measurements 2026-11-26 (RTX 5060 Ti, 1080p, High; NOTE: two other Godot processes ran during these - A's tests
+## or the user's game - so all numbers are ~20% lower than on 2026-11-25; compare A-B-A pairs, not across days)
+| spot | quality | avg FPS | 1% low |
+|---|---|---|---|
+| fps_docks | High | 115 | 45 |
+| fps_city | High | 104-107 | 44-47 |
+| fps_army | High | 124 | 52 |
+| fps_busy | High | 87 | 41 |
+| builders | High | 98 | 40 |
+| city_cafe | High | 125 | 49 |
+| fps_busy | Low | 129 | 51 |
+- fps_city with / without my new NPCs (diners + builders): 104-106 vs 107-111 FPS.
+- Below the 90 FPS rule: fps_busy (87, extra-busy stress test) with the parallel load; to recheck on a quiet PC.
+
+## Te testen door Curry
+- `builders` (F9): je staat bij het hek van een bouwwerf om 10:00. Bouwvakkers met helm en hesje lopen naar binnen,
+  hameren bij de betonmolen, op de steiger en boven op de vloer, een sjouwt stenen, een staat bij de keet te praten.
+  F7 versnelt de tijd: om 17:00 gaan ze naar huis.
+
+
+# Part 37: life in the prison (city life list 2026-11-25, item 5a)
+
+## How it works
+- `PrisonLife` (scripts/world/prison_life.gd, node World/PrisonLife, made by Zones._on_world on every peer, host
+  logic), active when a player is within 160 m of the Prison and the intro is NOT running (it has its own people).
+- Inmates: CityWalker role INMATE (orange overalls via `uniform_colors`, models t-shirt / casual / longsleeve), 14 x
+  crowd (quality). Day (`SCHEDULE`): 07-08 breakfast, 08-12 yard, 12-13 lunch, 13-17:30 yard, 17:30-18:30 dinner,
+  18:30-20 yard, 20-07 locked up. Meals: from the yard to the canteen's west door and onto the benches (3 per bench
+  side, 36 seats). Yard (`YARD`, one activity per inmate): weight bench + spotter, pull-up bar, basketball court
+  (walk / run about), the yard benches (bench_seat markers), picnic tables and groups that chat. Seen: they walk out
+  of Block A's yard door; not seen: already there. Lock-up: back through Block A's door, gone out of sight.
+- Guards: role GUARD (grey shirt, dark trousers, the police cap mesh), on A's PrisonGuardPost1-4 (3 = Block B gallery,
+  reached by appearing there once nobody looks) + one walking PrisonPatrol1-4. Shift change at 07:00 / 15:00 /
+  23:00: a relief walks in from the gatehouse (Post1) to the post, then the old guard walks out and goes. The patrol
+  guard eats in the canteen 13:00-13:45 (after the inmates).
+- Spawning is spread over ticks (3 per second): a burst of 19 models in one frame gave a 65 ms frame.
+- Scenario prison_life (yard 11:30, god mode), self-test check prison_life, flag `--no-prison-life` (A-B).
+
+## Decisions (what + why)
+- No new NPC class: CityWalker roles + `uniform_colors` (the Pedestrian model tint hook) give the overalls and
+  uniforms; the cap is the police cap mesh. Guards are unarmed townsfolk-NPCs, not combat AI: the prison is a place to
+  look at, the army is the armed side.
+- Off during the intro so its scripted scenes (Marco, the desk, the bus) stay as they are.
+
+## Measurements 2026-11-26 (High, 1080p; two other Godot processes running, see part 36)
+- prison_life (in the yard): 107 FPS with inmates + guards, 125 without (`--no-prison-life`): ~1.4 ms for 19 NPCs.
+- fps_army (82 m from the prison): 116 with, 115 without (streaming keeps them cheap from there).
+
+## Te testen door Curry
+- `prison_life` (F9): je staat op de binnenplaats van de gevangenis om 11:30 (god mode). Gevangenen in oranje sporten,
+  basketballen, zitten op bankjes en kletsen; cipiers in grijs met pet staan op hun post en een loopt rondjes. F7: om
+  12:00 lopen ze naar de kantine en gaan aan tafel, om 15:00 wordt de wacht afgelost, om 20:00 is de binnenplaats leeg.
+
+
+# Part 38: Fort Halden's day rhythm (city life list 2026-11-25, item 5b)
+
+## How it works
+- `ArmyLife` (scripts/world/army_life.gd, node World/ArmyLife, made by Zones._on_world, host logic) on top of Zones'
+  guard posts. Kinds (`kind_of(post)`): "chat" (hangar / helipad posts), "watch" (gate, flag, towers, single posts),
+  "patrol" (the two patrol routes, walk all day as before).
+- `Soldier.start_errand(kind, path, sit_yaw)` / `end_errand()` / `_errand_step()`: walk straight legs (blocked leg =
+  put there, like the posts), then sit (stools) / stand and chat, or "dismiss" = Zones.dismiss at the end. An intruder,
+  being shot at (`_alert`) or the alarm ends the errand at once: the soldier fights from where it is.
+- Lunch 12:00-13:00: the chat posts walk into Barracks1 (door gap S wall), two sit on the stools at the table, the rest
+  stand round it and talk; at 13:00 back out to their posts.
+- Night 22:00-06:00: the chat posts walk into Barracks2 and are gone; Zones skips them (`ArmyLife.off_duty`) and in
+  the first hour after 06:00 spawns them at Barracks2's door (`spawn_pos`) so they walk out to their posts.
+- Shift change 06:00 / 14:00 / 22:00: every watch post gets a relief out of Barracks3 who walks to the post (tower
+  posts: put up there by Soldier._patrol's blocked-line rule); the old guard (down from the tower) walks into
+  Barracks3 and is gone.
+- Scenario army_day (11:58, army pass, at Barracks1's door), self-test check army_day, flag `--no-army-life`.
+
+## Decisions (what + why)
+- On Soldier itself (errands), not a separate NPC: the people eating are the same armed guards, so an attack during
+  lunch is answered by the same soldiers (no second set of NPCs = no extra cost).
+- The barracks prefab's table + stools are the canteen (A's base has no mess hall); no marker needed: the places are
+  barracks-local consts in army_life.gd (gen_prefabs army_barracks). If A moves the table, tell me.
+
+## Measurements 2026-11-26 (High, 1080p; other Godot processes running)
+- fps_army: 116 with, 114 without (`--no-army-life`) = noise; army_day (at the barracks): 99 with, 100 without.
+
+## Te testen door Curry
+- `army_day` (F9): je staat met een legerpas bij de deur van Barracks1 om 11:58. Om 12:00 komen de soldaten van de
+  hangars en helipads lunchen (twee op de krukken, de rest staat te praten), om 13:00 gaan ze terug. F7: om 14:00
+  aflossing (verse soldaat uit Barracks3 naar elke post, de oude gaat naar binnen), om 22:00 gaan de hangarploegen
+  slapen in Barracks2, om 06:00 komen ze weer naar buiten.

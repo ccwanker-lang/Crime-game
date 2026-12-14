@@ -12,6 +12,7 @@ extends Node
 ## Watchtower*, Barracks*, FireBarrel*, Tower*), with fixed fallbacks.
 
 const SOLDIER_SCENE: String = "res://prefabs/npc/soldier.tscn"
+const CITY_WALKER_SCENE: String = "res://prefabs/npc/city_walker.tscn"
 const PEDESTRIAN_SCENE: String = "res://prefabs/npc/pedestrian.tscn"
 ## World rectangles (x0, z0, w, d) from DESIGN "Map layout".
 const ARMY_RECT: Rect2 = Rect2(-104.0, -442.0, 340.0, 92.0)  # (A's point 85: the fence now takes in the airfield east of the old base)
@@ -85,6 +86,7 @@ func _on_node_added(n: Node) -> void:
 	# Every peer: the soldier scene may be spawned by the host's NPCSpawner.
 	if n is MultiplayerSpawner and n.name == &"NPCSpawner":
 		(n as MultiplayerSpawner).add_spawnable_scene(SOLDIER_SCENE)
+		(n as MultiplayerSpawner).add_spawnable_scene(CITY_WALKER_SCENE)
 
 
 func _now() -> float:
@@ -155,7 +157,9 @@ func _process(delta: float) -> void:
 func _on_world() -> void:
 	_hostile.clear()
 	_warned.clear()
-	_passes.clear()
+	for k: Variant in _passes.keys():
+		if not is_instance_valid(k):
+			_passes.erase(k)  # (old world's players; a pass a scenario just gave in the new world stays - A, 2026-11-25)
 	_guards.clear()
 	_reinforcements.clear()
 	_residents.clear()
@@ -166,6 +170,10 @@ func _on_world() -> void:
 	bunker = null
 	_setup_bunker.call_deferred()
 	ShopStaff.populate(_world)  # (city life point 1: sellers behind every shop till, the same on every peer)
+	DinerLife.attach(_world)  # (city life point 2: guests in restaurants, cafes, bars)
+	SiteCrew.attach(_world)  # (city life point 4: builders on the building sites)
+	PrisonLife.attach(_world)  # (city life point 5: inmates + guards in the prison)
+	ArmyLife.attach(_world)  # (city life point 5b: lunch, nights off, shift changes at the army base)
 
 
 ## Every peer (the same on all of them): A's bunker property becomes a buyable one.
@@ -319,8 +327,12 @@ func _army_tick() -> void:
 		if g is float and t < float(g):
 			continue
 		var post: Dictionary = posts[i]
-		var s: Soldier = spawn_soldier(post["pos"], post["yaw"], false, post.get("gun", &"ak47"))
+		if ArmyLife.off_duty(post, _hours()):
+			continue  # (city life point 5b: the hangar / helipad crews sleep in the barracks)
+		var from: Vector3 = ArmyLife.current.spawn_pos(post, _hours()) if ArmyLife.current else post["pos"]
+		var s: Soldier = spawn_soldier(from, post["yaw"], false, post.get("gun", &"ak47"))
 		if s:
+			s.home = post["pos"]
 			s.chatty = post.get("chatty", false)
 			s.route.assign(post.get("route", []))
 		_guards[i] = s
@@ -391,6 +403,11 @@ func alarm_on() -> bool:
 
 
 ## Missions: let `p` in for `seconds` without the soldiers shooting.
+## Has `p` a valid army pass right now (missions / scenarios)? A's SlidingGate asks this too.
+func has_pass(p: Player) -> bool:
+	return p != null and float(_passes.get(p, 0.0)) > _now()
+
+
 func allow_army(p: Player, seconds: float) -> void:
 	_passes[p] = _now() + seconds
 	_hostile.erase(p)
@@ -509,7 +526,7 @@ func _residents_tick() -> void:
 				if npc == null and _now() >= float(r.get("back", 0.0)):
 					var nr: Dictionary = sp.duplicate()
 					var variant: int = CityLife.office_variant(hash(sp["key"])) if zone == &"city" else -1
-					nr["npc"] = add_resident(sp["pos"], sp["yaw"], zone, variant)
+					nr["npc"] = add_resident(sp["pos"], sp["yaw"], zone, variant, int(sp.get("role", -1)))
 					_residents[sp["key"]] = nr
 	for key: String in _residents.keys():
 		var r: Dictionary = _residents[key]
@@ -520,7 +537,11 @@ func _residents_tick() -> void:
 			_residents[key] = {"back": _now() + 120.0}
 			continue
 		var gone: bool = not keep[r["zone"]] or not CityLife.in_hours(r.get("hours", Vector2(0, 24)), h)
-		if gone and npc.wants <= 0:
+		if gone and npc is CityWalker and (npc as CityWalker).inside:
+			npc.queue_free()  # (out of hours while hidden in a shop: simply gone)
+			_residents.erase(key)
+			continue
+		if gone and npc.wants <= 0 and not (npc is CityWalker and (npc as CityWalker).shopping):
 			npc.queue_free()
 			_residents.erase(key)
 			continue
@@ -552,11 +573,14 @@ func _more_city_traffic() -> void:
 
 
 ## Host: one resident / office worker (a non-wandering, networked pedestrian).
-func add_resident(pos: Vector3, yaw: float, zone: StringName, variant: int = -1) -> Pedestrian:
+## `role` >= 0: a CityWalker with that role (shopper, jogger, pram, dog; city life point 3).
+func add_resident(pos: Vector3, yaw: float, zone: StringName, variant: int = -1, role: int = -1) -> Pedestrian:
 	var npcs: Node = _npcs()
 	if npcs == null:
 		return null
-	var npc: Pedestrian = (load(PEDESTRIAN_SCENE) as PackedScene).instantiate()
+	var npc: Pedestrian = (load(CITY_WALKER_SCENE if role >= 0 else PEDESTRIAN_SCENE) as PackedScene).instantiate()
+	if role >= 0:
+		(npc as CityWalker).role = role
 	npc.variant = variant if variant >= 0 else randi() % Pedestrian.VARIANTS.size()
 	npc.color_seed = randi()
 	npc.ambient = false
@@ -572,7 +596,10 @@ func add_resident(pos: Vector3, yaw: float, zone: StringName, variant: int = -1)
 func _resident_step(npc: Pedestrian, r: Dictionary) -> void:
 	var kind: String = str(r.get("kind", "stand"))
 	if kind == "walk":
-		CityLife.walk_step(npc, r)
+		if npc is CityWalker:
+			(npc as CityWalker).city_step(r)
+		else:
+			CityLife.walk_step(npc, r)
 		return
 	if npc.is_fleeing() or npc.wants > 0 or npc._moving or npc._sitting:
 		return
