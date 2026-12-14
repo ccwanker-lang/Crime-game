@@ -203,6 +203,38 @@ def bunker():
 
 # --- Footsteps (wood + metal; stone / grass / snow are CC0 recordings) ---------------
 
+def rain():
+    """Outdoor rain (A's Weather, point 103): a steady hiss, close drops and splashes in puddles, gutters dripping."""
+    r = rng(7)
+    n = total()
+    hiss = norm(band(r.standard_normal(n), 900, 9000)) * (0.45 + 0.1 * smooth_noise(r, n, 0.3))
+    body = norm(band(r.standard_normal(n), 200, 1200)) * 0.25
+    out = hiss + body
+    for _ in range(1400):  # close drops: tiny clicks
+        m = int(r.uniform(0.004, 0.012) * SR)
+        d = band(r.standard_normal(m), r.uniform(1500, 3000), r.uniform(5000, 9000)) * env(m, 0.0005, m / SR)
+        add_at(out, norm(d) * r.uniform(0.05, 0.25), r.uniform(0, LOOP))
+    for _ in range(70):  # splashes in puddles: a short falling plop
+        add_at(out, chirp(r, r.uniform(900, 1400), r.uniform(350, 600), r.uniform(0.03, 0.07), (1.0, 0.2)) * 0.12,
+               r.uniform(0, LOOP))
+    return loopify(norm(out, 0.65))
+
+
+def rain_roof():
+    """Indoors: the rain drumming on the roof - muffled, low, with a few heavier drips."""
+    r = rng(8)
+    n = total()
+    drum = norm(band(r.standard_normal(n), 120, 1400)) * (0.5 + 0.15 * smooth_noise(r, n, 0.25))
+    out = drum
+    for _ in range(500):
+        m = int(r.uniform(0.01, 0.03) * SR)
+        d = band(r.standard_normal(m), 150, 900) * env(m, 0.001, m / SR)
+        add_at(out, norm(d) * r.uniform(0.05, 0.2), r.uniform(0, LOOP))
+    for _ in range(18):  # a drip from the gutter / a leak
+        add_at(out, chirp(r, r.uniform(700, 1000), r.uniform(400, 550), 0.05, (1.0, 0.3)) * 0.1, r.uniform(0, LOOP))
+    return loopify(norm(out, 0.6))
+
+
 def step_wood(seed):
     r = rng(100 + seed)
     m = int(0.32 * SR)
@@ -242,7 +274,8 @@ def write_ogg(path, x):
 def main(root):
     amb = os.path.join(root, "assets", "audio", "ambience")
     for name, fn in [("city", city), ("village_day", village_day), ("village_night", village_night),
-                     ("docks", docks), ("forest", forest), ("bunker", bunker)]:
+                     ("docks", docks), ("forest", forest), ("bunker", bunker), ("rain", rain),
+                     ("rain_roof", rain_roof)]:
         write_ogg(os.path.join(amb, name + ".ogg"), fn())
     steps = os.path.join(root, "assets", "audio", "footsteps")
     for i in range(4):

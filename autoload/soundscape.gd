@@ -7,6 +7,9 @@ extends Node
 ##   fired within COMBAT_RANGE (it stays tense COMBAT_HOLD s after the last one).
 ## - Footsteps: a `Footsteps` node on every Player (scripts/player/footsteps.gd).
 ## Sounds: assets/audio/ambience (tools/generators/gen_ambience.py) + assets/audio/music (CC0, see CREDITS.md).
+## - Rain (A's Weather, point 103): its own layer on the Ambience bus on top of the zone loop - outdoor rain, or
+##   the drumming on the roof when something is over your head (Weather.is_indoors / our roof ray); volume follows
+##   `Weather.current.rain` (0..1, it sets in / stops over Weather.RAIN_IN s). `rain_mix()` for tests.
 ## Off in headless runs; `--no-music` / `--no-ambience` switch a part off.
 
 const AMBIENCE: Dictionary = {
@@ -34,6 +37,11 @@ const INDOOR_DB: float = -9.0
 const VILLAGE_RECT: Rect2 = Rect2(-200, -140, 290, 260)
 ## Harbour + quay (west side, Quay Road z 84 and south of it).
 const DOCKS_RECT: Rect2 = Rect2(-200, 70, 95, 60)
+const RAIN: String = "res://assets/audio/ambience/rain.ogg"
+const RAIN_ROOF: String = "res://assets/audio/ambience/rain_roof.ogg"
+const RAIN_DB: float = -3.0
+const RAIN_ROOF_DB: float = -8.0
+const RAIN_FADE: float = 1.2
 const DAY_FROM: float = 6.0
 const DAY_TO: float = 21.0
 
@@ -50,6 +58,8 @@ var _combat_until: float = 0.0
 var _last_health: int = -1
 var _timer: float = 0.0
 var _streams: Dictionary = {}
+## Rain layer: [outdoor, roof].
+var _rain: Array[AudioStreamPlayer] = []
 
 
 func _ready() -> void:
@@ -60,6 +70,8 @@ func _ready() -> void:
 	for i: int in 2:
 		_amb.append(_player(&"Ambience"))
 		_mus.append(_player(&"Music"))
+	_rain.append(_player(&"Ambience"))
+	_rain.append(_player(&"Ambience"))
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -146,6 +158,7 @@ func _process(delta: float) -> void:
 		indoors = _roof_over(at)
 	if enabled_ambience:
 		_drive(_amb, AMBIENCE, zone_key, AMB_FADE, INDOOR_DB if indoors else 0.0, delta, true)
+		_drive_rain(delta)
 	if enabled_music:
 		_drive(_mus, MUSIC, music_key, MUSIC_FADE, 0.0, delta, false)
 
@@ -186,7 +199,39 @@ func _drive(pair: Array[AudioStreamPlayer], table: Dictionary, key: String, fade
 			p.stop()
 
 
+## {"outdoor": 0..1, "roof": 0..1} = how loud each rain loop should be now (0 = silent).
+func rain_mix() -> Dictionary:
+	var w: Weather = Weather.current
+	var amount: float = clampf(w.rain, 0.0, 1.0) if w else 0.0
+	if zone_key == "bunker":
+		amount = 0.0  # (14 m under the mountain)
+	var inside: bool = indoors or (w != null and w.is_indoors())
+	return {"outdoor": 0.0 if inside else amount, "roof": amount if inside else 0.0}
+
+
+func _drive_rain(delta: float) -> void:
+	var mix: Dictionary = rain_mix()
+	var want: Array = [[RAIN, float(mix["outdoor"]), RAIN_DB], [RAIN_ROOF, float(mix["roof"]), RAIN_ROOF_DB]]
+	for i: int in 2:
+		var p: AudioStreamPlayer = _rain[i]
+		var amount: float = want[i][1]
+		var target: float = db_to_linear(float(want[i][2])) * amount if amount > 0.01 else 0.0
+		if target > 0.0 and not p.playing:
+			p.stream = _stream(want[i][0])
+			p.volume_db = -60.0
+			p.play(randf() * 20.0)
+		var lin: float = move_toward(db_to_linear(p.volume_db), target, delta / RAIN_FADE)
+		p.volume_db = linear_to_db(maxf(lin, 0.0005))
+		if p.playing and target == 0.0 and p.volume_db <= -59.0:
+			p.stop()
+
+
 func _fade_all(delta: float) -> void:
+	for p: AudioStreamPlayer in _rain:
+		if p.playing:
+			p.volume_db = linear_to_db(maxf(move_toward(db_to_linear(p.volume_db), 0.0, delta / 1.5), 0.0005))
+			if p.volume_db <= -59.0:
+				p.stop()
 	for p: AudioStreamPlayer in _amb + _mus:
 		if p.playing:
 			p.volume_db = linear_to_db(maxf(move_toward(db_to_linear(p.volume_db), 0.0, delta / 1.5), 0.0005))

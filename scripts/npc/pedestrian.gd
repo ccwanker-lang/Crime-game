@@ -46,6 +46,8 @@ const PALETTE: Array[Color] = [
 ]
 
 const WALK_SPEED: float = 1.3
+## In the rain (A's Weather) townsfolk walk this much faster (the walk animation speeds up with it).
+const RAIN_HURRY: float = 1.3
 const TURN_SPEED: float = 8.0
 const STEP_HEIGHT: float = 0.3
 const SIT_OFFSET: float = 0.03  # from the seat marker towards the front of the bench
@@ -356,7 +358,7 @@ func _apply_anim() -> void:
 	if a == "" or _anim.current_animation == a:
 		return
 	_anim.play(a, 0.15 if anim_state == Anim.DEAD else 0.3)
-	_anim.speed_scale = _anim_walk_speed if anim_state == Anim.WALK else 1.0
+	_anim.speed_scale = _anim_walk_speed * rain_hurry() if anim_state == Anim.WALK else 1.0
 	_anim_changed()
 	if anim_state == Anim.DEAD:
 		_anim.process_mode = Node.PROCESS_MODE_INHERIT  # fall even if off screen
@@ -373,7 +375,16 @@ func _anim_changed() -> void:
 
 ## Walking / running speed for the current move (subclasses: police run to a crime).
 func _move_speed() -> float:
-	return RUN_SPEED if is_fleeing() or anim_state == Anim.RUN else WALK_SPEED
+	return RUN_SPEED if is_fleeing() or anim_state == Anim.RUN else WALK_SPEED * rain_hurry()
+
+
+## 1.0, or RAIN_HURRY while it rains (every peer: Weather.raining is synced). Officers, soldiers and Crows keep
+## their pace (PoliceOfficer has its own _move_speed; this also keeps their walk animation as it was).
+func rain_hurry() -> float:
+	if self is PoliceOfficer:
+		return 1.0
+	var w: Weather = Weather.current
+	return RAIN_HURRY if w != null and w.raining else 1.0
 
 func _physics_process(delta: float) -> void:
 	if not _is_host():
