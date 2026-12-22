@@ -936,6 +936,8 @@ for a, b in links:
     arms.setdefault(a, set()).add(da)
     arms.setdefault(b, set()).add(db)
 arms[(HWY_X, CZ[0])].add("N")
+arms[(CX[0], CZ[0])].add("W")  # map revision 106: the coast road comes in from the west (curve at (-66, 144))
+arms[(CX[2], CZ[0])].add("N")  # map revision 106: Market Street (x 66) comes down from Garden Row
 for node, ar in arms.items():
     road_tile(node[0], node[1], ar)
 for a, b in links:
@@ -1080,20 +1082,18 @@ for (bx, bz), plan in PLAN.items():
 for z0, z1 in ZB:  # (map revision 105: 3-5 floors, the town's edge)
     block_towers(110, 138, z0, z1, ["apartment", "brick", "bands", "apartment"], 3, 5, 2, 0, z0 == ZB[2][0])
 # (Map revision 105: the five "skyline" towers south of the last avenue stood in the grass - removed; Bayview, 108.)
-# Plaza between the village and the city (z 114..138): trees and benches; a promenade along the coast (x -66).
-for i, x in enumerate(range(-40, 96, 16)):
-    tx, tz, tr = x + crng.uniform(-2, 2), 126 + crng.uniform(-3, 3), crng.uniform(0, 360)
-    if 20 <= x <= 52:
-        continue  # point 96: the city gas station stands here
-    put("nature/tree_medium.tscn", (tx, 0, tz), tr, parent="City", props={"tree_seed": str(7100 + i)})
-gas_station("City", 36.0, 134.0, 0, "City", title="CITYFUEL")
+# (Map revision 106: the plaza strip z 106..138 is Southgate's row houses now - map revision section; CITYFUEL moved
+# from the plaza to the highway's east side, its forecourt open to the highway.)
+for i in range(9):
+    crng.uniform(-2, 2), crng.uniform(-3, 3), crng.uniform(0, 360)  # (keep crng's stream: the towers keep their looks)
+gas_station("City", 113.0, 122.0, 270, "City", title="CITYFUEL")
 
 # Point 103: street detail along the city's straight roads - bins, bike racks, planters, bollards, post boxes on the
 # pavement near the kerb, manholes in the lanes. Each kind is ONE PropScatter (MultiMesh: one draw call per mesh).
 drng = random.Random(103)
 SCATTER = "res://scripts/procgen/prop_scatter.gd"
 GARAGE_RECTS = [(XB[bx][0] - 3, XB[bx][1] + 3, ZB[bz][0] - 3, ZB[bz][1] + 3) for (bx, bz), pl in PLAN.items()
-                if pl == "garage"] + [(36 - 16, 36 + 16, 134 - 16, 134 + 16)]  # (+ the city gas station's drive-ins)
+                if pl == "garage"]
 street = {k: [] for k in ["trash_can", "bike_rack_bikes", "flower_planter", "bollard", "post_box"]}
 holes = []
 KIND_CYCLE = ["trash_can", "bike_rack_bikes", "flower_planter", "bollard", "flower_planter", "trash_can",
@@ -1555,12 +1555,13 @@ def lamps_z(z0, z1, x_road, step=24):
 road_tile(30, 60, {"N", "W", "S"}, parent=NAV)
 put(R + "road_straight.tscn", (30, 0, 72), 90, name=uname("NRoad"))
 road_tile(30, 84, {"N", "W", "E"}, parent=NAV)
-road_tile(-66, 84, {"N", "W", "E"}, parent=NAV)
+road_tile(-66, 84, {"N", "W", "E", "S"}, parent=NAV)  # (map revision 106: + S = the coast road to the city)
 road_tile(HWY_X, 84, {"N", "S", "W"}, parent=NAV)
 for x in range(-54, 91, 12):
-    if x != 30:
+    if x not in (30, 66):  # (map revision 106: a T at x 66 - Market Street goes south)
         put(R + "road_straight.tscn", (x, 0, 84), 0, name=uname("NRoad"),
-            props={"crossing": "true"} if x in (-6, 66) else None)
+            props={"crossing": "true"} if x == -6 else None)
+road_tile(66, 84, {"W", "E", "S"}, parent=NAV)
 # Roads: the north-east (North Road on to x 90, down to Main Road).
 put(R + "road_straight.tscn", (78, 0, -48), 0, name=uname("NRoad"))
 road_tile(90, -48, {"W", "S", "N"}, parent=NAV)  # (point 80: on north to Estate Lane)
@@ -1620,7 +1621,7 @@ a = 36.0
 for i in range(3, 6):
     nshop(a + 3.5, 90.0, "N", 7.0, *SHOPS[i])
     a += 7.2
-for lot in (58, 70, 82):
+for lot in (72, 84):  # (map revision 106: lot 58 made way for Market Street, x 60..72)
     villa(lot, 90.0, "N")
 
 # North-east (Orchard Lane, x 90): row houses facing it from the west (fronts on x 84), detached houses on the east.
@@ -1844,7 +1845,50 @@ def city_park(x0, x1, z0, z1):
 
 
 city_park(-48, 0, 270, 318)
+
+
+# 106: links between the village and the city + a ring. The coast road (x -66) runs on from Garden Row's west end
+# down to the city's first avenue; Market Street (x 66) carries the city's x 66 street up to Garden Row. Between
+# Garden Row's back gardens and the city: Southgate, row houses back to back with Southfield, fronts on the avenue.
+def city_lamps_z(z0, z1, x_road, step=24):
+    for z in range(int(z0), int(z1), step):
+        put("props/street_lamp.tscn", (x_road - 3.95, 0.15, z), 90, parent="City", name=uname("CityLamp"))
+        put("props/street_lamp.tscn", (x_road + 3.95, 0.15, z + step // 2), 270, parent="City", name=uname("CityLamp"))
+
+
+for z in (96, 108, 120, 132):
+    put(R + "road_straight.tscn", (-66, 0, z), 90, name=uname("CoastRoad"), parent=NAV if z < 104 else "City")
+    put(R + "road_straight.tscn", (66, 0, z), 90, name=uname("MarketStreet"), parent=NAV if z < 104 else "City",
+        props={"crossing": "true"} if z == 120 else None)
+road_tile(-66, 144, {"N", "E"})
+city_lamps_z(100, 140, -66)
+city_lamps_z(100, 140, 66)
+put("props/sign_post.tscn", (-60.4, 0.15, 91.0), 270, parent="City", name="CoastRoadSign", props={"sign_text": q("COAST ROAD")})
+put("props/sign_post.tscn", (60.4, 0.15, 91.0), 90, parent="City", name="MarketStreetSign",
+    props={"sign_text": q("MARKET STREET")})
+# Southgate (fronts on the avenue's pavement edge z 138): corner shops at the street corners, row houses between.
+corner_shop(-56.5, 138.0, "S")
+nrow(-53.0, 52.8, 138.0, "S")
+corner_shop(56.5, 138.0, "S")
+corner_shop(75.5, 138.0, "S")
+nrow(79.0, 96.0, 138.0, "S")
+# Market Street's sides (z 104..128): shops + houses facing the street.
+corner_shop(108.0, 60.0, "E")
+nrow(111.6, 128.5, 60.0, "E")
+nrow(104.0, 128.5, 72.0, "W")
+# The coast road's east side: houses facing the water.
+nrow(106.0, 128.5, -60.0, "W")
+# Back gardens: trees / shrubs, one hedge line along Southfield's back gardens.
+courtyard(-50.0, 50.0, 106.5, 128.0, 30)
+courtyard(82.0, 95.0, 106.5, 128.0, 4)
+for x0, x1 in ((-58.0, -12.0), (-10.0, 22.0), (24.0, 58.0)):
+    put("nature/hedge.tscn", ((x0 + x1) / 2, 0, 105.4), 0, parent="City", name=uname("SouthgateHedge"),
+        props={"size": v3(x1 - x0, 1.4, 0.7), "hedge_seed": str(rrng.randint(1, 99))})
 NPARENT[0] = NAV
+# Traffic: the ring (Garden Row -> highway -> round the city -> coast road) and the Market Street loop.
+city_routes.append(lane_route([(-66, 84), (HWY_X, 84), (HWY_X, CZ[-1]), (CX[0], CZ[-1]), (CX[0], CZ[0]), (-66, CZ[0])]))
+city_routes.append(lane_route([(66, 84), (66, CZ[0]), (HWY_X, CZ[0]), (HWY_X, 84)]))
+city_junctions += [[66, 84]]
 with open(_os.path.join(ROOT, "data", "city", "city.json"), "w") as _f:
     _json.dump({"routes": city_routes, "junctions": city_junctions, "lights": city_lights, "cars": 8}, _f, indent=1)
 

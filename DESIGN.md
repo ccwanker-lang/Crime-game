@@ -617,8 +617,12 @@ Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages
       section: `house_block` = row houses round back gardens + corner shops (blocks (0,0), (2,0)), `city_park` (paths,
       pond, playground, benches = CityBench*, lamps) in (0,2); apartments 4-6 round the middle, core (1,1) 7-10,
       east strip 3-5; Skyscraper1-5 + the ParkingGarage in (0,2) removed; `NPARENT` puts city houses under City).
-  106. Links + ring: coast road x -66 and Market Street x 30 from the village into the city, Southgate row houses
-      between Garden Row and the city, traffic loops over them (a full ring village - city - Bayview - coast).
+  106. Links + ring: coast road x -66 and Market Street x 66 from the village into the city, Southgate row houses
+      between Garden Row and the city, traffic loops over them (a full ring village - city - Bayview - coast) - DONE
+      (coast road (-66, 84) -> (-66, 144) curve -> the first avenue; Market Street (66, 84) T -> (66, 144) crossing,
+      zebra at z 120; Southgate: corner shops + row houses fronting z 138, back gardens + hedge against Southfield;
+      houses along both new roads; CITYFUEL moved to the highway (113, 122); traffic: ring route (Garden Row ->
+      highway -> city south avenue -> x -54 -> coast road) + Market Street loop; Southfield villa lot 58 gone).
   107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks.
   108. Bayview: the rich villa quarter by the water and the mountain foot (land to z 440, pools, gates, hedges,
       driveways, expensive cars, tree-lined lanes).
@@ -647,6 +651,13 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Map revision 106 (links): Market Street on x 66 instead of the planned x 30 - x 30 would cut through the Southfield
+  square, x 66 IS the city's own x 66 street carried north, so village and city share one street. The coast road
+  keeps to x -66 (the old South Street line) and curves into the city's corner (-54, 144). Southgate fills the plaza
+  strip with the same row houses back to back with Southfield (gardens meet gardens, a hedge between): no gap left
+  between village and city. CITYFUEL moved off the strip to the highway's east side (a gas station belongs on the
+  through road). Garden Row's zebra at x 66 became the T; Market Street has its own zebra (z 120). The village
+  house looks after the villas shift slightly (the random stream changed when one villa lot went) - cosmetic only.
 - Map revision 105 (city scale): the north blocks (the ones the village looks at) became row houses with corner
   shops round back gardens - the same houses as Garden Row, so the village simply carries on into the city; only the
   middle block keeps tall buildings (7-10 floors), the ring round it 4-6, the east edge 3-5. The south-west block is a
