@@ -115,3 +115,4 @@ One line per finished part.
 - Point 60: South Street (police station) no longer dead-ends: it bends south and runs on to the harbour / Quay Road; traffic drives it both ways; scenario harbour_road.
 - Point 59: police vs Crows gunfights end after at most 2 minutes, then a 5-minute truce (the Crows walk back to their turf); scenario police_vs_crows, self-test check police_vs_crows.
 - 2026-12-23: merged B 39 (rain sound, people hurry or go home in the rain; scenario rain_town). Traffic cars 3x cheaper (curvature + bend-speed tables per route, cached sensing query): village car processing 3.0 -> 0.9 ms/frame (perf probe A-B, High 1080p; village base 64-70 FPS on this run, B measured 68).
+- 2026-12-23 map revision 104: map review tool (`--map-dump` headless -> tools/map_plan.py top-down, `--map-review` window tour), analysis docs/map_review.md, plan docs/map_plan.png (+ docs/map_before_top.png). No FPS change (debug tool only).

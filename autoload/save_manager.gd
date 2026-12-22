@@ -22,7 +22,8 @@ const SCENARIO_PATH: String = "user://scenario_test.json"
 const SAVE_VERSION: int = 2
 const AUTOSAVE_INTERVAL: float = 120.0
 const SLOTS: int = 3
-const TEST_FLAGS: Array[String] = ["--selftest", "--screenshot", "--netcheck", "--vmpreview", "--perf"]
+const TEST_FLAGS: Array[String] = ["--selftest", "--screenshot", "--netcheck", "--vmpreview", "--perf", "--map-review",
+		"--map-dump"]
 
 var enabled: bool = true
 var save_path: String = SAVE_PATH

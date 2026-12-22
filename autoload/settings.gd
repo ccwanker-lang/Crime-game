@@ -83,8 +83,8 @@ static func test_run() -> bool:
 		if a in ["--resolution", "--position"] or a.begins_with("--resolution=") or a.begins_with("--position="):
 			return true
 	for a: String in OS.get_cmdline_user_args():
-		if a in ["--selftest", "--netcheck", "--screenshot", "--perf", "--scenario-quit", "--style-shots", "--vmpreview",
-				"--bench-quit"]:
+		if a in ["--selftest", "--netcheck", "--screenshot", "--perf", "--map-review", "--map-dump", "--scenario-quit",
+				"--style-shots", "--vmpreview", "--bench-quit"]:
 			return true
 	return false
 

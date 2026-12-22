@@ -106,6 +106,10 @@ func _ready() -> void:
 		add_child(preload("res://scripts/debug/self_test.gd").new())
 	elif "--perf" in OS.get_cmdline_user_args():
 		add_child(preload("res://scripts/debug/perf_probe.gd").new())
+	elif "--map-review" in OS.get_cmdline_user_args() or "--map-dump" in OS.get_cmdline_user_args():
+		var review: Node = preload("res://scripts/debug/map_review.gd").new()  # map revision (user 2026-12-23)
+		review.set("hide_nodes", [$HUD/Panel])
+		add_child(review)
 
 	if not multiplayer.is_server():
 		_request_snapshot.rpc_id(1)
@@ -113,7 +117,8 @@ func _ready() -> void:
 		migrate_layout()  # (before the host's player spawns at its saved spot)
 		_restore_from_save.call_deferred()
 	if not ("--screenshot" in OS.get_cmdline_user_args() or "--selftest" in OS.get_cmdline_user_args()
-			or "--vmpreview" in OS.get_cmdline_user_args()):
+			or "--vmpreview" in OS.get_cmdline_user_args() or "--map-review" in OS.get_cmdline_user_args()
+			or "--map-dump" in OS.get_cmdline_user_args()):
 		if multiplayer.is_server():
 			Net.players_changed.connect(_remove_left_players)
 			_spawn_player_for(1)

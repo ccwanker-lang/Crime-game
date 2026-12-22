@@ -608,6 +608,18 @@ fps_army / fps_busy) with the numbers in CHANGELOG; below the performance target
       `PropScatter` street detail (flower planters, bike racks with bikes, bins, bollards, post boxes, manholes:
       262 props in 8 MultiMeshes); scenarios rain, dawn_mist, street_detail; checks weather, street_detail.
       B: the quality setting in the Settings menu (part 32))
+Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages; one whole that grows together"):
+  104. Map review tool + analysis + new layout plan - DONE (`-- --map-dump` headless footprints -> tools/map_plan.py
+      top-down; `-- --map-review` window tour (aerial grid, oblique per zone, eye height along every route);
+      docs/map_review.md, docs/map_before_top.png, docs/map_plan.png). Eye-height part queued until the pc is free.
+  105. City scale: height steps up from the village (row houses -> apartments -> one core block of 7-10 floors), the
+      stray skyline towers removed, one car park, a city park.
+  106. Links + ring: coast road x -66 and Market Street x 30 from the village into the city, Southgate row houses
+      between Garden Row and the city, traffic loops over them (a full ring village - city - Bayview - coast).
+  107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks.
+  108. Bayview: the rich villa quarter by the water and the mountain foot (land to z 440, pools, gates, hedges,
+      driveways, expensive cars, tree-lined lanes).
+  109. Re-review (top-down + eye height) and fix what still looks empty or odd; before / after shots in docs/.
 Session B, merged 2026-12-14 (parts 34-38, NOTES_feature-b.md, "city life" list) - DONE: guests in bakeries / snack
 bars / cafes / restaurants / bars (DinerLife; A's DinerSeat markers), CityWalker roles (shoppers with bags into A's
 walk-in shops, joggers, prams, dog walkers, night owls), builders on A's building sites (SiteCrew, BuilderSpot1-6,
@@ -632,6 +644,19 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Map revision 104 (2026-12-23): looked first, built after. Because the user was playing (CS2), the review had to
+  start headless: `--map-dump` writes every footprint (owner = nearest scripted / instanced node, one rect per
+  building / tile / tree), routes, properties and markers; `tools/map_plan.py` draws a top-down plan with the border
+  mountains hatched from gen_border's LAND. The window tour (`--map-review`) exists but waits for a free pc.
+  Findings + plan in docs/map_review.md / docs/map_plan.png. Choices: (1) keep the city's road grid and change the
+  blocks, not the streets: traffic routes 6-8, the lights, B's CityLife sidewalk graph (CX/CZ consts) and every
+  marker inside the city buildings keep working, and the grid already has the right size for a town of ~10 blocks
+  once the heights step up; (2) height from the village inward (row houses -> apartments -> ONE core block), so
+  the "city" reads as the centre of one town, not a separate island; (3) the skyline towers in the grass go;
+  (4) the rich quarter (Bayview) goes south of the city between the water and the mountain foot: the only place
+  with both water and a hillside, it closes the ring road, and it is the quiet far end of town (no through traffic
+  except the ring); the land is extended to z 440 (the sea already reaches there); (5) the empty highway strip
+  becomes ribbon housing (lintbebouwing) because a road with nothing on it is what makes the zones feel like islands.
 - Merge of B 39 (2026-12-23: rain sound, townsfolk hurry / go home in the rain) + traffic car perf (B's request: the 24
   traffic cars cost ~3 ms in the village). The cost was the route maths, not the physics: every car took ~145 baked-
   curve samples per physics tick (bend look-ahead 21 curvatures x 6 samples). `TrafficRoute.curvature` now reads a
