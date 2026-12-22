@@ -158,6 +158,12 @@ func _now() -> float:
 	return Time.get_ticks_msec() / 1000.0
 
 
+## While it rains: does this person stay in (a fixed share, config.rain_home_share)?
+func rain_shy(r: Dictionary) -> bool:
+	var w: Weather = Weather.current
+	return w != null and w.raining and (int(r["id"]) * 37 + 11) % 100 < roundi(config.rain_home_share * 100.0)
+
+
 func _tick(first: bool) -> void:
 	var block: int = block_at(hours())
 	for r: Dictionary in people:
@@ -173,13 +179,13 @@ func _tick(first: bool) -> void:
 			continue
 		match state:
 			State.INSIDE:
-				if int(r["block"]) == block and _now() >= float(r["back"]) and not homes.is_empty():
+				if int(r["block"]) == block and _now() >= float(r["back"]) and not homes.is_empty() and not rain_shy(r):
 					if first:
 						_come_out(r, Pedestrian.random_sidewalk_point(get_parent() as Node3D))
 					else:
 						_come_out(r, Vector3.INF)
 			State.OUT:
-				if int(r["block"]) != block and npc.wants <= 0:
+				if (int(r["block"]) != block or rain_shy(r)) and npc.wants <= 0:
 					if npc.lod == Pedestrian.Lod.ASLEEP:
 						_go_in(r)  # far from everyone: just data again
 					else:
@@ -190,7 +196,7 @@ func _tick(first: bool) -> void:
 				if npc.home_reached or npc.lod == Pedestrian.Lod.ASLEEP or _at_door(npc) \
 						or (_now() - float(r["since"]) > config.go_home_timeout and not _seen(npc.global_position)):
 					_go_in(r)
-				elif int(r["block"]) == block:
+				elif int(r["block"]) == block and not rain_shy(r):
 					# Its block came round again before it got home (time skipped): carry on outside.
 					npc.call_home(Vector3.INF)
 					r["state"] = State.OUT

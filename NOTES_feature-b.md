@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-38 MERGED (A; 34-38 on 2026-12-14): in DESIGN/CHANGELOG/CLAUDE.md.
+Parts 25-39 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22): in DESIGN/CHANGELOG/CLAUDE.md.
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 
@@ -1677,3 +1677,33 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
   hangars en helipads lunchen (twee op de krukken, de rest staat te praten), om 13:00 gaan ze terug. F7: om 14:00
   aflossing (verse soldaat uit Barracks3 naar elke post, de oude gaat naar binnen), om 22:00 gaan de hangarploegen
   slapen in Barracks2, om 06:00 komen ze weer naar buiten.
+
+
+# Part 39: rain sound + townsfolk in the rain (A's request 2026-11-25 (4) item 2)
+
+## How it works
+- `Soundscape`: a rain layer (two players on the Ambience bus, on top of the zone loop): `rain.ogg` outdoors,
+  `rain_roof.ogg` (muffled drumming) when something is over your head (our roof ray or `Weather.is_indoors()`),
+  nothing in the bunker. Volume = `Weather.current.rain` (A's 0..1 ramp), fades in RAIN_FADE s. `rain_mix()` for tests.
+  Loops made by `tools/generators/gen_ambience.py` (`rain()`, `rain_roof()`; other loops unchanged in git).
+- `Pedestrian.rain_hurry()`: while `Weather.raining` townsfolk walk RAIN_HURRY (1.3x) faster, the walk animation sped up
+  with it (no foot sliding). Officers / soldiers / Crows keep their pace (PoliceOfficer has its own _move_speed).
+- `DayRhythm.rain_shy(r)`: a fixed share (`DayRhythmConfig.rain_home_share`, 0.5) of the day-rhythm people walk home
+  when it starts to rain and stay in until it stops; then they come back out if it is still their block.
+- Scenario rain_town (village 10:00 in the rain; `--dry` = same spot dry, A-B), self-test check rain_life.
+
+## Decisions (what + why)
+- Rain sound is its own layer, not a zone loop: rain falls in every zone, the zone loop (birds, traffic) stays under
+  it. Roof = drumming instead of silence: indoors you should still hear that it rains.
+- Fixed share per person (hash of the record id) instead of a random roll per tick: the same people stay in, nobody
+  flickers in and out of the door when it rains on and off.
+
+## Measurements 2026-12-14 (High, 1080p, quiet machine)
+- fps_busy 107, fps_city 126 (no change from the rain code: it is a few sound players + one multiply).
+- rain_town (village square looking east): 67 wet, 64 dry = the spot itself, not the rain. Perf probe "village":
+  68 FPS, CPU-bound (GPU 4.7 ms): -cars 85 FPS (24 traffic cars ~2.9 ms process), -npcs_ai 77, -npcs_render 72;
+  without cars + NPCs 93. Reported to A in B.md (traffic cars = A's code).
+
+## Te testen door Curry
+- `rain_town` (F9): regen in het dorp om 10:00. Je hoort de regen; loop een huis in en het wordt gedempt geroffel op
+  het dak. Er lopen minder mensen buiten dan normaal en wie er loopt, loopt sneller. Agenten lopen gewoon.

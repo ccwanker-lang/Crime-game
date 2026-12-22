@@ -26,3 +26,6 @@ extends Resource
 @export var home_deal_range: float = 160.0
 ## Seconds before a dead pedestrian's "slot" comes out of its door again.
 @export var respawn_time: float = 60.0
+## Rain (A's Weather): this share of the people (fixed per person) goes home while it rains and stays in until it
+## stops; the rest hurry on (Pedestrian.RAIN_HURRY).
+@export_range(0.0, 1.0) var rain_home_share: float = 0.5
