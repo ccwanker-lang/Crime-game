@@ -58,6 +58,20 @@ The game must run smoothly on an average / weaker PC too, not only on the user's
   Singleplayer = host without clients.
 - Greybox geometry uses `GreyboxBlock` (box mesh + collision, editable size/color in the Inspector).
 
+## Never disturb the user (HARD RULE, user 2026-12-23)
+The user often plays a game (e.g. CS2) while the sessions work. Tests and tools must NEVER steal focus or make sound.
+1. Before EVERY run that opens a window (screenshots, --map-review, fps / perf measurements, scenario shots): check
+   with `tasklist` whether a game runs (cs2.exe, any other fullscreen / foreground game, or the user's own game
+   instance). If so: open NO window. Run only --headless checks and queue the render runs in A.md / B.md
+   ("wacht op vrije pc"); check again every 10 minutes and run them only when no game runs any more.
+   `sh tools/render_run.sh <godot args...>` does the check and refuses (exit 3) while a game runs.
+2. Even with no game running: render runs start via an `override.cfg` with `display/window/size/mode = 1`
+   (minimized) and `display/window/size/no_focus = true`, and the process is started with `start /min`, so it
+   never gets foreground focus (tools/render_run.sh does all of this and removes override.cfg afterwards).
+3. ALL runs (headless too) with `--audio-driver Dummy`.
+4. Never open or close the user's own game. To have the user test something: give the F9 scenario name, they
+   start it themselves. Keep CPU / GPU use reasonable: one heavy render at a time.
+
 ## Headless checks
 Godot console exe:
 `C:\Users\alexc\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.6.3-stable_win64_console.exe`

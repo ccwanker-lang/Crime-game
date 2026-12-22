@@ -1,8 +1,9 @@
 class_name EngineSoundTest
 extends RefCounted
 ## Self-test check "engine_sound" (SelfTest._check_engine_sound), Roadmap 66: every car gets a VehicleSound, the
-## gearbox model (rpm per speed, shifts), engine loops play near the camera with pitch from rpm, tyres screech in a
-## hard turn, silence far away, idle when stopped.
+## gearbox model (rpm per speed, shifts), engine loops play near the camera with pitch from rpm, NO tyre / brake
+## sound anywhere (user 2026-12-23: bend, slide, emergency stop, every car in the world), silence far away, idle when
+## stopped.
 
 
 static func run(t: Node, world: Node3D) -> void:
@@ -54,29 +55,61 @@ var net_skid: float = 0.0
 	report.call(s.speed > 10.0 and s.gear == 3 and s.engine_load > 0.5 and s.is_playing() and s._on.pitch_scale > 1.5,
 			"accelerating at %.1f m/s: gear %d, %d rpm, load %.2f, pitch %.2f, playing %s" % [s.speed, s.gear, s.rpm,
 			s.engine_load, s._on.pitch_scale, s.is_playing()])
-	# Point 94: a bend at speed without a slip: no screech (only the engine).
+	# User 2026-12-23: no tyre / brake sound at all. A hard bend, a real slide (handbrake / past the grip) and an
+	# emergency stop: only the two engine loops may ever play.
+	var squeal: Array[String] = []
+	var only_engine := func() -> void:
+		for p: AudioStreamPlayer3D in s.sound_players():
+			if p.playing and p.stream != VehicleSound.ENGINE_ON and p.stream != VehicleSound.ENGINE_OFF:
+				squeal.append(p.stream.resource_path)
 	for i: int in 30:
 		await tree.physics_frame
 		var dt: float = 1.0 / Engine.physics_ticks_per_second
 		fake.rotation.y += 1.2 * dt
 		fake.global_position += -fake.global_basis.z * v * dt
 		cam.global_position = fake.global_position + Vector3(6, 2, 0)
-	report.call(s.slide < 0.05 and not s._tyres.playing and s.is_playing(),
-			"a bend at %.0f m/s without slipping: engine only, no tyre screech (slide %.2f)" % [s.speed, s.slide])
-	# A real slide (handbrake / past the grip): the tyres screech.
+		only_engine.call()
 	fake.set("net_skid", 0.8)
 	for i: int in 20:
 		await tree.physics_frame
 		var dt: float = 1.0 / Engine.physics_ticks_per_second
+		fake.rotation.y += 2.5 * dt
 		fake.global_position += -fake.global_basis.z * v * dt
 		cam.global_position = fake.global_position + Vector3(6, 2, 0)
-	report.call(s.slide > 0.2 and s._tyres.playing, "a real slide (handbrake): tyres screech (slide %.2f)" % s.slide)
+		only_engine.call()
+	var slid: float = s.slide
 	fake.set("net_skid", 0.0)
+	for i: int in 40:  # emergency stop from 12 m/s
+		await tree.physics_frame
+		var dt: float = 1.0 / Engine.physics_ticks_per_second
+		v = maxf(0.0, v - 14.0 * dt)
+		fake.global_position += -fake.global_basis.z * v * dt
+		cam.global_position = fake.global_position + Vector3(6, 2, 0)
+		only_engine.call()
+	report.call(s.sound_players().size() == 2 and squeal.is_empty() and s.is_playing() and slid > 0.2,
+			"bend, slide (slide %.2f) and emergency stop: engine only, no tyre or brake squeal (%d sound players)"
+			% [slid, s.sound_players().size()])
+	report.call(not ResourceLoader.exists("res://assets/audio/vehicles/tyre_screech.ogg")
+			and not ResourceLoader.exists("res://assets/audio/vehicles/brake_squeal.ogg"),
+			"the tyre screech / brake squeal sounds are gone from the project")
+	# Every car in the world (traffic + own cars): engine loops only.
+	var bad: int = 0
+	var checked: int = 0
+	for n: Node in tree.get_nodes_in_group(&"cars") + tree.get_nodes_in_group(&"player_cars"):
+		var vs := n.get_node_or_null(^"VehicleSound") as VehicleSound
+		if vs == null:
+			continue
+		checked += 1
+		for p: AudioStreamPlayer3D in vs.sound_players():
+			if p.stream != VehicleSound.ENGINE_ON and p.stream != VehicleSound.ENGINE_OFF:
+				bad += 1
+	report.call(bad == 0, "%d cars in the world: only engine sound (%d other sound players)" % [checked, bad])
+	v = 0.0
 	# Far from the camera: silent.
 	cam.global_position = fake.global_position + Vector3(150, 0, 0)
 	for i: int in 3:
 		await tree.physics_frame
-	report.call(not s.is_playing() and not s._tyres.playing, "out of earshot (150 m): silent")
+	report.call(not s.is_playing(), "out of earshot (150 m): silent")
 	# Stop: idle.
 	cam.global_position = fake.global_position + Vector3(6, 2, 0)
 	for i: int in 90:
