@@ -613,7 +613,10 @@ Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages
       top-down; `-- --map-review` window tour (aerial grid, oblique per zone, eye height along every route);
       docs/map_review.md, docs/map_before_top.png, docs/map_plan.png). Eye-height part queued until the pc is free.
   105. City scale: height steps up from the village (row houses -> apartments -> one core block of 7-10 floors), the
-      stray skyline towers removed, one car park, a city park.
+      stray skyline towers removed, one car park, a city park - DONE (gen_world PLAN "houses" / "park"; map revision
+      section: `house_block` = row houses round back gardens + corner shops (blocks (0,0), (2,0)), `city_park` (paths,
+      pond, playground, benches = CityBench*, lamps) in (0,2); apartments 4-6 round the middle, core (1,1) 7-10,
+      east strip 3-5; Skyscraper1-5 + the ParkingGarage in (0,2) removed; `NPARENT` puts city houses under City).
   106. Links + ring: coast road x -66 and Market Street x 30 from the village into the city, Southgate row houses
       between Garden Row and the city, traffic loops over them (a full ring village - city - Bayview - coast).
   107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks.
@@ -644,6 +647,13 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Map revision 105 (city scale): the north blocks (the ones the village looks at) became row houses with corner
+  shops round back gardens - the same houses as Garden Row, so the village simply carries on into the city; only the
+  middle block keeps tall buildings (7-10 floors), the ring round it 4-6, the east edge 3-5. The south-west block is a
+  park instead of a car park (one car park is enough for ~10 blocks, and green next to the core is "bewust" green).
+  Houses are non-enterable (cheap) and sit under City (no navmesh in the city; B's walkers use their sidewalk graph).
+  Kept: ShopTower* (6 walk-in shops), ApartmentBlock1-3 (3 enterable), BuildingSite1-3 - the self-test minimums
+  (100 shop signs, 5 walk-in shops, 8 terrace seats, 2+4 apartment blocks, 3 sites) all still hold.
 - Map revision 104 (2026-12-23): looked first, built after. Because the user was playing (CS2), the review had to
   start headless: `--map-dump` writes every footprint (owner = nearest scripted / instanced node, one rect per
   building / tile / tree), routes, properties and markers; `tools/map_plan.py` draws a top-down plan with the border

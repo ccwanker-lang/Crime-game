@@ -1054,18 +1054,22 @@ def block_towers(x0, x1, z0, z1, styles, fmin, fmax, split, enter=0, site=False)
 
 XB = [(-48, 0), (12, 60), (72, 96)]
 ZB = [(150, 198), (210, 258), (270, 318)]
-PLAN = {  # (bx, bz) -> (styles, floors min, max, split) or "garage"; the middle block holds the landmarks
+PLAN = {  # (bx, bz) -> (styles, floors min, max, split[, enter[, site]]) or "garage" / "houses" / "park"
     # Point 75 (user, second round): lower again so the city fits the village - 3-8 floors, the landmarks 8-11.
     # Point 76: apartment blocks in the outer blocks, one enterable (stairs + lift to the roof) per marked block.
-    (0, 0): (["apartment", "apartment", "brick"], 4, 6, 3, 1), (0, 1): (["apartment", "glass", "bands"], 4, 7, 4, 0, True),
-    (0, 2): "garage",
-    (1, 0): (["glass", "bands"], 5, 8, 3), (1, 1): (["glass", "bands"], 8, 11, 2),
-    (1, 2): (["apartment", "bands", "brick"], 4, 8, 4, 0, True),
-    (2, 0): "garage", (2, 1): (["apartment"], 4, 6, 2, 1), (2, 2): (["apartment", "bands", "glass"], 4, 7, 3, 1),
+    # Map revision 105 (user 2026-12-23: "the city is too big, it doesn't fit the villages"): the height steps up from
+    # the village: row houses in the two north blocks ("houses", built in the map revision section further down),
+    # apartments 4-6 floors round the middle, ONE core block of 7-10 floors, a park (south-west) and one car park.
+    (0, 0): "houses", (1, 0): (["apartment", "brick", "bands"], 4, 6, 3, 1), (2, 0): "houses",
+    (0, 1): (["apartment", "apartment", "brick"], 4, 6, 3, 1, True), (1, 1): (["glass", "bands"], 7, 10, 2),
+    (2, 1): (["apartment", "brick"], 4, 6, 2, 1),
+    (0, 2): "park", (1, 2): (["apartment", "bands", "brick"], 4, 6, 4, 0, True), (2, 2): "garage",
 }
 for (bx, bz), plan in PLAN.items():
     x0, x1 = XB[bx]
     z0, z1 = ZB[bz]
+    if plan in ("houses", "park"):
+        continue  # (map revision section)
     if plan == "garage":
         gw, gd = (x1 - x0) - 3, min(40.0, (z1 - z0) - 3)
         put("city/parking_garage.tscn", ((x0 + x1) / 2, 0, (z0 + z1) / 2), 0, parent="City", name=uname("ParkingGarage"),
@@ -1073,13 +1077,9 @@ for (bx, bz), plan in PLAN.items():
     else:
         block_towers(x0, x1, z0, z1, *plan)
 # The east strip along the highway boulevard (x 108..140) and the skyline south of the last avenue.
-for z0, z1 in ZB:
-    block_towers(110, 138, z0, z1, ["apartment", "glass", "bands", "brick"], 3, 7, 2, 1 if z0 == ZB[0][0] else 0,
-                 z0 == ZB[2][0])
-SKYLINE = [(-36, 360, 30, 28, 7, "bands"), (6, 352, 24, 22, 9, "glass"), (40, 362, 26, 26, 11, "glass"),
-           (78, 352, 26, 22, 6, "brick"), (118, 362, 28, 28, 8, "glass")]
-for i, (cx, cz, w, d, fl, st) in enumerate(SKYLINE):
-    tower(cx, cz, w, d, fl, st, setback_from=fl - 2, antenna=fl >= 10, name=f"Skyscraper{i + 1}", shop_faces=1)
+for z0, z1 in ZB:  # (map revision 105: 3-5 floors, the town's edge)
+    block_towers(110, 138, z0, z1, ["apartment", "brick", "bands", "apartment"], 3, 5, 2, 0, z0 == ZB[2][0])
+# (Map revision 105: the five "skyline" towers south of the last avenue stood in the grass - removed; Bayview, 108.)
 # Plaza between the village and the city (z 114..138): trees and benches; a promenade along the coast (x -66).
 for i, x in enumerate(range(-40, 96, 16)):
     tx, tz, tr = x + crng.uniform(-2, 2), 126 + crng.uniform(-3, 3), crng.uniform(0, 360)
@@ -1456,6 +1456,8 @@ sc.node("ArmyBaseSpot", "Marker3D", "ArmyBase", props={"transform": xform((-112.
 nrng = random.Random(7171)
 FACING_ROT = {"S": 0, "N": 180, "E": 90, "W": 270}
 INTO = {"S": -1, "N": 1, "E": -1, "W": 1}  # from the street into the lot (z for S/N, x for E/W)
+## Map revision 105: the parent node for nhouse / nhedge / villa (NAV in the village; "City" south of it: no navmesh).
+NPARENT = [NAV]
 
 
 def _xz(along, depth, facing):
@@ -1477,7 +1479,7 @@ def nhouse(along, front, facing, w, depth=9.0, props=None, name=None):
     if props:
         p.update(props)
     return put(f"buildings/row_house_{nrng.choice('abcdef')}.tscn", (round(x, 2), 0, round(z, 2)),
-               FACING_ROT[facing] + nrng.uniform(-0.3, 0.3), props=p, name=name or uname("NHouse"))
+               FACING_ROT[facing] + nrng.uniform(-0.3, 0.3), props=p, name=name or uname("NHouse"), parent=NPARENT[0])
 
 
 def nrow(a0, a1, street_edge, facing, gardens=None):
@@ -1496,7 +1498,7 @@ def nrow(a0, a1, street_edge, facing, gardens=None):
 def nhedge(along0, along1, depth, facing, across=False):
     x, z = _xz((along0 + along1) / 2, depth, facing)
     rot = 0 if (facing in "SN") != across else 90
-    put("nature/hedge.tscn", (round(x, 2), 0, round(z, 2)), rot, name=uname("NHedge"),
+    put("nature/hedge.tscn", (round(x, 2), 0, round(z, 2)), rot, name=uname("NHedge"), parent=NPARENT[0],
         props={"size": v3(abs(along1 - along0), 1.2, 0.7), "hedge_seed": str(nrng.randint(1, 99))})
 
 
@@ -1511,21 +1513,21 @@ def villa(lot0, street_edge, facing, lot_w=12.0):
         "chimney": q(nrng.choice(["left", "right", "none"]))}, name=uname("Villa"))
     dx, dz = _xz(drive_a, street_edge + s * 6.0, facing)
     sx, sz = _xz(3.0, 12.0, facing)
-    paved(uname("Driveway"), dx, dz, sx, sz, "concrete", 0.04)
+    paved(uname("Driveway"), dx, dz, sx, sz, "concrete", 0.04, parent=NPARENT[0])
     if nrng.random() < 0.45:
         cx, cz = _xz(drive_a, street_edge + s * 5.0, facing)
         put("props/covered_car.tscn", (round(cx, 2), 0.04, round(cz, 2)), FACING_ROT[facing] + nrng.uniform(-4, 4),
-            name=uname("DrivewayCar"))
+            name=uname("DrivewayCar"), parent=NPARENT[0])
     a0, a1 = (lot0 + 0.3, lot0 + lot_w - 3.6) if left else (lot0 + 3.6, lot0 + lot_w - 0.3)
     nhedge(a0, a1, street_edge + s * 0.8, facing)
     # The hedge between this lot and the previous one (along the depth).
     hx, hz = _xz(lot0, street_edge + s * 7.5, facing)
     put("nature/hedge.tscn", (round(hx, 2), 0, round(hz, 2)), 90 if facing in "SN" else 0, name=uname("NHedge"),
-        props={"size": v3(12.0, 1.2, 0.6), "hedge_seed": str(nrng.randint(1, 99))})
+        parent=NPARENT[0], props={"size": v3(12.0, 1.2, 0.6), "hedge_seed": str(nrng.randint(1, 99))})
     if nrng.random() < 0.5:
         tx, tz = _xz(lot0 + nrng.uniform(2, lot_w - 2), street_edge + s * 13.0, facing)
         put("nature/tree_medium.tscn", (round(tx, 2), 0, round(tz, 2)), nrng.uniform(0, 360), name=uname("GardenTree"),
-            props={"tree_seed": str(nrng.randint(1, 999))})
+            parent=NPARENT[0], props={"tree_seed": str(nrng.randint(1, 999))})
 
 
 def nshop(along, street_edge, facing, w, sign, awning_col):
@@ -1734,6 +1736,115 @@ city_junctions += [[-6, -84], [18, -84], [54, -84], [66, -48], [66, -84], [90, -
 city_routes.append(lane_route([(30, 60), (30, 84), (-66, 84), (-66, 60)]))
 city_routes.append(lane_route([(30, 0), (90, 0), (90, -48), (30, -48)]))
 city_junctions += [[30, 84], [-66, 84], [HWY_X, 84], [90, 0]]
+
+
+# --------------------------------------------------------------------------- map revision (points 105-108)
+# User 2026-12-23: "the city is too big and doesn't fit the villages; one whole that grows together". Plan in
+# docs/map_plan.png / docs/map_review.md. Own random stream (the rest of the map keeps its layout).
+rrng = random.Random(10505)
+NPARENT[0] = "City"
+CITY_SHOPS = [("BAKERY ROSA", col(0.55, 0.3, 0.12)), ("NEWSAGENT", col(0.15, 0.25, 0.5)), ("BUTCHER", col(0.6, 0.12, 0.1)),
+              ("LAUNDRY", col(0.2, 0.45, 0.55)), ("GREENGROCER", col(0.2, 0.45, 0.15)), ("TAILOR", col(0.35, 0.2, 0.35)),
+              ("KEYS + SHOES", col(0.4, 0.35, 0.15)), ("TEA HOUSE", col(0.3, 0.15, 0.1)), ("BIKES", col(0.1, 0.35, 0.3)),
+              ("PHONE FIX", col(0.15, 0.15, 0.2))]
+_shop_i = [0]
+
+
+def corner_shop(along, edge, facing, w=7.0):
+    name, awn = CITY_SHOPS[_shop_i[0] % len(CITY_SHOPS)]
+    _shop_i[0] += 1
+    return nshop(along, edge, facing, w, name, awn)
+
+
+def courtyard(x0, x1, z0, z1, n):
+    """Back gardens in the middle of a block: trees, shrubs, a few hedges."""
+    for i in range(n):
+        x, z = rrng.uniform(x0 + 1.5, x1 - 1.5), rrng.uniform(z0 + 1.5, z1 - 1.5)
+        if rrng.random() < 0.55:
+            put("nature/tree_medium.tscn", (round(x, 1), 0, round(z, 1)), rrng.uniform(0, 360), parent="City",
+                name=uname("YardTree"), props={"tree_seed": str(rrng.randint(1, 999))})
+        else:
+            put(f"nature/shrub_{rrng.choice('abcd')}.tscn", (round(x, 1), 0, round(z, 1)), rrng.uniform(0, 360),
+                parent="City", name=uname("YardShrub"))
+
+
+def house_block(x0, x1, z0, z1, sides="NSWE", shops=2):
+    """Point 105: a city block of row houses round back gardens; fronts on the pavement edge of each street side
+    (N = the street north of the block), `shops` corner shops at the ends of the north / south rows."""
+    d = 9.5  # (house depth + a little: the side rows start behind the corner houses)
+    if "N" in sides:
+        a0 = x0
+        if shops > 0:
+            corner_shop(x0 + 3.5, z0, "N")
+            a0 = x0 + 7.2
+        nrow(a0, x1, z0, "N")
+    if "S" in sides:
+        a1 = x1
+        if shops > 1:
+            corner_shop(x1 - 3.5, z1, "S")
+            a1 = x1 - 7.2
+        nrow(x0, a1, z1, "S")
+    zs0 = z0 + (d if "N" in sides else 0.0)
+    zs1 = z1 - (d if "S" in sides else 0.0)
+    if "W" in sides:
+        nrow(zs0, zs1, x0, "W")
+    if "E" in sides:
+        nrow(zs0, zs1, x1, "E")
+    cx0 = x0 + (d if "W" in sides else 0.0)
+    cx1 = x1 - (d if "E" in sides else 0.0)
+    courtyard(cx0, cx1, zs0, zs1, int((cx1 - cx0) * (zs1 - zs0) / 90))
+
+
+# 105: the two north blocks of the old city grid (next to the village) = row houses + corner shops.
+house_block(-48, 0, 150, 198, "NSWE", 2)
+house_block(72, 96, 150, 198, "WE", 0)
+corner_shop(84.0, 150.0, "N", 5.5)  # (the north end of the narrow block: a shop on the avenue)
+
+
+def city_park(x0, x1, z0, z1):
+    """Point 105: the south-west block becomes a park - cross paths, a pond with a stone rim, trees, benches,
+    lamps, a playground. Green on purpose next to the core."""
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    paved("CityParkPathX", cx, cz, x1 - x0, 2.6, "sidewalk", 0.03, parent="City")
+    paved("CityParkPathZ", cx, cz, 2.6, z1 - z0, "sidewalk", 0.03, parent="City")
+    paved("CityParkRing", cx, cz, 26.0, 26.0, "cobbles", 0.03, parent="City")
+    px_, pz_ = cx + 10.5, cz + 10.5
+    pbox("CityParkPondRim", (px_, 0.0, pz_), (13.0, 0.35, 9.0), "bluestone", parent="City")
+    pbox("CityParkPond", (px_, 0.0, pz_), (12.0, 0.38, 8.0), "water", parent="City", collision=False)
+    put("nature/hedge.tscn", (cx - 11.5, 0, cz - 11.5), 0, parent="City", name=uname("ParkHedge"),
+        props={"size": v3(10.0, 1.0, 0.7), "hedge_seed": "3"})
+    spots = []
+    while len(spots) < 22:
+        x, z = rrng.uniform(x0 + 2, x1 - 2), rrng.uniform(z0 + 2, z1 - 2)
+        if abs(x - cx) < 3.5 or abs(z - cz) < 3.5 or (abs(x - cx) < 14 and abs(z - cz) < 14):
+            continue
+        if any((x - a) ** 2 + (z - b) ** 2 < 30 for a, b in spots):
+            continue
+        spots.append((x, z))
+        put(f"nature/tree_{rrng.choice(['medium', 'medium', 'large'])}.tscn", (round(x, 1), 0, round(z, 1)),
+            rrng.uniform(0, 360), parent="City", name=uname("CityParkTree"), props={"tree_seed": str(rrng.randint(1, 999))})
+    for (x, z, r) in [(cx - 6, cz - 2.2, 0), (cx + 6, cz - 2.2, 0), (cx - 2.2, cz - 8, 270), (cx - 2.2, cz + 6, 270),
+                      (cx - 9, cz + 2.2, 180), (cx + 2.2, cz - 15, 90)]:
+        put("props/bench.tscn", (x, 0.03, z), r, parent="City", name=uname("CityBench"))
+    for (x, z) in [(cx - 13, cz - 1.8), (cx + 13, cz + 1.8), (cx + 1.8, cz - 13), (cx - 1.8, cz + 13)]:
+        put("props/street_lamp.tscn", (x, 0.03, z), 0, parent="City", name=uname("ParkLamp"))
+    put("props/trash_can.tscn", (cx + 1.8, 0.03, cz - 4.5), 0, parent="City", name=uname("ParkBin"))
+    put("props/trash_can.tscn", (cx - 1.8, 0.03, cz + 4.5), 0, parent="City", name=uname("ParkBin"))
+    # Playground (north-west quarter): sandpit + swings.
+    gx, gz = cx - 12.0, cz - 13.0
+    pbox("CityParkSandpit", (gx, 0.0, gz), (5.0, 0.25, 5.0), "planks", col(0.55, 0.42, 0.28), parent="City")
+    paved("CityParkSand", gx, gz, 4.4, 4.4, "soil", 0.27, parent="City")
+    for x in (gx + 4.5, gx + 8.0):
+        for z in (gz - 1.0, gz + 1.0):
+            pbox(uname("SwingPost"), (x, 0.0, z), (0.15, 2.4, 0.15), "item_metal", col(0.2, 0.45, 0.8), parent="City")
+        pbox(uname("SwingBar"), (x, 2.4, gz), (0.15, 0.12, 2.15), "item_metal", col(0.2, 0.45, 0.8), parent="City",
+             collision=False)
+    pbox("CityParkSwingTop", (gx + 6.25, 2.4, gz), (3.65, 0.12, 0.12), "item_metal", col(0.2, 0.45, 0.8), parent="City",
+         collision=False)
+
+
+city_park(-48, 0, 270, 318)
+NPARENT[0] = NAV
 with open(_os.path.join(ROOT, "data", "city", "city.json"), "w") as _f:
     _json.dump({"routes": city_routes, "junctions": city_junctions, "lights": city_lights, "cars": 8}, _f, indent=1)
 
