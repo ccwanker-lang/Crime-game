@@ -632,6 +632,13 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Merge of B 39 (2026-12-23: rain sound, townsfolk hurry / go home in the rain) + traffic car perf (B's request: the 24
+  traffic cars cost ~3 ms in the village). The cost was the route maths, not the physics: every car took ~145 baked-
+  curve samples per physics tick (bend look-ahead 21 curvatures x 6 samples). `TrafficRoute.curvature` now reads a
+  table (0.5 m steps, built once per route, linear in between; `curvature_exact` keeps the old maths) and
+  `Car._bend_speed` a per-route `bend_table` (the lower of the two neighbouring steps: never late for a bend);
+  `_place_on` samples positions only (`pos_at`); the lane-sensing query is made once per car. Village A-B: car
+  processing 3.0 -> 0.9 ms/frame; same driving (traffic / lights / vehicles / pass / city checks pass).
 - Merge of B 34-38 (2026-12-14), performance after it (rule: optimise first). Measured with an explicit
   `--quality=high` (the probe without it runs the project's own sun shadow, not a quality level). Fixes, all cheap
   in look: (1) NPCs further than the FULL radius (45 m) cast no shadow (`Pedestrian._lod_shadows`, on LOD change):

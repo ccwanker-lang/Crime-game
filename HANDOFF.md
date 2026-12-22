@@ -139,3 +139,6 @@
 - 2026-12-14: merged B 34-38 (city life: diners, walkers, builders, prison life, army day; pass bug + shop_sellers
   fixed by B). Perf pass after it (see DESIGN Decisions "Merge of B 34-38"): High village / bakery ~80-86 (< 90),
   CPU-bound; asked B about fewer NPCs / cars on High. Still open at B: rain sound.
+- 2026-12-23: merged B 39 (rain). Traffic cars: curvature / bend tables (3.0 -> 0.9 ms in the village). NEXT: the user's big map
+  revision (map review tool --map-review, docs/map_review.md, new layout plan, smaller city, links, rich quarter) and
+  the fixed "never disturb the user" rule (CLAUDE.md).
