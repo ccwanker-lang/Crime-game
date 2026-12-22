@@ -12,6 +12,7 @@ const SPOTS: Array[Array] = [
 	["city", Vector3(60.5, 0.3, 270.0), Vector3(36.0, 6.0, 210.0)],
 	["army_base", Vector3(-60.0, 0.3, -372.0), Vector3(60.0, 2.0, -400.0)],
 	["village", Vector3(-8.0, 0.3, -4.6), Vector3(-40.0, 2.0, -4.6)],
+	["bakery", Vector3(37.7, 0.3, -6.9), Vector3(41.5, 0.8, -8.6)],  # (inside, looking out of the shop window)
 ]
 const SETTLE: float = 8.0
 const BASE_TIME: float = 6.0
@@ -317,6 +318,24 @@ func _ablate(what: String, me: Player) -> Callable:
 		undo.append(func() -> void:
 			if is_instance_valid(o):
 				o.set(prop, old))
+	if what.begins_with("proc:"):
+		# Every node of one scripted class: process + physics process off (which class costs the frame time).
+		var cls: String = what.trim_prefix("proc:")
+		var st: Array[Node] = [get_tree().root]
+		while not st.is_empty():
+			var n: Node = st.pop_back()
+			for c: Node in n.get_children():
+				st.append(c)
+			if n != self and _kind(n) == cls and (n.is_processing() or n.is_physics_processing()):
+				var nn: Node = n
+				var p1: bool = n.is_processing()
+				var p2: bool = n.is_physics_processing()
+				nn.set_process(false)
+				nn.set_physics_process(false)
+				undo.append(func() -> void:
+					if is_instance_valid(nn):
+						nn.set_process(p1)
+						nn.set_physics_process(p2))
 	if what.begins_with("ai:"):
 		var k: String = what.trim_prefix("ai:")
 		for n: Node in get_tree().get_nodes_in_group(&"npc"):

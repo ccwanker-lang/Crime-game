@@ -267,6 +267,8 @@ func _carry_loop(key: String, npc: CityWalker) -> void:
 			break
 		npc.anim_state = Pedestrian.Anim.IDLE
 		await get_tree().create_timer(randf_range(1.0, 2.0) / speed).timeout
+		if not _alive(key, npc):  # (A: the builder can be freed during the wait)
+			break
 		npc.carry = 0
 		deliveries += 1
 		await _go(npc, pallet)

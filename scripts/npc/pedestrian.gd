@@ -203,9 +203,29 @@ func set_lod(l: int) -> void:
 			set_physics_process(true)
 		visible = true
 		_resting = 0
+	_lod_shadows(l == Lod.FULL)
 	if _anim:
 		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL if l != Lod.FULL 				else AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 	lod = l
+
+
+## Perf (detail round): only FULL NPCs (near a player) cast shadows - a shadow 45+ m away is hardly seen but doubles
+## the NPC's draw calls. Meshes that never cast one (gear, labels) stay off.
+var _shadow_meshes: Array[GeometryInstance3D] = []
+var _shadow_scan: bool = false
+
+
+func _lod_shadows(on: bool) -> void:
+	if not _shadow_scan:
+		_shadow_scan = true
+		for n: Node in find_children("*", "GeometryInstance3D", true, false):
+			var g := n as GeometryInstance3D
+			if g.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and not g is Label3D:
+				_shadow_meshes.append(g)
+	var mode := GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for g: GeometryInstance3D in _shadow_meshes:
+		if is_instance_valid(g):
+			g.cast_shadow = mode
 
 
 ## NpcStreamer (MID): advance the animation by hand at a low rate.

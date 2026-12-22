@@ -367,6 +367,11 @@ Godot console exe:
   `PropScatter` (scripts/procgen/prop_scatter.gd, `prefab_path`, `spots` x,y,z,yaw; MultiMesh + collision), gen_world nodes
   City/Street* (drng), StreetProp `bikes` / `flowers` (prefabs bike_rack_bikes / flower_planter). Scenarios rain,
   dawn_mist, street_detail; checks weather, street_detail.
+- City life (B 34-38): `DinerLife` (scripts/shops/diner_life.gd, DinerSeat markers), `CityWalker` roles (SHOPPER/JOGGER/
+  PRAM/DOG/BUILDER/INMATE, synced `carry`), `SiteCrew` (BuilderSpot markers), `PrisonLife`, `ArmyLife` (Soldier errands);
+  flags --no-diners / --no-builders / --no-prison-life / --no-army-life; scenarios diners, city_crowd, city_cafe, builders,
+  prison_life, army_day. Perf: MID NPCs no shadows (`Pedestrian._lod_shadows`), WorldLod `INTERIOR_RANGE` + flat ground
+  no shadows, perf probe `--perf-abl=proc:<Class>` + spot "bakery"; measure with `--quality=high`.
 - Quality (B part 32): `QualityProfile` (scripts/perf/quality_profile.gd, `apply`, `auto_level()`), `--quality=low|medium|
   high|ultra`, `--render-scale=X`, scenario fps_busy, `--fps-measure` (FpsMeter -> screenshots/fps_log.txt), check
   quality_levels. Shop sellers (B part 33): `ShopStaff.populate` (till = cash_register or Marker3D `ShopkeeperSpot*` +

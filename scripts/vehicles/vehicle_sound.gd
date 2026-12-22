@@ -113,6 +113,14 @@ func _physics_process(delta: float) -> void:
 		_last_pos = pos
 		_last_yaw = yaw
 		return
+	# Out of earshot: only keep the last position (so speed is right when it comes near), nothing else.
+	if not _near():
+		_last_pos = pos
+		_last_yaw = yaw
+		if _active:
+			_active = false
+			_stop_all()
+		return
 	var flat: Vector3 = pos - _last_pos
 	flat.y = 0.0
 	var v: float = flat.length() / delta
