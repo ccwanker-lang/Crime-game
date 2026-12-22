@@ -21,6 +21,24 @@
   items, money, time of day, a place or NPCs themselves. Check every new scenario with
   `-- --scenario=<name> --scenario-quit --port=7790 --name=Tester` (headless; prints a `[ScenarioCheck]` line).
 
+## Never disturb the user (HARD RULE, user 2026-12-23; replaces every older "leave the game open" habit)
+The user often plays another game (e.g. CS2) while we work. Test and tool runs must NEVER disturb them:
+1. Before EVERY run that opens a window (screenshots, `--map-review`, FPS / perf, scenarios with an image): check
+   with `tasklist` whether a game runs (`cs2.exe`, any other process that is fullscreen / in the foreground, and the
+   user's own game instance). If something runs: open NO window. Run only `--headless` checks and put the render
+   runs in a queue in A.md / B.md ("wacht op vrije pc"). Check again every 10 minutes; run them only when no game
+   runs any more. `python tools/bg_godot.py ...` does this check itself (exit code 3 = "busy, queued").
+2. Even when no game runs: start render runs with an `override.cfg` holding `display/window/size/mode = 1`
+   (minimized) and `display/window/size/no_focus = true`, and start the process with `start /min`, so it never
+   gets the foreground focus. `tools/bg_godot.py` does all of this (writes + removes the override.cfg, adds `--bg`
+   -> `BackgroundRun` autoload: NO_FOCUS flag, master bus muted). Always launch Godot through it, never directly.
+3. Every run with `--audio-driver Dummy` (bg_godot.py adds it; also for headless runs and netcheck).
+4. Never open or close the user's own game (no "open it so you can look"). To have the user test something: give
+   the F9 scenario name; they start it themselves.
+5. Keep CPU / GPU use reasonable: never several heavy renders at once; one FPS measurement after the other.
+Check of the rule: `python tools/focus_watch.py python tools/bg_godot.py ...` prints whether the foreground window
+ever changed.
+
 ## Performance rules (HARD RULE, user 2026-11-24)
 The game must run smoothly on an average / weaker PC too, not only on the user's RTX 5060 Ti.
 - Target: at least 60 FPS on "medium" on a mid-range PC (GTX 1660 / RX 6600, 16 GB RAM), playable (30+ FPS) on "low"
