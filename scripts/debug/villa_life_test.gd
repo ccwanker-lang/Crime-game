@@ -15,7 +15,7 @@ static func run(t: Node, world: Node3D) -> void:
 	var sp: Dictionary = vl.spots
 	var centre: Vector3 = sp["centre"]
 	report.call(Zones.zone_at(centre) == &"villas" and Zones.zone_name(centre) == "the villas",
-			"the rich quarter is zone 'villas' (%s, %s)" % [VillaLife.rects[0], "A's markers" if sp["from_markers"] else "Villa* cluster"])
+			"the rich quarter is zone 'villas' (%s, %s)" % [VillaLife.rects[0], sp["source"]])
 	report.call((sp["gates"] as Array).size() >= 1 and (sp["gardens"] as Array).size() >= 2 and (sp["loop"] as Array).size() >= 3,
 			"places: %d gates, %d garden spots, a loop of %d points, %d chat spots" % [(sp["gates"] as Array).size(),
 			(sp["gardens"] as Array).size(), (sp["loop"] as Array).size(), (sp["chats"] as Array).size()])

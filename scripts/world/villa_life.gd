@@ -2,8 +2,9 @@ class_name VillaLife
 extends Node
 ## Villa district prep (session B, 2026-12-23, user: "A maakt een rijke villawijk"): life in the rich quarter.
 ## Node World/VillaLife, made by Zones._on_world on every peer; NPC logic on the host, parked cars local on every peer.
-## Where: A's markers when they exist (see MARKERS below / B.md), else the biggest cluster of `Villa*` buildings on
-## today's map (Garden Row) so everything works and can be tested before A's new district is there.
+## Where (first that exists): A's markers (see MARKERS below / B.md); else A's Bayview (map revision 108: its
+## `VillaGate*` SlidingGates, `VillaCar*` driveway cars and VillaClassic / VillaModern houses - `_from_bayview`);
+## else the biggest cluster of `Villa*` buildings (the old Garden Row villas).
 ## - Zone &"villas" (`in_district`, Zones.zone_at): rich residents' deals pay Zones.PRICE[&"villas"].
 ## - Rich residents (CityWalker RICH, suits / dresses) stroll (one with a dog) and chat at their gates; joggers in the
 ##   morning and evening; gardeners (green, bucket hat) trim the hedges / rake the lawns by day; security in dark
@@ -17,7 +18,7 @@ extends Node
 ##
 ## MARKERS (A, optional; all found by name anywhere in the World):
 ##   VillaDistrict*  Node3D, meta "size" = Vector2(x extent, z extent) round it: the zone (several allowed).
-##   VillaGate*      Marker3D: a security guard, -Z = where he looks (the street).
+##   VillaGuard*     Marker3D: a security guard, -Z = where he looks (the street). (Not "VillaGate": A's gates.)
 ##   VillaDriveway*  Marker3D: a parked expensive car, -Z = the car's front.
 ##   VillaGarden*    Marker3D: a gardener's work spot, -Z = towards the hedge / bed; meta "task" = "hedge" | "lawn".
 ##   VillaJog1..n    Marker3D: the jog / stroll loop in order (closed, straight clear legs).
@@ -138,7 +139,7 @@ func setup() -> void:
 		if nm.begins_with("Villa") or nm.begins_with("Driveway"):
 			(found.get_or_add(_prefix(nm), []) as Array).append(n)
 		stack.append_array(n.get_children())
-	spots = {"gates": [], "driveways": [], "gardens": [], "loop": [], "patrol": [], "chats": [], "from_markers": false,
+	spots = {"gates": [], "driveways": [], "gardens": [], "loop": [], "patrol": [], "chats": [], "from_markers": false, "nav": true, "source": "villas",
 			"centre": Vector3.ZERO}
 	for d: Node in found.get("VillaDistrict", []):
 		if d is Node3D and d.has_meta(&"size"):
@@ -147,7 +148,12 @@ func setup() -> void:
 			rects.append(Rect2(c.x - size.x / 2.0, c.z - size.y / 2.0, size.x, size.y))
 	if not rects.is_empty():
 		spots["from_markers"] = true
+		spots["source"] = "markers"
 		_from_markers(found)
+	elif not (found.get("VillaGate", []) as Array).is_empty() and not (found.get("VillaCar", []) as Array).is_empty():
+		spots["source"] = "bayview"
+		spots["nav"] = false
+		_from_bayview(found)
 	else:
 		_from_villas(found)
 	if rects.is_empty():
@@ -157,13 +163,13 @@ func setup() -> void:
 	spots["centre"] = Vector3(r.get_center().x, 0.1, r.get_center().y)
 	_park_cars()
 	print("[VillaLife] district %s (%s): %d gates, %d driveways (%d cars parked), %d garden spots, loop %d points, %d chat spots" % [
-			rects, "A's markers" if spots["from_markers"] else "fallback: the Villa* cluster", spots["gates"].size(),
+			rects, {"markers": "A's markers", "bayview": "A's Bayview"}.get(spots["source"], "fallback: the Villa* cluster"), spots["gates"].size(),
 			spots["driveways"].size(), parked.size(), spots["gardens"].size(), spots["loop"].size(), spots["chats"].size()])
 
 
 static func _prefix(nm: String) -> String:
-	for p: String in ["VillaDistrict", "VillaGate", "VillaDriveway", "VillaGarden", "VillaJog", "VillaPatrol",
-			"VillaChat", "DrivewayCar", "Driveway"]:
+	for p: String in ["VillaDistrict", "VillaGuard", "VillaGate", "VillaDriveway", "VillaGarden", "VillaJog",
+			"VillaPatrol", "VillaChat", "VillaCar", "VillaClassic", "VillaModern", "DrivewayCar", "Driveway"]:
 		if nm.begins_with(p):
 			return p
 	return "Villa"
@@ -185,13 +191,114 @@ static func _numbered(list: Array, prefix: String) -> Array[Vector3]:
 
 
 func _from_markers(found: Dictionary) -> void:
-	for kind: Array in [["VillaGate", "gates"], ["VillaDriveway", "driveways"], ["VillaGarden", "gardens"],
+	for kind: Array in [["VillaGuard", "gates"], ["VillaDriveway", "driveways"], ["VillaGarden", "gardens"],
 			["VillaChat", "chats"]]:
 		for n: Node in found.get(kind[0], []):
 			if n is Node3D:
 				(spots[kind[1]] as Array).append(_spot(n as Node3D))
 	spots["loop"] = _numbered(found.get("VillaJog", []), "VillaJog")
 	spots["patrol"] = _numbered(found.get("VillaPatrol", []), "VillaPatrol")
+
+
+## A's Bayview (map revision 108): one lot per `VillaGate*` (a SlidingGate in the front hedge) with its `VillaCar*`
+## (a DisplayCar on the drive, 6 m inside) and a VillaClassic / VillaModern house. No navmesh there (under City):
+## everyone walks straight lines or is put on the spot unseen. The loop = the pavement in front of the longest row
+## of gates (the north side of Bayview Lane).
+func _from_bayview(found: Dictionary) -> void:
+	var houses: Array[Node3D] = []
+	for k: String in ["VillaClassic", "VillaModern"]:
+		for n: Node in found.get(k, []):
+			if n is Node3D:
+				houses.append(n as Node3D)
+	var cars: Array[Node3D] = []
+	for n: Node in found.get("VillaCar", []):
+		if n is Node3D:
+			cars.append(n as Node3D)
+	var box := Rect2()
+	var first: bool = true
+	var rows: Dictionary = {}  # "out dir|line" -> [pave points]
+	var i: int = 0
+	var gates: Array = found.get("VillaGate", [])
+	gates.sort_custom(func(a: Node, b: Node) -> bool: return String(a.name).trim_prefix("VillaGate").to_int() 			< String(b.name).trim_prefix("VillaGate").to_int())
+	for g: Node in gates:
+		if not (g is Node3D):
+			continue
+		var gate: Vector3 = (g as Node3D).global_position
+		var car: Node3D = _nearest(cars, gate)
+		if car == null or car.global_position.distance_to(gate) > 12.0:
+			continue
+		var out: Vector3 = gate - car.global_position
+		out.y = 0.0
+		out = out.normalized()
+		var along := Vector3(-out.z, 0, out.x)
+		var house: Node3D = _nearest(houses, car.global_position)
+		var side: float = 1.0
+		if house:
+			side = signf((house.global_position - gate).dot(along))
+			if side == 0.0:
+				side = 1.0
+		var face: float = _yaw_to(out)
+		for p: Vector3 in [gate, car.global_position] + ([house.global_position] if house else []):
+			if first:
+				box = Rect2(Vector2(p.x, p.z), Vector2.ZERO)
+				first = false
+			box = box.expand(Vector2(p.x, p.z))
+		# Security on the verge beside the gate (not in the opening), looking at the lane.
+		if i % 2 == 0 and (spots["gates"] as Array).size() < MAX_GATES:
+			(spots["gates"] as Array).append({"pos": _flat(gate + out * 1.3 - along * side * 3.6), "yaw": face, "task": ""})
+		# The gardener: along the inside of the front hedge on the house side, then on the lawn.
+		(spots["gardens"] as Array).append({"pos": _flat(gate - out * 1.6 + along * side * 6.5), "yaw": face,
+				"task": "hedge"})
+		(spots["gardens"] as Array).append({"pos": _flat(gate - out * 6.5 + along * side * 5.0), "yaw": face + PI / 2.0,
+				"task": "lawn"})
+		# Two neighbours chatting on the verge in front of the 2nd and 4th lot.
+		if i == 1 or i == 3:
+			(spots["chats"] as Array).append({"pos": _flat(gate + out * 1.6 + along * side * 5.5), "yaw": face + PI,
+					"task": ""})
+		(spots["driveways"] as Array).append({"pos": car.global_position, "yaw": car.global_rotation.y, "task": "",
+				"replace": car})
+		var key: String = "%.1f,%.1f|%d" % [out.x, out.z, roundi(gate.dot(out))]
+		(rows.get_or_add(key, []) as Array).append(_flat(gate + out * 4.0))
+		i += 1
+	if first:
+		return
+	rects.append(box.grow(12.0))
+	var best: Array = []
+	for k: String in rows:
+		if (rows[k] as Array).size() > best.size():
+			best = rows[k]
+	if best.size() >= 2:
+		var dir: Vector3 = ((best[-1] as Vector3) - (best[0] as Vector3))
+		dir.y = 0.0
+		dir = dir.normalized()
+		best.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.dot(dir) < b.dot(dir))
+		var loop: Array[Vector3] = [(best[0] as Vector3) - dir * 6.0]
+		for p: Vector3 in best:
+			loop.append(p)
+		loop.append((best[-1] as Vector3) + dir * 6.0)
+		spots["loop"] = loop
+		spots["patrol"] = loop.duplicate()
+
+
+static func _nearest(list: Array[Node3D], to: Vector3) -> Node3D:
+	var best: Node3D = null
+	var best_d: float = INF
+	for n: Node3D in list:
+		var d: float = n.global_position.distance_to(to)
+		if d < best_d:
+			best_d = d
+			best = n
+	return best
+
+
+## On the ground (a ray down from 3 m; no navmesh in Bayview).
+func _flat(p: Vector3) -> Vector3:
+	var w := get_parent() as Node3D
+	if w == null or not w.is_inside_tree():
+		return p
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 3.0, p + Vector3.DOWN * 3.0, 1)
+	var hit: Dictionary = w.get_world_3d().direct_space_state.intersect_ray(q)
+	return Vector3(p.x, (hit["position"] as Vector3).y + 0.05, p.z) if not hit.is_empty() else Vector3(p.x, 0.15, p.z)
 
 
 ## Today's map: the biggest cluster of Villa* buildings (within 22 m of each other) is the rich quarter.
@@ -276,6 +383,9 @@ func _park_cars() -> void:
 	var i: int = 0  # (headless: only the bodies - the host's NPCs walk round them)
 	for d: Dictionary in spots["driveways"]:
 		var kind: int = ProcCar.LUXURY_KINDS[i % ProcCar.LUXURY_KINDS.size()]
+		var old: Variant = d.get("replace")
+		if is_instance_valid(old):
+			(old as Node).queue_free()  # (A's everyday DisplayCar on a Bayview drive -> an expensive one)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash(str(d["pos"]))
 		var car := StaticBody3D.new()
@@ -488,7 +598,10 @@ func _step(key: String, e: Dictionary, r: Dictionary, npc: Pedestrian) -> void:
 					and randf() < 0.12:
 				npc.anim_state = Pedestrian.Anim.TALK if npc.anim_state != Pedestrian.Anim.TALK else Pedestrian.Anim.IDLE
 		"cop":
-			pass  # (PoliceOfficer._patrol walks the beat round its home by itself)
+			# On a navmesh PoliceOfficer._patrol walks the beat by itself; without one (Bayview) they walk the loop.
+			var cop := npc as PoliceOfficer
+			if cop and cop.target == null and not cop.is_busy() and not spots.get("nav", true):
+				_loop_step(npc, r, Pedestrian.Anim.WALK, randf_range(6.0, 15.0))
 
 
 ## Stand at `pos` facing `yaw` (walk there first). True once there.

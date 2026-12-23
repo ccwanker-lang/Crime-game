@@ -336,7 +336,7 @@ func _seen(p: Vector3) -> bool:
 
 func _spawn(pl: Dictionary) -> Pedestrian:
 	var at: Vector3 = _street_spot(pl)
-	var npc: Pedestrian = Zones.add_resident(at, randf() * TAU, &"diner")
+	var npc: Pedestrian = Zones.add_resident(at, randf() * TAU, &"diner", CityLife.sit_variant(randi()))
 	if npc:
 		npc.set_meta(&"diner", true)
 		guests += 1
@@ -471,7 +471,7 @@ func _guest(i: int, s: int, already: bool = false) -> void:
 	var key: String = "%d:%d" % [i, s]
 	var pl: Dictionary = places[i]
 	var seat: Dictionary = pl["seats"][s]
-	var npc: Pedestrian = Zones.add_resident(seat["stand"], 0.0, &"diner") if already else _spawn(pl)
+	var npc: Pedestrian = Zones.add_resident(seat["stand"], 0.0, &"diner", CityLife.sit_variant(randi())) if already else _spawn(pl)
 	if npc == null:
 		return
 	if already:

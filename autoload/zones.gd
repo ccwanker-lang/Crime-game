@@ -111,12 +111,12 @@ static func zone_at(pos: Vector3) -> StringName:
 		return &"army"
 	if SLUM_RECT.has_point(p):
 		return &"slums"
+	if VillaLife.in_district(pos):
+		return &"villas"  # (before the city: A's Bayview lies against the city's south edge)
 	if CITY_RECT.has_point(p):
 		return &"city"
 	if bunker and is_instance_valid(bunker) and bunker.contains(pos):
 		return &"bunker"
-	if VillaLife.in_district(pos):
-		return &"villas"  # (the rich quarter: A's VillaDistrict markers, else the villas cluster - VillaLife)
 	return &""
 
 
@@ -572,6 +572,8 @@ func _residents_tick() -> void:
 				if npc == null and _now() >= float(r.get("back", 0.0)):
 					var nr: Dictionary = sp.duplicate()
 					var variant: int = CityLife.office_variant(hash(sp["key"])) if zone == &"city" else -1
+					if zone == &"city" and str(sp.get("kind", "")) == "sit":
+						variant = CityLife.sit_variant(hash(sp["key"]))  # (not every model can sit)
 					nr["npc"] = add_resident(sp["pos"], sp["yaw"], zone, variant, int(sp.get("role", -1)))
 					_residents[sp["key"]] = nr
 	for key: String in _residents.keys():

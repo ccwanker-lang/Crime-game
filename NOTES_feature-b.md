@@ -1760,6 +1760,15 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
   _city` (meta size) override ARMY_RECT / SLUM_RECT / CITY_RECT (now static vars, DEFAULT_* consts), `ArmyGateSpot`
   the army gate; `Staff.apply_district_markers(world)`: `DealerDistrict_<id>` moves a dealer district's anchor (or adds
   one). No markers = today's values.
+- After the merge of A's map revision 108: VillaLife reads A's **Bayview** by itself (`_from_bayview`): one lot per
+  `VillaGate*` SlidingGate + its `VillaCar*` DisplayCar + nearest VillaClassic / VillaModern; security beside every
+  2nd gate on the verge, gardener spots at the hedge / on the lawn, the loop = pavement along the longest gate row
+  (north side of Bayview Lane), A's sedans / hatches on the drives swapped for luxury cars. No navmesh there: people
+  walk straight, cops walk the loop (`spots.nav` false). Marker names for A's own guards: `VillaGuard*` (not
+  VillaGate, that is A's gate). `Zones.zone_at` checks villas before the city (Bayview touches CITY_RECT).
+- Fix (A's 105 renamed the seats): only Pedestrian.VARIANTS 0-6 have a "Sitting" animation; city "sit" spots and
+  DinerLife guests now always get one of those (`CityLife.SIT_VARIANTS` / `sit_variant`) - 6 of 9 city sitters
+  used to stand up (check zones "city life" failed on main too).
 - Check villa_life, scenario villas, flag `--no-villa-life`.
 
 ## Decisions (what + why)
@@ -1770,9 +1779,11 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
 - Luxury cars are new ProcCar kinds (not a flag on Car): every car code path (collision, wheels, sound) works
   unchanged; only two one-line changes in A's traffic files (paint_for, COMMON_KINDS).
 - Security calls the police on a drawn gun they see, not on every passer-by: higher risk without punishing a walk.
+- Bayview read from A's existing node names instead of waiting for new markers: A built the villas without markers;
+  names are stable (generator), markers still win when A adds them.
 
 ## Te testen door Curry
-- `villas` (F9): de villastraat om 10:15. Nette bewoners wandelen (een met hond) en twee staan te praten, een jogger,
+- `villas` (F9): Bayview Lane (de villawijk van A, zuid van de stad) om 10:15. Nette bewoners wandelen (een met hond) en twee staan te praten, een jogger,
   tuinmannen in het groen met heggenschaar / hark, beveiligers in donker pak bij de poorten (blijf bij een poort
   hangen: ze sturen je weg; trek een wapen: ze bellen de politie). Dure auto's (grote sedan, sportwagen, SUV) op de
   opritten en in het verkeer, twee extra agenten lopen rond. Je hebt 4 zakjes PREMIUM wiet: binnen een minuut sms't

@@ -93,6 +93,14 @@ static func office_variant(seed_value: int) -> int:
 	return OFFICE_VARIANTS[absi(seed_value) % OFFICE_VARIANTS.size()] % Pedestrian.VARIANTS.size()
 
 
+## Variants whose model has a "Sitting" animation (only the first seven Quaternius models do): for "sit" spots.
+const SIT_VARIANTS: Array[int] = [2, 6, 1, 5, 2, 3, 0, 4]
+
+
+static func sit_variant(seed_value: int) -> int:
+	return SIT_VARIANTS[absi(seed_value) % SIT_VARIANTS.size()]
+
+
 ## All city spots: {key, pos, yaw, zone, kind, hours (Vector2: from, to; to < from = over midnight), talk}.
 static func spots(world: Node3D) -> Array:
 	var out: Array = []
