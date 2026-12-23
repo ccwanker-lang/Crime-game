@@ -8209,6 +8209,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse2" parent="NavRegion" instance=ExtResource("38_r")]
 transform = Transform3D(0.999988, 0, 0.00480599, 0, 1, 0, -0.00480599, 0, 0.999988, -50.14, 0, 78)
@@ -8299,6 +8300,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.970, 0.970, 0.970, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence62" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -53.1866, 0, 69)
@@ -8449,6 +8451,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.989, 0.989, 0.989, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse11" parent="NavRegion" instance=ExtResource("15_r")]
 transform = Transform3D(0.999988, 0, -0.00482852, 0, 1, 0, 0.00482852, 0, 0.999988, 46.17, 0, 78)
@@ -8569,6 +8572,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.974, 0.974, 0.974, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence74" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 43.0059, 0, 69)
@@ -9115,6 +9119,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.012, 1.012, 1.012, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse20" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(0.00271912, 0, 0.999996, 0, 1, 0, -0.999996, 0, 0.00271912, 84, 0, -30.86)
@@ -9175,6 +9180,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.005, 1.005, 1.005, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="Villa7" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(-0.00263158, 0, -0.999997, 0, 1, 0, 0.999997, 0, -0.00263158, 99, 0, -35)
@@ -9526,6 +9532,7 @@ wall_material = "plaster"
 wall_tint = Color(0.958, 0.978, 1.066, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse25" parent="NavRegion" instance=ExtResource("12_r")]
 transform = Transform3D(0.999997, 0, -0.00260641, 0, 1, 0, 0.00260641, 0, 0.999997, 82.12, 0, -90)
@@ -9571,6 +9578,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.004, 1.004, 1.004, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence90" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 78.9401, 0, -99)
@@ -9772,6 +9780,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.966, 0.966, 0.966, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse29" parent="NavRegion" instance=ExtResource("37_r")]
 transform = Transform3D(-1, 0, 0.000978938, 0, 1, 0, -0.000978938, 0, -1, 9.13, 0, -78)
@@ -9907,6 +9916,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.974, 0.974, 0.974, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="GardenFence97" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6.49567, 0, -69)
@@ -9990,6 +10000,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.003, 1.003, 1.003, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse39" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(0.999999, 0, -0.00153018, 0, 1, 0, 0.00153018, 0, 0.999999, 34.14, 0, -90)
@@ -10035,6 +10046,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse42" parent="NavRegion" instance=ExtResource("15_r")]
 transform = Transform3D(-0.999988, 0, 0.00483136, 0, 1, 0, -0.00483136, 0, -0.999988, 27.97, 0, -114)
@@ -10050,6 +10062,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.013, 1.013, 1.013, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse43" parent="NavRegion" instance=ExtResource("12_r")]
 transform = Transform3D(-0.999994, 0, 0.00355369, 0, 1, 0, -0.00355369, 0, -0.999994, 34.06, 0, -114)
@@ -10095,6 +10108,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.014, 1.014, 1.014, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence114" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 31.2125, 0, -99)
@@ -10329,6 +10343,7 @@ wall_material = "plaster"
 wall_tint = Color(0.727, 0.877, 0.814, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse47" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(-0.999995, 0, 0.00312473, 0, 1, 0, -0.00312473, 0, -0.999995, -31.83, 0, 150)
@@ -10404,6 +10419,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.973, 0.973, 0.973, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NShop8" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(0.999996, 0, 0.00274108, 0, 1, 0, -0.00274108, 0, 0.999996, -3.5, 0, 198)
@@ -10438,6 +10454,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.013, 1.013, 1.013, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse53" parent="City" instance=ExtResource("15_r")]
 transform = Transform3D(0.999997, 0, 0.0026286, 0, 1, 0, -0.0026286, 0, 0.999997, -39.37, 0, 198)
@@ -10513,6 +10530,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.015, 1.015, 1.015, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse58" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00520405, 0, -0.999986, 0, 1, 0, 0.999986, 0, 0.00520405, -48, 0, 162.77)
@@ -10528,6 +10546,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(1.011, 1.011, 1.011, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse59" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(-0.000792901, 0, -1, 0, 1, 0, 1, 0, -0.000792901, -48, 0, 168.86)
@@ -10588,6 +10607,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse63" parent="City" instance=ExtResource("15_r")]
 transform = Transform3D(0.0025189, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.0025189, 0, 0, 162.07)
@@ -10603,6 +10623,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.967, 0.967, 0.967, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse64" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.000120626, 0, 1, 0, 1, 0, -1, 0, 0.000120626, 0, 0, 167.18)
@@ -10663,6 +10684,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardShrub1" parent="City" instance=ExtResource("23_r")]
 transform = Transform3D(-0.841979, 0, -0.53951, 0, 1, 0, 0.53951, 0, -0.841979, -31, 0, 170.8)
@@ -10709,6 +10731,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.991, 0.991, 0.991, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse69" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00511811, 0, -0.999987, 0, 1, 0, 0.999987, 0, 0.00511811, 72, 0, 158.46)
@@ -10814,6 +10837,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.000, 1.000, 1.000, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse76" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(-0.00505647, 0, 0.999987, 0, 1, 0, -0.999987, 0, -0.00505647, 96, 0, 153.04)
@@ -10829,6 +10853,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.992, 0.992, 0.992, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse77" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00251839, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00251839, 96, 0, 159.12)
@@ -10919,6 +10944,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardTree5" parent="City" instance=ExtResource("20_r")]
 transform = Transform3D(0.998706, 0, 0.0508478, 0, 1, 0, -0.0508478, 0, 0.998706, 84.2, 0, 164.4)
@@ -11273,6 +11299,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.978, 0.978, 0.978, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse84" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, -0.00056572, 0, 1, 0, 0.00056572, 0, 1, -43.62, 0, 138)
@@ -11513,6 +11540,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.002, 1.002, 1.002, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NShop11" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.999988, 0, 0.00490838, 0, 1, 0, -0.00490838, 0, 0.999988, 56.5, 0, 138)
@@ -11566,6 +11594,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse101" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.999998, 0, -0.0021249, 0, 1, 0, 0.0021249, 0, 0.999998, 87.29, 0, 138)
@@ -11596,6 +11625,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.009, 1.009, 1.009, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NShop13" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(0.00261986, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00261986, 60, 0, 108)
@@ -11630,6 +11660,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.995, 0.995, 0.995, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse104" parent="City" instance=ExtResource("38_r")]
 transform = Transform3D(0.00250321, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00250321, 60, 0, 123.54)
@@ -11645,6 +11676,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse105" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.000960876, 0, -1, 0, 1, 0, 1, 0, 0.000960876, 72, 0, 106.98)
@@ -11660,6 +11692,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.986, 0.986, 0.986, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse106" parent="City" instance=ExtResource("37_r")]
 transform = Transform3D(0.000346318, 0, -1, 0, 1, 0, 1, 0, 0.000346318, 72, 0, 112.71)
@@ -11705,6 +11738,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.007, 1.007, 1.007, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse109" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.00131511, 0, -0.999999, 0, 1, 0, 0.999999, 0, 0.00131511, -60, 0, 109.06)
@@ -11720,6 +11754,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.999, 0.999, 0.999, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse110" parent="City" instance=ExtResource("38_r")]
 transform = Transform3D(-0.00132421, 0, -0.999999, 0, 1, 0, 0.999999, 0, -0.00132421, -60, 0, 115.01)
@@ -11750,6 +11785,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.982, 0.982, 0.982, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardTree7" parent="City" instance=ExtResource("20_r")]
 transform = Transform3D(-0.326094, 0, -0.945337, 0, 1, 0, 0.945337, 0, -0.326094, 14.7, 0, 117.1)
@@ -12565,6 +12601,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.003, 1.003, 1.003, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse147" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(-0.999989, 0, 0.00477987, 0, 1, 0, -0.00477987, 0, -0.999989, 117.62, 0, 90)
@@ -12610,6 +12647,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.979, 0.979, 0.979, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="BayRoad1" parent="City" instance=ExtResource("7_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -54, 0, 336)
@@ -13377,6 +13415,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.001, 1.001, 1.001, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse151" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(-0.999993, 0, -0.00371276, 0, 1, 0, 0.00371276, 0, -0.999993, -39.79, 0, 330)
@@ -13482,6 +13521,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.996, 0.996, 0.996, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse158" parent="City" instance=ExtResource("38_r")]
 transform = Transform3D(-0.999993, 0, -0.00369784, 0, 1, 0, 0.00369784, 0, -0.999993, 14.86, 0, 330)
@@ -13497,6 +13537,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.992, 0.992, 0.992, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse159" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(-0.999988, 0, -0.00493672, 0, 1, 0, 0.00493672, 0, -0.999988, 21.18, 0, 330)
@@ -13677,6 +13718,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.965, 0.965, 0.965, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="VillaHedge18" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -56.3, 0, 405)

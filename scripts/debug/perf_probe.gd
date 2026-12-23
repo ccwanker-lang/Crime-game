@@ -13,6 +13,10 @@ const SPOTS: Array[Array] = [
 	["army_base", Vector3(-60.0, 0.3, -372.0), Vector3(60.0, 2.0, -400.0)],
 	["village", Vector3(-8.0, 0.3, -4.6), Vector3(-40.0, 2.0, -4.6)],
 	["bakery", Vector3(37.7, 0.3, -6.9), Vector3(41.5, 0.8, -8.6)],  # (inside, looking out of the shop window)
+	# Map revision 109: the new quarters (villas + hedges + gates; Eastside; Market Street looking at the city).
+	["bayview", Vector3(24.0, 0.3, 391.0), Vector3(70.0, 3.0, 360.0)],
+	["eastside", Vector3(121.8, 0.3, -46.0), Vector3(126.0, 2.0, 40.0)],
+	["southgate", Vector3(62.2, 0.3, 92.0), Vector3(66.0, 4.0, 200.0)],
 ]
 const SETTLE: float = 8.0
 const BASE_TIME: float = 6.0

@@ -67,5 +67,25 @@ so no window may open (CLAUDE.md "Never disturb the user"); it is filled in when
    pools, high hedges, sliding gates on the driveway, expensive cars; the southern row backs onto the mountain foot.
 5. Re-run the review (top-down headless now, eye height when the pc is free) and fix what still looks empty or odd.
 
-## Part 2: eye height (queued - "wacht op vrije pc")
-(filled in after `python tools/bg_godot.py --timeout 1500 --path . --resolution 1280x720 -- --map-review --port=7790`)
+## Part 2: eye height + oblique (2026-12-23, after revisions 105-108)
+Run: `python tools/bg_godot.py --timeout 1800 --path . --resolution 1280x720 -- --map-review --port=7790`
+(minimized, no focus: `tools/focus_watch.py` confirmed the foreground never left the terminal). 13 oblique zone shots,
+29 aerial cells, 44 eye-height shots along the 20 traffic routes (screenshots/map_review/, git-ignored).
+
+### Findings
+- Village -> city now reads as one town: Southgate's row houses continue Garden Row, Market Street runs straight from
+  the village into the city, the height steps up row houses -> 4-6 floor apartments -> one 7-10 floor core block.
+  No towers stand in the grass any more (before: docs/map_compare/before_7_city.png, after: after_7_city.png).
+- East of the highway: East Lane with houses on both sides; the ribbon faces the highway (after_east_highway.png).
+- Bayview: hedged villas with gates, cobbled drives, cars, pools, verge trees, townhouses on the city side
+  (after_7b_city_south.png). The promenade + jetty close the west end at the water.
+- Eye height: streets have pavements, lamps, trees and fronts on both sides almost everywhere. The one odd thing:
+  blank brick gables where a row ends on a corner (eye_r6_09). Fixed: every row's end houses get side windows.
+- Mountain pass / army base / farm / docks unchanged and fine (green there is terrain or fields on purpose).
+- Aerial: every zone has at least two road links except the army base (dead end on purpose) and the prison (behind
+  the pass, story); the ring village - highway - city - Bayview - x -54 - coast road - Garden Row is drivable.
+
+### Before / after
+docs/map_before_top.png -> docs/map_after_top.png (top-down), docs/map_compare/before_*.png -> after_*.png
+(oblique: 7_city, 7b_city_south, east_highway, 6c_southfield). The before shots were rendered from commit 40dceca's
+world (its border heightmap is in LFS and did not load there, so the before shots have no border mountains).

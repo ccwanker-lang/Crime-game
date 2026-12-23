@@ -1491,7 +1491,8 @@ def nrow(a0, a1, street_edge, facing, gardens=None):
         w = nrng.uniform(5.0, 7.2)
         if a1 - (a + w) < 4.6:
             w = a1 - a
-        nhouse(a + w / 2, street_edge, facing, w)
+        # (map revision 109: the end houses get side windows - no blank gables on the corners)
+        nhouse(a + w / 2, street_edge, facing, w, props={"side_windows": "true"} if a == a0 or a + w >= a1 - 0.01 else None)
         if gardens is not None:
             gardens.append((a, a + w))
         a += w
