@@ -154,7 +154,7 @@ func _ready() -> void:
 	sync_to_physics = false  # we set the transform directly each physics frame
 	var rng := RandomNumberGenerator.new()
 	rng.seed = color_seed
-	var paint: Color = ProcCar.PAINTS[rng.randi() % ProcCar.PAINTS.size()]
+	var paint: Color = ProcCar.paint_for(kind, rng)  # (B: luxury kinds get luxury paint; everyday cars as before)
 	if police:
 		paint = Color(0.92, 0.93, 0.95)
 		add_to_group(&"police")

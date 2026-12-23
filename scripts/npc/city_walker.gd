@@ -12,15 +12,24 @@ extends Pedestrian
 ##   hammer swings in the hand while standing), CARRY_BRICKS = a stack of bricks in front.
 
 ## - INMATE / GUARD (city life point 5): prison people for PrisonLife - orange overalls / a grey uniform with a cap.
+## - RICH / GARDENER / SECURITY (villa district prep, 2026-12-23, VillaLife): well-dressed residents (suits, dresses;
+##   they deal like WALK), gardeners in green with a bucket hat working with shears (CARRY_SHEARS) or a rake
+##   (CARRY_RAKE), security in a dark suit at the gates.
 
-enum Role { WALK, SHOPPER, JOGGER, PRAM, DOG, BUILDER, INMATE, GUARD }
+enum Role { WALK, SHOPPER, JOGGER, PRAM, DOG, BUILDER, INMATE, GUARD, RICH, GARDENER, SECURITY }
 
 const INMATE_ORANGE := Color(0.95, 0.45, 0.08)
 const GUARD_SHIRT := Color(0.45, 0.5, 0.55)
 const GUARD_DARK := Color(0.1, 0.11, 0.13)
+const GARDEN_GREEN := Color(0.2, 0.36, 0.17)
+const GARDEN_DARK := Color(0.16, 0.2, 0.12)
+const SECURITY_SUIT := Color(0.06, 0.06, 0.07)
+const SECURITY_SHIRT := Color(0.9, 0.9, 0.92)
 
 const CARRY_HAMMER: int = 10
 const CARRY_BRICKS: int = 11
+const CARRY_SHEARS: int = 12
+const CARRY_RAKE: int = 13
 
 const JOG_SPEED: float = 2.7
 const PRAM_SPEED: float = 1.0
@@ -67,13 +76,16 @@ func _ready() -> void:
 		_build_site_gear()
 	if role == Role.GUARD:
 		_build_guard_cap()
+	if role == Role.GARDENER:
+		_build_bucket_hat()
 	_build_bags()
 	_apply_inside()
 
 
 ## Customers stand still; walkers with a pram or a dog, joggers and someone inside a shop don't deal.
 func can_be_customer() -> bool:
-	return role in [Role.WALK, Role.SHOPPER] and not inside and not shopping  # (builders, inmates, guards: never)
+	return role in [Role.WALK, Role.SHOPPER, Role.RICH] and not inside and not shopping  # (builders, inmates, guards,
+	# gardeners, security: never)
 
 
 ## Uniforms by material name (see Pedestrian._build_model; the names differ per model).
@@ -85,6 +97,12 @@ func uniform_colors() -> Dictionary:
 		Role.GUARD:
 			return {"Shirt": GUARD_SHIRT, "Shirt2": GUARD_SHIRT, "Pants": GUARD_DARK, "White": GUARD_SHIRT,
 					"Red_Dark": GUARD_DARK, "LightBrown": GUARD_DARK}
+		Role.GARDENER:
+			return {"Shirt": GARDEN_GREEN, "Shirt2": GARDEN_GREEN, "Pants": GARDEN_DARK, "White": GARDEN_GREEN,
+					"Red_Dark": GARDEN_DARK, "LightBrown": GARDEN_DARK}
+		Role.SECURITY:
+			return {"Shirt": SECURITY_SUIT, "Shirt2": SECURITY_SHIRT, "Pants": SECURITY_SUIT, "White": SECURITY_SHIRT,
+					"Red_Dark": SECURITY_SUIT, "LightBrown": SECURITY_SUIT}
 	return {}
 
 
@@ -286,6 +304,12 @@ func _process(_delta: float) -> void:
 		var t: float = Time.get_ticks_msec() / 1000.0 * 2.6 + float(color_seed % 100)
 		var swing: float = pow(absf(sin(t)), 3.0) * 1.4  # (a quick blow, a slow lift)
 		b = b * Basis(Vector3.RIGHT, -0.4 + swing)
+	elif carry == CARRY_SHEARS and anim_state == Anim.IDLE and close:
+		var t2: float = Time.get_ticks_msec() / 1000.0 * 3.4 + float(color_seed % 100)
+		b = b * Basis(Vector3.RIGHT, -0.9 + 0.25 * sin(t2)) * Basis(Vector3.UP, 0.35 * sin(t2 * 0.5))  # (snip along the hedge)
+	elif carry == CARRY_RAKE and anim_state == Anim.IDLE and close:
+		var t3: float = Time.get_ticks_msec() / 1000.0 * 1.6 + float(color_seed % 100)
+		b = b * Basis(Vector3.RIGHT, -1.15 + 0.3 * sin(t3))  # (pulling the rake over the lawn)
 	for h: Node3D in _bag_holders:
 		if is_instance_valid(h):
 			h.global_basis = b
@@ -296,8 +320,8 @@ func _build_tool(sk: Skeleton3D) -> void:
 	var bone: int = sk.find_bone("Palm.R")
 	if bone < 0:
 		bone = sk.find_bone("Wrist.R")
-	if carry == CARRY_BRICKS:
-		bone = sk.find_bone("Torso")
+	if carry in [CARRY_BRICKS, CARRY_SHEARS]:
+		bone = sk.find_bone("Torso")  # (bricks / shears are held in front with both hands)
 	if bone < 0:
 		return
 	var att := BoneAttachment3D.new()
@@ -319,6 +343,31 @@ func _build_tool(sk: Skeleton3D) -> void:
 		head.position = Vector3(0, 0, -0.25)
 		head.rotation.x = PI / 2.0
 		holder.add_child(_gear(head))
+	elif carry == CARRY_SHEARS:
+		for side: float in [-1.0, 1.0]:
+			var handle := MeshInstance3D.new()
+			handle.mesh = _mesh("box", Vector3(0.03, 0.03, 0.28))
+			handle.material_override = ProcGoods.mat(Color(0.2, 0.45, 0.2))
+			handle.position = Vector3(side * 0.07, 0, -0.2)
+			handle.rotation.y = side * -0.2
+			holder.add_child(_gear(handle))
+			var blade := MeshInstance3D.new()
+			blade.mesh = _mesh("box", Vector3(0.025, 0.01, 0.3))
+			blade.material_override = ProcGoods.mat(Color(0.75, 0.76, 0.78))
+			blade.position = Vector3(side * 0.012, 0, -0.5)
+			blade.rotation.y = side * 0.08
+			holder.add_child(_gear(blade))
+	elif carry == CARRY_RAKE:
+		var pole := MeshInstance3D.new()
+		pole.mesh = _mesh("box", Vector3(0.03, 0.03, 1.5))
+		pole.material_override = ProcGoods.mat(Color(0.6, 0.45, 0.25))
+		pole.position = Vector3(0, 0, -0.55)
+		holder.add_child(_gear(pole))
+		var head2 := MeshInstance3D.new()
+		head2.mesh = _mesh("box", Vector3(0.45, 0.04, 0.05))
+		head2.material_override = ProcGoods.mat(Color(0.25, 0.26, 0.28))
+		head2.position = Vector3(0, -0.03, -1.3)
+		holder.add_child(_gear(head2))
 	else:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = color_seed
@@ -349,6 +398,35 @@ func _build_guard_cap() -> void:
 	cap.mesh = PoliceOfficer._cap_mesh()
 	cap.scale = Vector3.ONE / s
 	att.add_child(_gear(cap))
+
+
+## A gardener's green bucket hat on the head bone.
+func _build_bucket_hat() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var sk: Skeleton3D = _skeleton_of()
+	if sk == null:
+		return
+	var head: int = sk.find_bone("Head")
+	if head < 0:
+		return
+	var s: float = maxf(0.001, sk.global_basis.get_scale().x / global_basis.get_scale().x)
+	var att := BoneAttachment3D.new()
+	att.bone_idx = head
+	sk.add_child(att)
+	var hat := Node3D.new()
+	hat.scale = Vector3.ONE / s
+	att.add_child(hat)
+	var crown := MeshInstance3D.new()
+	crown.mesh = _mesh("cyl", 0.12, 0.13, 0.09, 12)
+	crown.material_override = ProcGoods.mat(GARDEN_GREEN.lightened(0.15))
+	crown.position = Vector3(0, 0.22, 0)
+	hat.add_child(_gear(crown))
+	var brim := MeshInstance3D.new()
+	brim.mesh = _mesh("cyl", 0.2, 0.2, 0.012, 14)
+	brim.material_override = ProcGoods.mat(GARDEN_GREEN)
+	brim.position = Vector3(0, 0.175, 0)
+	hat.add_child(_gear(brim))
 
 
 ## Hard hat on the head (follows the head) and a hi-vis vest on the chest.

@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-38 MERGED (A; 34-38 on 2026-12-14): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 39 (rain sound + people in the rain), part 40 (no tyre / brake squeal + the never-disturb rule in CLAUDE.md).
+Parts 25-38 MERGED (A; 34-38 on 2026-12-14): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 39 (rain sound + people in the rain), part 40 (no tyre / brake squeal + the never-disturb rule in CLAUDE.md), part 41 (villa district prep + map-marker overrides).
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 
@@ -1731,3 +1731,50 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
 ## Te testen door Curry
 - `car_sounds` (F9): rij hard door een bocht, trek de handrem en rem keihard: je hoort alleen nog de motor, geen
   piepende banden of remmen. Het verkeer piept ook niet meer.
+
+# Part 41: villa district prep (user 2026-12-23: "A maakt een rijke villawijk") + map-marker overrides
+
+## How it works
+- `VillaLife` (scripts/world/villa_life.gd, node World/VillaLife, made by Zones._on_world on every peer; NPCs host,
+  parked cars every peer). Places from A's markers (`VillaDistrict*` meta size, `VillaGate*`, `VillaDriveway*`,
+  `VillaGarden*` meta task hedge/lawn, `VillaJog1..n`, `VillaPatrol1..n`, `VillaChat*`), else the biggest cluster of
+  `Villa*` buildings (today: Garden Row, Villa1-4) so it works before A's district exists. `VillaLife.rects` /
+  `in_district(pos)` -> `Zones.zone_at` = &"villas" ("the villas"; Soundscape plays the village loop there).
+- People (CityWalker roles RICH / GARDENER / SECURITY are new): security in dark suits at the gates round the clock
+  (loiter 6 s within 6 m = "Residents only, keep walking"; a drawn gun in sight within 15 m = they call the police,
+  1 star), gardeners (green + bucket hat, CARRY_SHEARS / CARRY_RAKE swing) 08-17 on their garden spots, joggers 06:30-
+  10:30 + 17-21 and strollers (one with a dog) 09-20 back and forth along the loop, two residents chatting 10-19, two
+  extra foot officers (World.add_officer, home = the beat's centre) round the clock. Counts scale with the quality
+  crowd share; spawned 2 per tick; off duty = gone once unseen (at the latest OFF_GRACE 90 s).
+- Expensive cars: ProcCar kinds LIMO / SPORTS / SUV (`LUXURY_KINDS`, `LUXURY_PAINTS`, `paint_for(kind, rng)`,
+  `is_luxury`; chrome grille + sills, a rear wing, roof rails). Ambient traffic keeps the 3 everyday kinds
+  (`COMMON_KINDS`; Traffic.spawn_cars). Parked on every free driveway (StaticBody, layer 2, no process) and
+  LUXURY_TRAFFIC (3 x Traffic.count_scale) in the traffic on the routes through the district + one more patrol car
+  there, spawned once when a player comes near.
+- Rich customers: `Products.pick_rich_product()` = only Quality.MAX of a product the rank allows AND the crew made at
+  that quality ("" = no texts from the rich). Price = bags x base x 1.0-1.25 x premium factor x Zones.PRICE villas
+  (2.5) = ~5x a standard village bag. One at a time, every 60-150 s. Passers-by in the district pay normal prices
+  (`customer_price` only uses villas for the residents' own meta zone).
+- Higher risk: every shot by a player in the district = the neighbours call (Wanted "heard", 1 star), a kill there =
+  Wanted "assault" (2 stars) via the kill_hooks group.
+- Map rework prep (user point 3): `Zones.apply_map_markers(world)` on every new World: `ZoneArea_army / _slums /
+  _city` (meta size) override ARMY_RECT / SLUM_RECT / CITY_RECT (now static vars, DEFAULT_* consts), `ArmyGateSpot`
+  the army gate; `Staff.apply_district_markers(world)`: `DealerDistrict_<id>` moves a dealer district's anchor (or adds
+  one). No markers = today's values.
+- Check villa_life, scenario villas, flag `--no-villa-life`.
+
+## Decisions (what + why)
+- A fallback district from today's villas instead of waiting for A: everything can be tested now and switches to A's
+  markers by itself (names only, no code change).
+- Rich customers never ask for less than premium and stay silent until the crew made premium: "alleen topkwaliteit"
+  is the point; texts nobody can serve would only be noise.
+- Luxury cars are new ProcCar kinds (not a flag on Car): every car code path (collision, wheels, sound) works
+  unchanged; only two one-line changes in A's traffic files (paint_for, COMMON_KINDS).
+- Security calls the police on a drawn gun they see, not on every passer-by: higher risk without punishing a walk.
+
+## Te testen door Curry
+- `villas` (F9): de villastraat om 10:15. Nette bewoners wandelen (een met hond) en twee staan te praten, een jogger,
+  tuinmannen in het groen met heggenschaar / hark, beveiligers in donker pak bij de poorten (blijf bij een poort
+  hangen: ze sturen je weg; trek een wapen: ze bellen de politie). Dure auto's (grote sedan, sportwagen, SUV) op de
+  opritten en in het verkeer, twee extra agenten lopen rond. Je hebt 4 zakjes PREMIUM wiet: binnen een minuut sms't
+  een rijke bewoner - die betaalt veel maar wil alleen topkwaliteit.

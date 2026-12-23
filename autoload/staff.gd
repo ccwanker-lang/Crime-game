@@ -45,6 +45,34 @@ func _is_host() -> bool:
 	return not multiplayer.has_multiplayer_peer() or multiplayer.is_server()
 
 
+## Map rework (2026-12-23): A's Marker3D `DealerDistrict_<id>` (id as in StaffConfig.districts, e.g.
+## DealerDistrict_old_town; meta "name" optional) moves that district's anchor; an unknown id adds a district (meta
+## "price" / "sales_per_hour" optional). Called by Zones on every new World; returns the marker names used.
+## The config's own anchors come back first, so a map without markers keeps today's districts.
+var _default_districts: Dictionary = {}
+
+
+func apply_district_markers(world: Node) -> Array[String]:
+	var used: Array[String] = []
+	if config == null:
+		return used
+	if _default_districts.is_empty():
+		_default_districts = config.districts.duplicate(true)
+	config.districts = _default_districts.duplicate(true)
+	if world == null:
+		return used
+	for n: Node in world.find_children("DealerDistrict_*", "Node3D", true, false):
+		var id: String = String(n.name).trim_prefix("DealerDistrict_")
+		var d: Dictionary = config.districts.get(id, {"name": id.capitalize(), "sales_per_hour": 1.0, "price": 65})
+		d["anchor"] = (n as Node3D).global_position
+		for k: String in ["name", "price", "sales_per_hour"]:
+			if n.has_meta(StringName(k)):
+				d[k] = n.get_meta(StringName(k))
+		config.districts[id] = d
+		used.append(String(n.name))
+	return used
+
+
 # --- Reading (every peer) ------------------------------------------------------------
 
 func role_info(role: String) -> Dictionary:

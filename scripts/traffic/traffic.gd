@@ -279,7 +279,7 @@ func spawn_cars(count: int, city: bool = false) -> void:
 			var car: Car = CAR.instantiate()
 			car.route_id = r
 			car.progress = routes[r].length * (float(k) + 0.25) / per_route[r]
-			car.kind = n % ProcCar.Kind.size()
+			car.kind = n % ProcCar.COMMON_KINDS  # (B: luxury kinds only in the rich quarter, VillaLife)
 			car.color_seed = randi()
 			add_child(car, true)
 			n += 1

@@ -119,7 +119,7 @@ static func zone_key_at(pos: Vector3, hours: float) -> String:
 	var p := Vector2(pos.x, pos.z)
 	if DOCKS_RECT.has_point(p):
 		return "docks"
-	if z == &"slums" or VILLAGE_RECT.has_point(p):
+	if z == &"slums" or z == &"villas" or VILLAGE_RECT.has_point(p):  # (the villas: birds + calm streets)
 		return "village_day" if day else "village_night"
 	return "forest"
 

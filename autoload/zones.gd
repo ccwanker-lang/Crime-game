@@ -14,12 +14,18 @@ extends Node
 const SOLDIER_SCENE: String = "res://prefabs/npc/soldier.tscn"
 const CITY_WALKER_SCENE: String = "res://prefabs/npc/city_walker.tscn"
 const PEDESTRIAN_SCENE: String = "res://prefabs/npc/pedestrian.tscn"
-## World rectangles (x0, z0, w, d) from DESIGN "Map layout".
-const ARMY_RECT: Rect2 = Rect2(-104.0, -442.0, 340.0, 92.0)  # (A's point 85: the fence now takes in the airfield east of the old base)
-const SLUM_RECT: Rect2 = Rect2(-108.0, -132.0, 183.0, 68.0)
-const CITY_RECT: Rect2 = Rect2(-65.0, 130.0, 180.0, 240.0)
+## World rectangles (x0, z0, w, d) from DESIGN "Map layout". Map rework (2026-12-23): A's markers override them per
+## world (`apply_map_markers`): Node3D `ZoneArea_army` / `ZoneArea_slums` / `ZoneArea_city` (meta "size" =
+## Vector2(x extent, z extent) round the node) and Marker3D `ArmyGateSpot` (the gate). Without them: these defaults.
+const DEFAULT_ARMY_RECT: Rect2 = Rect2(-104.0, -442.0, 340.0, 92.0)  # (A's point 85: the fence takes in the airfield)
+const DEFAULT_SLUM_RECT: Rect2 = Rect2(-108.0, -132.0, 183.0, 68.0)
+const DEFAULT_CITY_RECT: Rect2 = Rect2(-65.0, 130.0, 180.0, 240.0)
+const DEFAULT_ARMY_GATE: Vector3 = Vector3(-104.0, 0.1, -355.6)
+static var ARMY_RECT: Rect2 = DEFAULT_ARMY_RECT
+static var SLUM_RECT: Rect2 = DEFAULT_SLUM_RECT
+static var CITY_RECT: Rect2 = DEFAULT_CITY_RECT
 ## The boom gate on the west fence (the pass road ends here).
-const ARMY_GATE: Vector3 = Vector3(-104.0, 0.1, -355.6)
+static var ARMY_GATE: Vector3 = DEFAULT_ARMY_GATE
 const GATE_WARN_RANGE: float = 16.0
 const WARN_EVERY: float = 15.0
 const HOSTILE_TIME: float = 90.0
@@ -30,9 +36,9 @@ const GUARD_RESPAWN: float = 180.0
 const ARMY_MAN_RANGE: float = 220.0
 const ARMY_LEAVE_RANGE: float = 300.0
 ## Customer price factor per zone (the rest of the map = 1.0).
-const PRICE: Dictionary = {&"slums": 0.6, &"city": 1.5}
+const PRICE: Dictionary = {&"slums": 0.6, &"city": 1.5, &"villas": 2.5}
 const ZONE_NAMES: Dictionary = {&"army": "Fort Halden", &"slums": "Rosehill Park", &"city": "the city",
-		&"bunker": "the bunker", &"": "the village"}
+		&"bunker": "the bunker", &"villas": "the villas", &"": "the village"}
 const CUSTOMER_TIME: float = 300.0
 ## Zone NPCs only while a player is this close to the zone (and gone again past DESPAWN_RANGE).
 const SPAWN_RANGE: float = 150.0
@@ -109,6 +115,8 @@ static func zone_at(pos: Vector3) -> StringName:
 		return &"city"
 	if bunker and is_instance_valid(bunker) and bunker.contains(pos):
 		return &"bunker"
+	if VillaLife.in_district(pos):
+		return &"villas"  # (the rich quarter: A's VillaDistrict markers, else the villas cluster - VillaLife)
 	return &""
 
 
@@ -127,6 +135,8 @@ static func near_army_base(pos: Vector3, margin: float) -> bool:
 ## Customer price in a zone (A's World.make_customer may call this for any customer: request in B.md).
 func customer_price(npc: Node3D, price: int) -> int:
 	var zone: StringName = npc.get_meta(&"zone", zone_at(npc.global_position))  # (own residents: their zone)
+	if zone == &"villas" and not npc.has_meta(&"zone"):
+		zone = &""  # (only the rich residents themselves pay villa prices, not a passer-by from the village)
 	return roundi(price * float(PRICE.get(zone, 1.0)))
 
 
@@ -168,12 +178,48 @@ func _on_world() -> void:
 	_alarm_until = -1.0
 	_posts = []
 	bunker = null
+	apply_map_markers(_world)
 	_setup_bunker.call_deferred()
 	ShopStaff.populate(_world)  # (city life point 1: sellers behind every shop till, the same on every peer)
 	DinerLife.attach(_world)  # (city life point 2: guests in restaurants, cafes, bars)
 	SiteCrew.attach(_world)  # (city life point 4: builders on the building sites)
 	PrisonLife.attach(_world)  # (city life point 5: inmates + guards in the prison)
 	ArmyLife.attach(_world)  # (city life point 5b: lunch, nights off, shift changes at the army base)
+	VillaLife.attach(_world)  # (villa district prep: rich residents, staff, security, luxury cars, police)
+
+
+## Every peer: A's map markers move the zones, the army gate and the dealer districts (map rework); none = defaults.
+static func apply_map_markers(world: Node) -> void:
+	ARMY_RECT = DEFAULT_ARMY_RECT
+	SLUM_RECT = DEFAULT_SLUM_RECT
+	CITY_RECT = DEFAULT_CITY_RECT
+	ARMY_GATE = DEFAULT_ARMY_GATE
+	if world == null:
+		return
+	var moved: Array[String] = []
+	for n: Node in world.find_children("ZoneArea_*", "Node3D", true, false):
+		if not n.has_meta(&"size"):
+			continue
+		var size: Vector2 = n.get_meta(&"size")
+		var c: Vector3 = (n as Node3D).global_position
+		var r := Rect2(c.x - size.x / 2.0, c.z - size.y / 2.0, size.x, size.y)
+		match String(n.name).trim_prefix("ZoneArea_"):
+			"army":
+				ARMY_RECT = r
+			"slums":
+				SLUM_RECT = r
+			"city":
+				CITY_RECT = r
+			_:
+				continue
+		moved.append(String(n.name))
+	var gate := world.find_child("ArmyGateSpot", true, false) as Node3D
+	if gate:
+		ARMY_GATE = gate.global_position
+		moved.append("ArmyGateSpot")
+	moved.append_array(Staff.apply_district_markers(world))
+	if not moved.is_empty():
+		print("[Zones] map markers: %s" % ", ".join(moved))
 
 
 ## Every peer (the same on all of them): A's bunker property becomes a buyable one.

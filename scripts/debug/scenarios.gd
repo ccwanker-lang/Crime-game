@@ -137,6 +137,7 @@ const LIST: Array = [
 	["builders", "City life 4: a building site at 10:00, at its gate", "Builders in hard hats and hi-vis vests come in through the gate and go to work: hammering at the mixer, on the scaffold and on the floors (the one up top appears there once you don't look), one carries bricks from the pallet to the mixer, one stands at the site office. F7 speeds up time: at 17:00 they put down their tools and leave through the gate; at night the site is empty. Fire a shot: they run."],
 	["prison_life", "City life 5: the prison yard at 11:30 (god mode), on the wall walk by the gatehouse", "Inmates in orange overalls are out in the yard: lifting weights, at the pull-up bar, playing on the basketball court, sitting on the benches, chatting at the picnic tables. Guards in grey with caps stand at their posts (gatehouse, yard, Block B gallery, canteen) and one walks the yard loop. F7 speeds up time: 12:00 lunch in the canteen (they walk over and sit at the tables), the patrol guard eats after them at 13:00, 15:00 the guards are relieved (a new one walks in from the gatehouse, the old one leaves), 20:00 lock-up: the yard empties."],
 	["army_day", "City life 5b: Fort Halden at 11:58 with an army pass, at the door of Barracks1 (god mode)", "You stand in the lane between the hangars and the barracks, at the door of Barracks1, with a pass (nobody shoots). At 12:00 the hangar and helipad crews walk to Barracks1 for lunch: two sit on the stools at the table, the others stand round it and talk; at 13:00 they go back. F7 speeds up time: at 14:00 the gate, flag and tower guards are relieved (a fresh soldier walks out of Barracks3 to every post, the old one walks in and is gone); at 22:00 the hangar crews turn in (they walk into Barracks2) and come back out at 06:00. The patrols walk all day."],
+	["villas", "The rich quarter at 10:15 (villa district prep: residents, staff, security, expensive cars, police)", "Walk down the villa street: well-dressed residents stroll (one with a dog) and two chat in front of a villa, a jogger runs by, gardeners in green with a bucket hat trim the hedge / rake the lawn, security in dark suits stands at the gates (hang around a gate: they send you on; draw a gun near one: he calls the police). Expensive cars (big saloon, sports car, SUV) stand on the driveways and drive by; two extra officers walk the beat here. You carry 4 bags of PREMIUM weed: within a minute a rich resident texts you - they pay a lot but only take the best quality."],
 	["rain_town", "Rain in the village at 10:00 (sound + people)", "It rains in the village in the morning: you hear the rain all round you (walk into a house or under a roof: it becomes a muffled drumming on the roof). Fewer people are out than on a dry morning - about half went home and stay in until it stops - and the ones still outside walk faster (hurrying through the rain). Police keep their own pace."],
 	["fps_army", "Points 86-90: frame rate at the army base (F3 overlay on)", "You stand west of Fort Halden's apron with an army pass, F3 overlay on. Before: ~70 FPS; now ~120-140."],
 	["bunker_rooms", "Point 92: the bunker's lower level - free way from the stairs, every room furnished", "You stand at the foot of the bunker stairs (lower level, -14 m). Turn right: the lift moved 1 m west, so a 2 m lane runs past the shaft into the garage (the lift pit is only a 0.3 m step now). Walk on: the corridor leads to the workshop (lab hall: 6 workbenches with stools along the east wall, the 6 yellow machine spots in the middle), storage (shelves + cabinets on every wall), the bunk room (6 beds, lockers, a table) and the generator room at the end."],
@@ -707,6 +708,22 @@ static func run(world: Node, id: String) -> bool:
 			var w: Weather = world.get_node_or_null("Weather") as Weather
 			if w:
 				w.debug_set(true, 1.0)
+		"villas":
+			_kit(me, 200, [["weed_bag_q3", 4], ["weed_bag", 4]])
+			(GameState.world.get_or_add("quality", {}) as Dictionary)["weed_bag"] = Quality.MAX  # (the crew made premium)
+			var vl: VillaLife = VillaLife.current
+			var loop_v: Array = vl.spots.get("loop", []) if vl else []
+			if loop_v.size() >= 3:
+				var a_v: Vector3 = loop_v[0]
+				var b_v: Vector3 = loop_v[2]
+				_place(me, a_v + Vector3.UP * 0.3, b_v + Vector3.UP * 1.2, dn, 10.25)
+			else:
+				_place(me, Vector3(-62, 0.3, 88.6), Vector3(-40, 1.2, 90), dn, 10.25)
+			if vl:
+				vl._next_customer = Time.get_ticks_msec() / 1000.0 + 25.0
+			var w_v: Weather = world.get_node_or_null("Weather") as Weather
+			if w_v:
+				w_v.debug_set(false, 0.0)
 		"rain_town":
 			_kit(me, 200, [])
 			_place(me, Vector3(0, 0.4, -4.6), Vector3(20, 1.5, -4.6), dn, 10.0)

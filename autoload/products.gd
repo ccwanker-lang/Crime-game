@@ -85,6 +85,21 @@ func pick_customer_product() -> String:
 	return pick_quality(product)
 
 
+## Host (villa district, 2026-12-23): what a rich customer asks for - ONLY the top quality (Quality.MAX) of a product
+## the crew's rank allows AND has made at that quality; the dearest such product more often. "" = nothing they'd buy
+## yet (no premium made): then the rich don't text at all.
+func pick_rich_product() -> String:
+	var options: Array[String] = []
+	for id: String in BAGS:
+		if Progression.rank() >= int(BAGS[id]["rank"]) and Quality.best_made(id) >= Quality.MAX:
+			options.append(id)
+	if options.is_empty():
+		return ""
+	options.sort_custom(func(a: String, b: String) -> bool: return float(BAGS[a]["factor"]) > float(BAGS[b]["factor"]))
+	var pick: String = options[0] if randf() < 0.6 or options.size() == 1 else options[randi_range(1, options.size() - 1)]
+	return Quality.with_tier(pick, Quality.MAX)
+
+
 ## Host: the quality a buyer of `bag_id` asks for (see BEST_QUALITY_CHANCE).
 func pick_quality(bag_id: String) -> String:
 	var best: int = Quality.best_made(bag_id)
