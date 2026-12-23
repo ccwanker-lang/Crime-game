@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-39 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22): in DESIGN/CHANGELOG/CLAUDE.md.
+Parts 25-40 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22, 40 on 2026-12-23): in DESIGN/CHANGELOG/CLAUDE.md.
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 
@@ -1707,3 +1707,27 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
 ## Te testen door Curry
 - `rain_town` (F9): regen in het dorp om 10:00. Je hoort de regen; loop een huis in en het wordt gedempt geroffel op
   het dak. Er lopen minder mensen buiten dan normaal en wie er loopt, loopt sneller. Agenten lopen gewoon.
+
+# Part 40: no tyre / brake squeal at all + "never disturb the user" (user 2026-12-23)
+
+## How it works
+- `VehicleSound` has only the two engine loops now: the tyre screech (slides, panic stops) and the brake squeal are
+  removed, for traffic cars, garbage trucks, police cars and own cars alike. `slide` is still computed (silent).
+  `tyre_screech.ogg` / `brake_squeal.ogg` deleted, `gen_engine_sounds.py` no longer makes them.
+  `VehicleSound.sound_players()` for tests.
+- Check engine_sound: bend + handbrake slide + emergency stop = engine only; the two files are gone; every car in the
+  world has only engine players. Scenario car_sounds text updated.
+- CLAUDE.md: new HARD RULE "Never disturb the user" (CS2 was alt-tabbed by one of my perf windows): no window while a
+  game runs (tasklist check), render runs only minimized + no_focus via `tools/render_run.sh` (override.cfg, `start
+  /min`, removed afterwards, `/override.cfg` git-ignored), every run `--audio-driver Dummy`, never open / close the
+  user's game.
+
+## Decisions (what + why)
+- Brake squeal removed too: the user wants "het piepende geluid ... VOLLEDIG weg", braking included; the engine
+  carries the feel of speed on its own.
+- `tools/render_run.sh` refuses with exit 3 instead of waiting: the session queues the run in B.md and re-checks
+  every 10 minutes, so it never blocks headless work.
+
+## Te testen door Curry
+- `car_sounds` (F9): rij hard door een bocht, trek de handrem en rem keihard: je hoort alleen nog de motor, geen
+  piepende banden of remmen. Het verkeer piept ook niet meer.

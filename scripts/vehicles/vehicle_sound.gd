@@ -1,18 +1,16 @@
 class_name VehicleSound
 extends Node3D
-## Engine, tyre and brake sound of one vehicle (Roadmap 66, session B). LOCAL on every peer: `Ambience` adds one
+## Engine sound of one vehicle (Roadmap 66, session B). LOCAL on every peer: `Ambience` adds one
 ## to every traffic Car (group "cars") and PlayerCar (group "player_cars"), so the car scripts stay untouched.
 ## Everything comes from the vehicle's own movement (works the same on the host and on clients, which only get
 ## smoothed positions): speed -> a simulated gearbox -> rpm -> pitch of two engine loops (engine_on = under load,
-## engine_off = coasting / idle), crossfaded by acceleration. Point 94 (A, user feedback "geen piepende banden in
-## bochten"): tyres screech ONLY on a real slide - a player car's `net_skid` (handbrake, or turning past its grip) -
-## or a panicking traffic car's emergency stop; never just from taking a bend. Brakes squeal now and then when a car
-## stops. Only runs within HEAR_RANGE of the camera.
+## engine_off = coasting / idle), crossfaded by acceleration. Only runs within HEAR_RANGE of the camera.
+## User 2026-12-23 ("bandengepiep volledig weg"): NO tyre screech and NO brake squeal at all - not when pulling away,
+## in bends, braking, in traffic or in an own car; the sound files are gone too. `slide` is still computed (tests,
+## HUD) but never makes a sound.
 
 const ENGINE_ON := preload("res://assets/audio/vehicles/engine_on.ogg")
 const ENGINE_OFF := preload("res://assets/audio/vehicles/engine_off.ogg")
-const SCREECH := preload("res://assets/audio/vehicles/tyre_screech.ogg")
-const BRAKE := preload("res://assets/audio/vehicles/brake_squeal.ogg")
 
 ## The rpm the engine loops were made at (tools/generators/gen_engine_sounds.py).
 const BASE_RPM: float = 1500.0
@@ -20,10 +18,8 @@ const IDLE_RPM: float = 800.0
 ## Top speed (m/s) of each gear.
 const GEAR_TOPS: Array[float] = [5.0, 10.0, 16.0, 23.0, 31.0, 60.0]
 const HEAR_RANGE: float = 70.0
-## Sideways (centripetal) acceleration and braking deceleration (m/s²) where the tyres start to screech.
-const SLIDE_ACCEL: float = 7.0
+## Braking deceleration (m/s²) that counts as a slide for `slide` (silent; tests / HUD only).
 const SLIDE_BRAKE: float = 8.0
-const BRAKE_SQUEAL_CHANCE: float = 0.3
 
 static var _looped: bool = false
 
@@ -41,13 +37,10 @@ var running: bool = false
 
 var _on: AudioStreamPlayer3D
 var _off: AudioStreamPlayer3D
-var _tyres: AudioStreamPlayer3D
-var _brake: AudioStreamPlayer3D
 var _last_pos: Vector3
 var _last_yaw: float = 0.0
 var _accel: float = 0.0
 var _yaw_rate: float = 0.0
-var _was_fast: bool = false
 var _active: bool = false
 var _first: bool = true
 
@@ -56,12 +49,10 @@ func _ready() -> void:
 	name = "VehicleSound"
 	if not _looped:
 		_looped = true
-		for s: AudioStreamOggVorbis in [ENGINE_ON, ENGINE_OFF, SCREECH]:
+		for s: AudioStreamOggVorbis in [ENGINE_ON, ENGINE_OFF]:
 			s.loop = true
 	_on = _player(ENGINE_ON)
 	_off = _player(ENGINE_OFF)
-	_tyres = _player(SCREECH)
-	_brake = _player(BRAKE)
 	if vehicle is PlayerCar:
 		loudness_db = -3.0
 	elif vehicle.get("garbage") == true:
@@ -93,7 +84,7 @@ static func rpm_for(v: float) -> Array:
 	return [GEAR_TOPS.size(), 5200.0]
 
 
-## Is the engine on? (wrecks, cars without a driver and empty tanks are silent apart from the tyres)
+## Is the engine on? (wrecks, cars without a driver and empty tanks are silent)
 func engine_on() -> bool:
 	if vehicle.get("wrecked") == true:
 		return false
@@ -148,16 +139,6 @@ func _physics_process(delta: float) -> void:
 		_stop_all()
 		return
 	_play_engine()
-	_play_tyres(delta)
-	# Brakes: a car that was moving and stops with a firm deceleration squeals now and then.
-	if speed > 2.5:
-		_was_fast = true
-	elif _was_fast and speed < 1.0:
-		_was_fast = false
-		if _accel < -1.5 and randf() < BRAKE_SQUEAL_CHANCE and not _brake.playing:
-			_brake.volume_db = loudness_db - 6.0
-			_brake.pitch_scale = randf_range(0.92, 1.08)
-			_brake.play()
 
 
 func _near() -> bool:
@@ -183,21 +164,19 @@ func _play_engine() -> void:
 		_off.play(randf() * 1.9)
 
 
-func _play_tyres(_delta: float) -> void:
-	if slide <= 0.02:
-		if _tyres.playing:
-			_tyres.stop()
-		return
-	_tyres.volume_db = loudness_db + linear_to_db(slide)
-	_tyres.pitch_scale = 0.9 + 0.2 * slide
-	if not _tyres.playing:
-		_tyres.play(randf() * 1.4)
-
-
 func _stop_all() -> void:
-	for p: AudioStreamPlayer3D in [_on, _off, _tyres]:
+	for p: AudioStreamPlayer3D in [_on, _off]:
 		if p.playing:
 			p.stop()
+
+
+## Tests: every sound player this vehicle has (only the two engine loops: no tyre / brake sound).
+func sound_players() -> Array[AudioStreamPlayer3D]:
+	var out: Array[AudioStreamPlayer3D] = []
+	for c: Node in get_children():
+		if c is AudioStreamPlayer3D:
+			out.append(c as AudioStreamPlayer3D)
+	return out
 
 
 ## Tests: are the engine loops audible right now?

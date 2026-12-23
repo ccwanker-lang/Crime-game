@@ -14,4 +14,6 @@
 .DS_Store
 Thumbs.db
 *.tmp
-override.cfg
+
+# tools/bg_godot.py + tools/render_run.sh write it only while a minimized render runs
+/override.cfg

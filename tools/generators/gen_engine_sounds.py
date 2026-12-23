@@ -1,4 +1,4 @@
-"""Synthesizes engine, tyre and brake sounds into assets/audio/vehicles/ (.ogg, CC0, own work). Session B, point 66.
+"""Synthesizes engine sounds into assets/audio/vehicles/ (.ogg, CC0, own work). Session B, point 66.
 
 Usage:  python -I tools/generators/gen_engine_sounds.py      (needs ffmpeg + numpy)
 
@@ -6,8 +6,7 @@ Loops are made seamless: every tone has a whole number of cycles in the loop and
 so the end joins the start. VehicleSound (scripts/vehicles/vehicle_sound.gd) plays them with pitch = rpm / BASE_RPM.
   engine_on.ogg     - 4-cylinder under load at BASE_RPM (2 s loop): sharp firing pulses, exhaust bark, intake hiss
   engine_off.ogg    - the same engine coasting / idling (2 s loop): soft, low-passed, a little burble
-  tyre_screech.ogg  - tyres sliding (1.5 s loop): band-passed noise + a wavering squeal
-  brake_squeal.ogg  - a short brake squeal (one shot, 0.9 s)
+(user 2026-12-23: no tyre screech / brake squeal any more - those two sounds were removed.)
 """
 import subprocess
 from pathlib import Path
@@ -72,30 +71,6 @@ def engine(load: bool, loop: float = 2.0) -> np.ndarray:
     return a
 
 
-def screech(loop: float = 1.5) -> np.ndarray:
-    n = int(loop * SR)
-    tt = np.arange(n) / SR
-    noise = circ_filter(rng.normal(0, 1, n), 900, 3200)
-    noise /= np.abs(noise).max()
-    # A wavering squeal: base tone + vibrato, both with whole cycles in the loop.
-    f0 = round(1150 * loop) / loop
-    vib = round(5 * loop) / loop
-    wob = round(0.67 * loop) / loop
-    ph = 2 * np.pi * f0 * tt + 6.0 * np.sin(2 * np.pi * vib * tt) + 30.0 * np.sin(2 * np.pi * wob * tt)
-    tone = np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)
-    env = 0.75 + 0.25 * np.sin(2 * np.pi * (round(3 * loop) / loop) * tt)
-    return np.tanh((0.55 * noise + 0.6 * tone * env) * 1.2)
-
-
-def brake(length: float = 0.9) -> np.ndarray:
-    tt = np.arange(int(length * SR)) / SR
-    f = 2650 + 40 * np.sin(2 * np.pi * 7 * tt) - 120 * tt
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    a = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.1 * rng.normal(0, 1, len(tt))
-    env = np.minimum(1, tt / 0.06) * np.clip((length - tt) / 0.35, 0, 1) * (0.7 + 0.3 * np.sin(2 * np.pi * 3 * tt))
-    return a * env
-
-
 def save(name: str, a: np.ndarray, db: float = -3.0) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     a = (a / max(1e-6, float(np.abs(a).max())) * 10 ** (db / 20)).astype(np.float32)
@@ -106,5 +81,3 @@ def save(name: str, a: np.ndarray, db: float = -3.0) -> None:
 
 save("engine_on.ogg", engine(True))
 save("engine_off.ogg", engine(False))
-save("tyre_screech.ogg", screech())
-save("brake_squeal.ogg", brake(), -6.0)
