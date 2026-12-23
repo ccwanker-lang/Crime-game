@@ -12873,7 +12873,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate1" type="Node3D" parent="City"]
+[node name="VillaAutoGate1" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -44, 0, 387)
 width = 4.8
@@ -12988,7 +12988,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate2" type="Node3D" parent="City"]
+[node name="VillaAutoGate2" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0, 387)
 width = 4.8
@@ -13089,7 +13089,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate3" type="Node3D" parent="City"]
+[node name="VillaAutoGate3" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 36, 0, 387)
 width = 4.8
@@ -13203,7 +13203,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate4" type="Node3D" parent="City"]
+[node name="VillaAutoGate4" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 64, 0, 387)
 width = 4.8
@@ -13314,7 +13314,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate5" type="Node3D" parent="City"]
+[node name="VillaAutoGate5" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 92, 0, 387)
 width = 4.8
@@ -13743,7 +13743,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate6" type="Node3D" parent="City"]
+[node name="VillaAutoGate6" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -40, 0, 405)
 width = 4.8
@@ -13854,7 +13854,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate7" type="Node3D" parent="City"]
+[node name="VillaAutoGate7" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -4, 0, 405)
 width = 4.8
@@ -13968,7 +13968,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate8" type="Node3D" parent="City"]
+[node name="VillaAutoGate8" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 16, 0, 405)
 width = 4.8
@@ -14078,7 +14078,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate9" type="Node3D" parent="City"]
+[node name="VillaAutoGate9" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 44, 0, 405)
 width = 4.8
@@ -14193,7 +14193,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate10" type="Node3D" parent="City"]
+[node name="VillaAutoGate10" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 92, 0, 405)
 width = 4.8
@@ -14299,7 +14299,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate11" type="Node3D" parent="City"]
+[node name="VillaAutoGate11" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 111, 0, 336)
 width = 4.8
@@ -14414,7 +14414,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate12" type="Node3D" parent="City"]
+[node name="VillaAutoGate12" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 390)
 width = 4.8
@@ -14525,7 +14525,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate13" type="Node3D" parent="City"]
+[node name="VillaAutoGate13" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 432)
 width = 4.8
@@ -14720,13 +14720,13 @@ tint = Color(0.35, 0.27, 0.2, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 34, 0, 385)
 metadata/size = Vector2(212, 112)
 
-[node name="VillaGuard1" type="Marker3D" parent="City"]
+[node name="VillaGate1" type="Marker3D" parent="City"]
 transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -40.1, 0.1, 388.2)
 
-[node name="VillaGuard2" type="Marker3D" parent="City"]
+[node name="VillaGate2" type="Marker3D" parent="City"]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -36.1, 0.1, 403.8)
 
-[node name="VillaGuard3" type="Marker3D" parent="City"]
+[node name="VillaGate3" type="Marker3D" parent="City"]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 109.8, 0.1, 339.9)
 
 [node name="VillaGarden1" type="Marker3D" parent="City"]

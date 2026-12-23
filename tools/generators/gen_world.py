@@ -2025,7 +2025,7 @@ def big_villa(a0, a1, front, facing, depth=38.0, last=False):
         bv_box("GatePillar", g, hedge_d, 0.7, 0.7, 2.6, "bluestone", facing, front)
         bv_box("GateLamp", g, hedge_d, 0.32, 0.32, 0.3, "lamp_glow", facing, front, 2.6, False)
     gx, gz = _xz(drive, front + s * hedge_d, facing)
-    sc.node(f"VillaGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
+    sc.node(f"VillaAutoGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
             "transform": xform((round(gx, 2), 0.0, round(gz, 2)), FACING_ROT[facing] + (180 if left else 0)),
             "width": "4.8", "height": "2.1", "reach": "9.0", "lazy": "true"})
     # Driveway + forecourt, the car.
@@ -2115,7 +2115,7 @@ for x in range(-94, -71, 4):
 sc.node("VillaDistrict", "Node3D", "City", props={"transform": xform((34.0, 0.0, 385.0)),
         "metadata/size": "Vector2(212, 112)"})
 for k, v in enumerate([x for x in _bv_info if x["i"] in (1, 6, 11)]):
-    sc.node(f"VillaGuard{k + 1}", "Marker3D", "City", props={
+    sc.node(f"VillaGate{k + 1}", "Marker3D", "City", props={
             "transform": xform((round(v["gate"][0], 2), 0.1, round(v["gate"][1], 2)), round(v["street"], 1))})
 for k, v in enumerate([x for x in _bv_info if x["i"] in (2, 3, 5, 8, 9, 12)]):
     hedge = k % 2 == 0
