@@ -734,7 +734,16 @@ static func run(world: Node, id: String) -> bool:
 			(GameState.world.get_or_add("quality", {}) as Dictionary)["weed_bag"] = Quality.MAX  # (the crew made premium)
 			var vl: VillaLife = VillaLife.current
 			var loop_v: Array = vl.spots.get("loop", []) if vl else []
-			if loop_v.size() >= 3:
+			var gates_v: Array = vl.spots.get("gates", []) if vl else []
+			if not gates_v.is_empty():
+				# On the villa street, a few metres from the first security guard, looking at him and the villas.
+				var g_v: Dictionary = gates_v[0]
+				var yaw_v: float = float(g_v["yaw"])
+				var street_v := Vector3(-sin(yaw_v), 0, -cos(yaw_v))
+				var along_v := Vector3(-street_v.z, 0, street_v.x)
+				_place(me, (g_v["pos"] as Vector3) + street_v * 3.5 + along_v * 7.0 + Vector3.UP * 0.3,
+						(g_v["pos"] as Vector3) - street_v * 4.0 + Vector3.UP * 1.2, dn, 10.25)
+			elif loop_v.size() >= 3:
 				var a_v: Vector3 = loop_v[0]
 				var b_v: Vector3 = loop_v[2]
 				_place(me, a_v + Vector3.UP * 0.3, b_v + Vector3.UP * 1.2, dn, 10.25)

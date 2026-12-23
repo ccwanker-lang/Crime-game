@@ -1764,8 +1764,15 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
   `VillaGate*` SlidingGate + its `VillaCar*` DisplayCar + nearest VillaClassic / VillaModern; security beside every
   2nd gate on the verge, gardener spots at the hedge / on the lawn, the loop = pavement along the longest gate row
   (north side of Bayview Lane), A's sedans / hatches on the drives swapped for luxury cars. No navmesh there: people
-  walk straight, cops walk the loop (`spots.nav` false). Marker names for A's own guards: `VillaGuard*` (not
-  VillaGate, that is A's gate). `Zones.zone_at` checks villas before the city (Bayview touches CITY_RECT).
+  walk straight, cops walk the loop (`spots.nav` false). (Superseded by A's markers, see below.) `Zones.zone_at` checks villas before the city (Bayview touches CITY_RECT).
+- After A's markers (main fbf4904, Bayview: VillaDistrict, VillaGate1-3, VillaDriveway1-6, VillaGarden1-6, VillaJog1-4,
+  VillaPatrol1-4, VillaChat1-2; A's sliding gates renamed VillaAutoGate*): marker mode wins. Security posts =
+  `VillaGate*` / `VillaGuard*` Marker3Ds; `spots.nav` = the district lies under World/NavRegion (Bayview: no ->
+  straight walks, the extra cops walk VillaPatrol themselves); marker rounds are closed (`spots.closed`: walked
+  round, a short stop once round) and cut into legs of at most `LEG` 25 m (`_legs`) so no straight walk is too long
+  and nobody has to be "put" round a corner. Walkers start on their spawn point of the round. Fallback without
+  markers reads `VillaAutoGate*` (`_auto_gates`). Check villa_life also tests: an extra officer really walks the
+  beat, no parked luxury car on one of A's DisplayCars. Scenario villas starts on Bayview Lane by the first guard.
 - Fix (A's 105 renamed the seats): only Pedestrian.VARIANTS 0-6 have a "Sitting" animation; city "sit" spots and
   DinerLife guests now always get one of those (`CityLife.SIT_VARIANTS` / `sit_variant`) - 6 of 9 city sitters
   used to stand up (check zones "city life" failed on main too).
@@ -1781,6 +1788,25 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
 - Security calls the police on a drawn gun they see, not on every passer-by: higher risk without punishing a walk.
 - Bayview read from A's existing node names instead of waiting for new markers: A built the villas without markers;
   names are stable (generator), markers still win when A adds them.
+
+## STAND VAN ZAKEN (2026-12-23, sessie gestopt door de gebruiker: upgrade naar een nieuw model)
+Klaar + gepusht op feature-b:
+- Part 40: geen bandengepiep / remgepiep meer (alleen motorgeluid), check engine_sound, scenario car_sounds.
+- Part 41: villawijk (VillaLife) op A's Bayview-markers, luxe auto's, rijke klanten (alleen premium), beveiligers,
+  tuinmannen, joggers, extra politie + hoger risico; marker-overrides ZoneArea_* / ArmyGateSpot / DealerDistrict_*;
+  fix zitters (CityLife.sit_variant). Check villa_life ALL PASSED, scenario villas OK (headless).
+Nog te doen (volgende sessie, in deze volgorde):
+1. Volledige headless self-test opnieuw draaien (de laatste werd afgebroken bij het stoppen; tot dan alleen de 4
+   bekende lamp-FAILs van A's kaart: NLamp38/39, HighwayLamp6, CityLamp30 - A's werk, staat in B.md), dan
+   `python tools/netcheck.py 7778`. Groen -> B.md ronde 25 laten staan als KLAAR OM TE MERGEN.
+2. FPS-meting op High (WACHT OP VRIJE PC, alleen via tools/bg_godot.py, alleen als --check "free" zegt EN er geen
+   andere Godot-GUI draait): `--perf --perf-quick --quality=high --perf-spots=village,bakery,city,bayview --time=12
+   --weather=dry --port=7778`, en hetzelfde met `--no-villa-life` (kosten van de villawijk). Eerdere meting was
+   ongeldig (liep tegelijk met A's meting). Doel >= 90 FPS op High; anders optimaliseren (VillaLife SIM_RANGE,
+   aantallen, schaduwen geparkeerde auto's).
+3. Stap 3 van de gebruiker: zodra A in A.md markers verplaatst -> NPC-spawns, dealerwijken (DealerDistrict_*),
+   winkel-NPC's, missie-locaties nalopen. Tot nu toe alleen de stad-zitplaatsen (gefikst) en Bayview (gedaan).
+4. High-rij QualityProfile (npc_cap 50 / crowd 0.9) afstemmen na de FPS-meting (A's verzoek (5) punt 3).
 
 ## Te testen door Curry
 - `villas` (F9): Bayview Lane (de villawijk van A, zuid van de stad) om 10:15. Nette bewoners wandelen (een met hond) en twee staan te praten, een jogger,

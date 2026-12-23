@@ -149,8 +149,12 @@ func setup() -> void:
 	if not rects.is_empty():
 		spots["from_markers"] = true
 		spots["source"] = "markers"
+		# A navmesh only under World/NavRegion (A's Bayview sits under City: straight walks, cops walk the beat).
+		var nav_region: Node = world.get_node_or_null(^"NavRegion")
+		var district: Node = (found["VillaDistrict"] as Array)[0]
+		spots["nav"] = nav_region != null and nav_region.is_ancestor_of(district)
 		_from_markers(found)
-	elif not (found.get("VillaGate", []) as Array).is_empty() and not (found.get("VillaCar", []) as Array).is_empty():
+	elif not _auto_gates(found).is_empty() and not (found.get("VillaCar", []) as Array).is_empty():
 		spots["source"] = "bayview"
 		spots["nav"] = false
 		_from_bayview(found)
@@ -168,7 +172,7 @@ func setup() -> void:
 
 
 static func _prefix(nm: String) -> String:
-	for p: String in ["VillaDistrict", "VillaGuard", "VillaGate", "VillaDriveway", "VillaGarden", "VillaJog",
+	for p: String in ["VillaDistrict", "VillaGuard", "VillaGate", "VillaAutoGate", "VillaDriveway", "VillaGarden", "VillaJog",
 			"VillaPatrol", "VillaChat", "VillaCar", "VillaClassic", "VillaModern", "DrivewayCar", "Driveway"]:
 		if nm.begins_with(p):
 			return p
@@ -191,13 +195,48 @@ static func _numbered(list: Array, prefix: String) -> Array[Vector3]:
 
 
 func _from_markers(found: Dictionary) -> void:
-	for kind: Array in [["VillaGuard", "gates"], ["VillaDriveway", "driveways"], ["VillaGarden", "gardens"],
-			["VillaChat", "chats"]]:
-		for n: Node in found.get(kind[0], []):
-			if n is Node3D:
+	# (Security posts: `VillaGuard*`, or A's `VillaGate*` Marker3Ds - A's sliding gates are VillaAutoGate*.)
+	for kind: Array in [["VillaGuard", "gates"], ["VillaGate", "gates"], ["VillaDriveway", "driveways"],
+			["VillaGarden", "gardens"], ["VillaChat", "chats"]]:
+		var list: Array = (found.get(kind[0], []) as Array).duplicate()
+		list.sort_custom(func(a: Node, b: Node) -> bool: return String(a.name).naturalnocasecmp_to(String(b.name)) < 0)
+		for n: Node in list:
+			if n is Marker3D:
 				(spots[kind[1]] as Array).append(_spot(n as Node3D))
-	spots["loop"] = _numbered(found.get("VillaJog", []), "VillaJog")
-	spots["patrol"] = _numbered(found.get("VillaPatrol", []), "VillaPatrol")
+	# The jog loop + the beat are closed rounds (B.md): walk them round, in short legs.
+	spots["closed"] = true
+	spots["loop"] = _legs(_numbered(found.get("VillaJog", []), "VillaJog"), true)
+	spots["patrol"] = _legs(_numbered(found.get("VillaPatrol", []), "VillaPatrol"), true)
+
+
+## `pts` with extra points so no leg is longer than LEG (straight walks are checked per leg; a corner a player sees
+## never has to be skipped by putting someone there).
+const LEG: float = 25.0
+
+
+static func _legs(pts: Array[Vector3], closed: bool) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var n: int = pts.size()
+	for i: int in n:
+		out.append(pts[i])
+		if i == n - 1 and not closed:
+			break
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[(i + 1) % n]
+		var parts: int = ceili(a.distance_to(b) / LEG)
+		for k: int in range(1, parts):
+			out.append(a.lerp(b, float(k) / parts))
+	return out
+
+
+## A's sliding gates in Bayview (`VillaAutoGate*`; before map revision 109 they were the non-marker `VillaGate*`).
+static func _auto_gates(found: Dictionary) -> Array:
+	var out: Array = []
+	for k: String in ["VillaAutoGate", "VillaGate"]:
+		for n: Node in found.get(k, []):
+			if n is Node3D and not (n is Marker3D):
+				out.append(n)
+	return out
 
 
 ## A's Bayview (map revision 108): one lot per `VillaGate*` (a SlidingGate in the front hedge) with its `VillaCar*`
@@ -218,8 +257,8 @@ func _from_bayview(found: Dictionary) -> void:
 	var first: bool = true
 	var rows: Dictionary = {}  # "out dir|line" -> [pave points]
 	var i: int = 0
-	var gates: Array = found.get("VillaGate", [])
-	gates.sort_custom(func(a: Node, b: Node) -> bool: return String(a.name).trim_prefix("VillaGate").to_int() 			< String(b.name).trim_prefix("VillaGate").to_int())
+	var gates: Array = _auto_gates(found)
+	gates.sort_custom(func(a: Node, b: Node) -> bool: return String(a.name).naturalnocasecmp_to(String(b.name)) < 0)
 	for g: Node in gates:
 		if not (g is Node3D):
 			continue
@@ -518,6 +557,7 @@ func _spawn(e: Dictionary) -> void:
 	var key: String = e["key"]
 	var loop: Array = spots.get("loop", [])
 	var npc: Pedestrian = null
+	var first: int = 0  # (the loop point they start on: walk on from there)
 	match str(e["kind"]):
 		"security":
 			var post: Dictionary = e["post"]
@@ -528,11 +568,13 @@ func _spawn(e: Dictionary) -> void:
 			npc = Zones.add_resident(sp["pos"] + Vector3.UP * 0.1, sp["yaw"], &"villas",
 					STAFF_VARIANTS[absi(hash(key)) % STAFF_VARIANTS.size()], CityWalker.Role.GARDENER)
 		"jogger":
-			var at: Vector3 = loop[absi(hash(key)) % loop.size()]
+			first = absi(hash(key)) % loop.size()
+			var at: Vector3 = loop[first]
 			npc = Zones.add_resident(at + Vector3.UP * 0.1, 0.0, &"villas",
 					JOG_VARIANTS[absi(hash(key)) % JOG_VARIANTS.size()], CityWalker.Role.JOGGER)
 		"stroller":
-			var at2: Vector3 = loop[(absi(hash(key)) + 2) % loop.size()]
+			first = (absi(hash(key)) + loop.size() / 2) % loop.size()
+			var at2: Vector3 = loop[first]
 			npc = Zones.add_resident(at2 + Vector3.UP * 0.1, 0.0, &"villas",
 					RICH_VARIANTS[absi(hash(key)) % RICH_VARIANTS.size()],
 					CityWalker.Role.DOG if e.get("dog", false) else CityWalker.Role.RICH)
@@ -549,13 +591,14 @@ func _spawn(e: Dictionary) -> void:
 				for p: Vector3 in patrol:
 					home += p
 				home /= float(patrol.size())
-			var start: Vector3 = patrol[(e["key"] as String).to_int() * patrol.size() / 2 % patrol.size()] if not patrol.is_empty() else home
+			first = (key.get_slice("_", 1).to_int() * patrol.size() / 2) % patrol.size() if not patrol.is_empty() else 0
+			var start: Vector3 = patrol[first] if not patrol.is_empty() else home
 			if world and world.has_method(&"add_officer"):
 				npc = world.call(&"add_officer", start + Vector3.UP * 0.1, home) as Pedestrian
 	if npc == null:
 		return
 	npc.set_meta(&"villa", key)
-	people[key] = {"npc": npc, "kind": e["kind"], "i": 0, "dir": 1, "until": _now() + randf_range(60.0, 180.0)}
+	people[key] = {"npc": npc, "kind": e["kind"], "i": first, "dir": 1, "until": _now() + randf_range(60.0, 180.0)}
 
 
 func _chat_pos(c: Dictionary, side: int) -> Vector3:
@@ -601,7 +644,7 @@ func _step(key: String, e: Dictionary, r: Dictionary, npc: Pedestrian) -> void:
 			# On a navmesh PoliceOfficer._patrol walks the beat by itself; without one (Bayview) they walk the loop.
 			var cop := npc as PoliceOfficer
 			if cop and cop.target == null and not cop.is_busy() and not spots.get("nav", true):
-				_loop_step(npc, r, Pedestrian.Anim.WALK, randf_range(6.0, 15.0))
+				_loop_step(npc, r, Pedestrian.Anim.WALK, randf_range(6.0, 15.0), "patrol")
 
 
 ## Stand at `pos` facing `yaw` (walk there first). True once there.
@@ -616,13 +659,26 @@ func _hold(npc: Pedestrian, r: Dictionary, pos: Vector3, yaw: float) -> bool:
 
 
 ## Back and forth along the loop (joggers run, strollers walk and stop now and then).
-func _loop_step(npc: Pedestrian, r: Dictionary, anim: int, pause: float) -> void:
-	var loop: Array = spots["loop"]
+## A closed round (A's markers) is walked round; an open one (the fallbacks) back and forth.
+func _loop_step(npc: Pedestrian, r: Dictionary, anim: int, pause: float, which: String = "loop") -> void:
+	var loop: Array = spots.get(which, [])
+	if loop.size() < 2:
+		return
 	if _now() < float(r.get("wait", 0.0)):
 		return
 	var i: int = clampi(int(r["i"]), 0, loop.size() - 1)
 	var to: Vector3 = loop[i]
 	if Vector2(npc.global_position.x - to.x, npc.global_position.z - to.z).length() < 1.2:
+		if spots.get("closed", false):
+			var nxt: int = (i + 1) % loop.size()
+			if nxt == 0 and pause > 0.0:
+				r["wait"] = _now() + pause  # (once round: a short stop)
+				npc.anim_state = Pedestrian.Anim.IDLE
+				r["i"] = nxt
+				return
+			r["i"] = nxt
+			_move(npc, r, loop[nxt], anim)
+			return
 		if i == 0 or i == loop.size() - 1:
 			r["dir"] = 1 if i == 0 else -1  # (turn round at the ends)
 			if pause > 0.0:

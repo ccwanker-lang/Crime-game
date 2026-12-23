@@ -76,6 +76,28 @@ static func run(t: Node, world: Node3D) -> void:
 		if is_instance_valid(walker):
 			moved = walker.global_position.distance_to(from)
 	report.call(moved > 3.0, "a jogger runs along the villa street (%.1f m in 4 s)" % moved)
+	# The extra officers really walk the beat (Bayview has no navmesh: VillaLife steers them along VillaPatrol*).
+	var cops: Array[Node3D] = []
+	for r: Dictionary in vl.people.values():
+		if str(r["kind"]) == "cop" and is_instance_valid(r.get("npc")):
+			cops.append(r["npc"])
+	var c_from: Array = cops.map(func(c: Node3D) -> Vector3: return c.global_position)
+	var cop_moved: float = 0.0
+	var tc: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - tc < 20000 and cop_moved <= 4.0:
+		await tree.create_timer(0.5).timeout
+		for k: int in cops.size():
+			if is_instance_valid(cops[k]):
+				cop_moved = maxf(cop_moved, cops[k].global_position.distance_to(c_from[k]))
+	report.call(cop_moved > 4.0, "an extra officer walks the beat (%.1f m, nav %s, beat %d points)" % [cop_moved,
+			sp.get("nav", true), (sp.get("patrol", []) as Array).size()])
+	# No luxury car parked on top of one of A's own driveway cars.
+	var clash: String = ""
+	for c: Node3D in vl.parked:
+		for d: Node in world.find_children("*", "DisplayCar", true, false):
+			if d is Node3D and (d as Node3D).global_position.distance_to(c.global_position) < 3.0 and not d.is_queued_for_deletion():
+				clash = "%s on %s" % [c.name, d.name]
+	report.call(clash == "", "parked luxury cars stand on free driveways%s" % (" - " + clash if clash else ""))
 
 	# Rich customers: only the top quality, and a lot of money.
 	GameState.world["quality"] = {}
