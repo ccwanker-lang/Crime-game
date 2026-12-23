@@ -1814,3 +1814,45 @@ Nog te doen (volgende sessie, in deze volgorde):
   hangen: ze sturen je weg; trek een wapen: ze bellen de politie). Dure auto's (grote sedan, sportwagen, SUV) op de
   opritten en in het verkeer, twee extra agenten lopen rond. Je hebt 4 zakjes PREMIUM wiet: binnen een minuut sms't
   een rijke bewoner - die betaalt veel maar wil alleen topkwaliteit.
+
+# Part 42: the F9 scenario menu rebuilt (user 2026-12-23: too long, no scrolling)
+
+## How it works
+- `Scenarios.LIST` rows are now [id, group, title NL, one line NL, changed, details EN]; `Scenarios.GROUPS` = level 1-4 (weed,
+  meth, cocaine, empire) + combat, world, vehicles, story, debug. All 145 scenarios have a Dutch title + line.
+- `ScenarioMenu`: centred window, at most 980 x 900 and always 24 / 28 px inside the screen, scroll list (bar + wheel), search field
+  with the focus (every word must match id, title, line or group), collapsible groups, up / down + Enter, click = start.
+- "Nieuw om te testen" = `changed` later than `Scenarios.NEW_SINCE` (the last playtest round, 2026-11-24) and not ticked;
+  the tick "getest" stores the ticked `changed` in user://scenario_tested.json, so a later change brings it back.
+- Check scenario_menu (every row complete, fits 1280x720 / 1366x768 / 1920x1080 with every group open, search, tick, keys);
+  scenario_menu_shot.tscn = pictures without loading the world.
+- VillaLife: people are out from 60 m outside the district's edge (was 130 m from its middle: they popped up at the
+  ends), stay to 85 m; a customer still waiting is no longer forgotten when the player walks off.
+- `speel.bat [scenario]` / `speel_villawijk.bat`: the user starts the game with a double click (Claude never runs them).
+
+## Decisions (what + why)
+- Dutch texts here although the game's UI is English: the menu is a tool for the user, who asked for it.
+- The English details stay in the list (search does not use them, the toast shows the Dutch line) as reference for us.
+- The tick file is in user:// (shared by main and feature-b), not in the repo: it is the user's own state.
+
+# STAND 2026-12-23, avond (gestopt door de gebruiker) - HIER VERDER GAAN
+Saved as WIP: NOT ready to merge.
+- F9 menu (part 42): done; check scenario_menu ALL PASSED. Pictures at 1366x768 / 1920x1080 not made yet (wait for a free pc).
+- Car dealer check: counted 2 show cars + A's 7 VillaCar* on Bayview's drives; now counts only DisplayCars with a price card.
+  This fix has not been run yet: `--selftest --only=vehicles`.
+- Villa fixes (edge reach, waiting customer): not confirmed by a finished villa_life run.
+- Full self-test, contiguous parts (original order): the part selling..services ALL PASSED; the
+  others were stopped halfway. Seen in the last chunk (raids..scenario_menu), under heavy load, to look into:
+  - SCRIPT ERROR DinerLife `_walk`: argument 1 previously freed (check is_instance_valid before the call): a real bug.
+  - FAIL pedestrians on the road (23 of 4500 samples), nobody stays stuck (4 stuck moves), day_rhythm "no ordinary World
+    respawn" (49 -> 48).
+  - police_life "officer walks up to a passer-by" failed once in a shuffled run, passed in the right order.
+  Never shuffle the checks over parts: many need the scene an earlier check leaves (npc_combat needs pedestrians, phone, missions).
+- Netcheck: exit 0, but the client saw the host still dead 6.7 s after the kill (respawn = 5 s; five Godots ran at once).
+  Run it again alone: `python tools/netcheck.py 7778`.
+- Then: merge origin/main (2c34798 renames Bayview gates / guards back, 8e39339), rerun villa_life + lamps + roads, push,
+  "KLAAR OM TE MERGEN" in B.md. FPS on High still to measure.
+- UE5 trial (separate, C:\Users\alexc\ue5-test, no git): code written, never compiled; report docs/ue5_vs_godot.md, install steps
+  INSTALLEREN.md. At the stop the Epic launcher setup still ran, no Unreal 5.9 or Visual Studio found. Next: `python scripts/ue.py
+  check`, `setup`, `build`, `street`, then the user adds Fab assets, then `bench`, MCP test, finish the report.
+

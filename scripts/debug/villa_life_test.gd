@@ -192,8 +192,27 @@ static func run(t: Node, world: Node3D) -> void:
 	report.call(st["gardeners"] == 0 and st["strollers"] == 0 and st["chat"] == 0 and st["security"] >= 1 and st["cops"] >= 2,
 			"23:00: residents and gardeners are in, %d security + %d officers stay (%s)" % [st["security"], st["cops"], st])
 
+	# In reach along the whole edge (not only round the middle); a waiting customer is not lost when you walk off.
+	var box: Rect2 = VillaLife.rects[0]
+	var mid: Vector2 = box.get_center()
+	report.call(VillaLife.in_reach(Vector3(box.position.x - 50.0, 0, mid.y), VillaLife.SIM_RANGE)
+			and VillaLife.in_reach(Vector3(box.end.x + 50.0, 0, mid.y), VillaLife.SIM_RANGE)
+			and not VillaLife.in_reach(Vector3(mid.x, 0, box.position.y - 100.0), VillaLife.SIM_KEEP),
+			"the people are out before you reach the district's edge (50 m), gone 100 m away")
 	VillaLife.force = false
 	VillaLife.force_hours = -1.0
+	var left: Pedestrian = null
+	for r: Dictionary in vl.people.values():
+		if is_instance_valid(r.get("npc")) and str(r["kind"]) == "security":
+			left = r["npc"]
+	if left:
+		left.wants = 1
+		vl._clear()
+		var kept: bool = vl.people.values().any(func(r: Dictionary) -> bool: return r.get("npc") == left)
+		left.wants = 0
+		vl._clear()
+		report.call(kept and vl.people.is_empty() and left.is_queued_for_deletion(),
+				"walking off: a waiting customer stays until the deal is over, then goes too")
 	vl._clear()
 	for c: Node in vl.luxury_cars:
 		if is_instance_valid(c):

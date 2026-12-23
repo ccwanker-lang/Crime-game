@@ -25,7 +25,7 @@ extends Node
 const WALKER: PackedScene = preload("res://scenes/player/player.tscn")
 const LAMP_PREFABS: Array[String] = ["street_lamp.tscn", "floodlight_pole.tscn"]
 
-const CHECKS: Array[String] = ["items", "ground", "grass", "lamps", "debug_labels", "doors", "player", "kerb", "admin", "held", "stairs", "furniture", "balconies", "combat", "shops", "gun_shop", "black_market", "placement", "build_mode", "sleep", "storage", "bookshelf", "trash", "real_estate", "laundering", "growing", "pedestrians", "npc_combat", "police", "wanted", "police_life", "rivals", "harbour", "police_vs_crows", "park", "vehicles", "garage", "territory", "intro", "prison", "pass", "city", "city_shops", "building_sites", "street_detail", "weather", "apartments", "roads", "slums", "army", "airfield", "bunker", "bunker_inside", "bunker_rooms", "fuel", "regen", "selling", "phone", "traffic", "lights", "save", "ranks", "staff", "meth", "cocaine", "services", "raids", "roadside", "bulk", "quality", "range", "engine_sound", "run_over", "car_roof", "dogs", "animals", "staff_assign", "zones", "missions", "streaming", "grass_roads", "day_rhythm", "settings", "soundscape", "menus", "steam", "gamepad", "quality_levels", "shop_sellers", "diners", "city_crowd", "builders", "prison_life", "army_day", "rain_life", "villa_life"]
+const CHECKS: Array[String] = ["items", "ground", "grass", "lamps", "debug_labels", "doors", "player", "kerb", "admin", "held", "stairs", "furniture", "balconies", "combat", "shops", "gun_shop", "black_market", "placement", "build_mode", "sleep", "storage", "bookshelf", "trash", "real_estate", "laundering", "growing", "pedestrians", "npc_combat", "police", "wanted", "police_life", "rivals", "harbour", "police_vs_crows", "park", "vehicles", "garage", "territory", "intro", "prison", "pass", "city", "city_shops", "building_sites", "street_detail", "weather", "apartments", "roads", "slums", "army", "airfield", "bunker", "bunker_inside", "bunker_rooms", "fuel", "regen", "selling", "phone", "traffic", "lights", "save", "ranks", "staff", "meth", "cocaine", "services", "raids", "roadside", "bulk", "quality", "range", "engine_sound", "run_over", "car_roof", "dogs", "animals", "staff_assign", "zones", "missions", "streaming", "grass_roads", "day_rhythm", "settings", "soundscape", "menus", "steam", "gamepad", "quality_levels", "shop_sellers", "diners", "city_crowd", "builders", "prison_life", "army_day", "rain_life", "villa_life", "scenario_menu"]
 
 var _fails: int = 0
 var _corner: Dictionary = {}  # the test weed corner (World.debug_weed_corner), placed once
@@ -122,6 +122,11 @@ func _check_steam(world: Node3D) -> void:
 ## A's request (rain): rain sound + townsfolk in the rain (scripts/debug/rain_life_test.gd).
 func _check_rain_life(world: Node3D) -> void:
 	await RainLifeTest.run(self, world)
+
+
+## The F9 menu: every scenario complete, the window fits the screen (scripts/debug/scenario_menu_test.gd).
+func _check_scenario_menu(world: Node3D) -> void:
+	await ScenarioMenuTest.run(self, world)
 
 
 func _check_villa_life(world: Node3D) -> void:
@@ -3462,7 +3467,9 @@ func _check_vehicles(world: Node3D) -> void:
 	for i: int in range(1, 9):
 		if world.find_child("CarDelivery%d" % i, true, false):
 			spots += 1
-	var shows: int = world.find_children("*", "DisplayCar", true, false).size()
+	# (only the cars for sale: the parked ones on Bayview's drives are DisplayCars without a price card)
+	var shows: int = world.find_children("*", "DisplayCar", true, false).filter(
+			func(c: Node) -> bool: return (c as DisplayCar).price_card).size()
 	_report(dealer != null and spots == 4 and shows == 2 and Vehicles.current != null,
 			"Carlo's Cars: the dealer, 4 delivery spots, %d cars on show" % shows)
 	if dealer == null or Vehicles.current == null:

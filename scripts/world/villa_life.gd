@@ -25,7 +25,8 @@ extends Node
 ##   VillaPatrol1..n Marker3D: where the foot officers patrol (their centre is the beat's home).
 ##   VillaChat*      Marker3D: two residents chat here (-Z = the way they face, they stand side by side).
 
-const SIM_RANGE: float = 130.0
+const SIM_RANGE: float = 60.0  # (m outside the district's edge: the people are there before you can see them)
+const SIM_KEEP: float = 85.0  # (and they stay until you are this far out: no flicker on the edge)
 const TICK: float = 1.0
 const SPAWN_PER_TICK: int = 2
 const MAX_GATES: int = 3
@@ -492,6 +493,17 @@ func on_duty(e: Dictionary, h: float) -> bool:
 	return true  # (security + police: round the clock)
 
 
+## Is `pos` in the district or at most `margin` m outside its edge?
+static func in_reach(pos: Vector3, margin: float) -> bool:
+	for r: Rect2 in rects:
+		if r.grow(margin).has_point(Vector2(pos.x, pos.z)):
+			return true
+	return false
+
+
+var _active: bool = false
+
+
 func _process(delta: float) -> void:
 	if rects.is_empty() or not _is_host() or not (Zones.npcs_on or force):
 		return
@@ -499,12 +511,10 @@ func _process(delta: float) -> void:
 	if _t > 0.0:
 		return
 	_t = TICK
-	var centre: Vector3 = spots["centre"]
 	var near: bool = force
 	for p: Node in get_tree().get_nodes_in_group(&"players"):
-		var pp: Vector3 = (p as Node3D).global_position
-		if Vector2(pp.x - centre.x, pp.z - centre.z).length() < SIM_RANGE:
-			near = true
+		near = near or in_reach((p as Node3D).global_position, SIM_KEEP if _active else SIM_RANGE)
+	_active = near
 	_watch_shots()
 	if not near:
 		_clear()
@@ -547,9 +557,11 @@ func _process(delta: float) -> void:
 func _clear() -> void:
 	for k: String in people.keys():
 		var npc: Variant = people[k].get("npc")
-		if is_instance_valid(npc) and (npc as Pedestrian).wants <= 0:
+		if is_instance_valid(npc):
+			if (npc as Pedestrian).wants > 0:
+				continue  # (a customer waiting for the player: stays ours, goes once the deal is over)
 			(npc as Node).queue_free()
-	people.clear()
+		people.erase(k)
 	_loiter.clear()
 
 
@@ -739,7 +751,7 @@ func _guard(key: String, npc: CityWalker, post: Dictionary) -> void:
 		if p.net_weapon != 0 and d < GUN_RANGE and _now() - float(_called.get(p, -1000.0)) > 30.0 and _sees(npc, p):
 			_called[p] = _now()
 			police_calls += 1
-			p.show_message("Security: \"He's got a gun! Police, now!\"")
+			p.show_message("Security: \"A gun! Police, now!\"")
 			Wanted.report(p, &"heard", npc.global_position)
 			npc.anim_state = Pedestrian.Anim.TALK
 			continue
@@ -751,7 +763,7 @@ func _guard(key: String, npc: CityWalker, post: Dictionary) -> void:
 				npc.rotation.y = _yaw_to(p.global_position - npc.global_position)
 				npc.net_yaw = npc.rotation.y
 				npc.anim_state = Pedestrian.Anim.TALK
-				p.show_message("Security: \"Residents only, sir. Keep walking.\"")
+				p.show_message("Security: \"Residents only. Keep walking.\"")
 		else:
 			_loiter.erase(lk)
 	if npc.anim_state == Pedestrian.Anim.TALK and randf() < 0.3:

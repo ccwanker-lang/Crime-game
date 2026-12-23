@@ -20,6 +20,12 @@
   or `--scenario=<name>`). Never ask the user to test something for which they would first have to collect or make
   items, money, time of day, a place or NPCs themselves. Check every new scenario with
   `-- --scenario=<name> --scenario-quit --port=7790 --name=Tester` (headless; prints a `[ScenarioCheck]` line).
+- FIXED RULE (every scenario complete, user 2026-12-23; sessions A and B): each new scenario gets a full row in
+  `Scenarios.LIST`: `[id, group, title, what to test, changed, details]`: a group from `Scenarios.GROUPS` (level 1-4 by
+  rank, or combat / world / vehicles / story / debug), a SHORT DUTCH title (max 45 characters), ONE Dutch line saying
+  what to test (max 110), the date it last changed (`"2026-12-23"`; again that day: `"2026-12-23b"`) and English
+  details. When you change something a scenario tests, raise its date: it comes back in "Nieuw om te testen" in the F9
+  menu. Check: `--selftest --only=scenario_menu`.
 
 ## Never disturb the user (HARD RULE, user 2026-12-23; replaces every older "leave the game open" habit)
 The user often plays another game (e.g. CS2) while we work. Test and tool runs must NEVER disturb them:
@@ -126,7 +132,9 @@ Godot console exe:
   ammo used in PlayerCombat), F12 `Wanted.clear` + every officer `on_arrested` (backs off). HUD `set_admin(text)` =
   red label top centre; keys in the F1 help. Self-test check `admin`. Debug keys in use: F1 F3 F4 F6 F7 F9 F10-F12
   (F8 = session B's +XP).
-- Scenarios: `Scenarios` (static, `pending`, `run(world, id)`, `restart_into(tree, id)`) + `ScenarioMenu` (F9, in World).
+- Scenarios: `Scenarios` (static, `pending`, `run(world, id)`, `restart_into(tree, id)`) + `ScenarioMenu` (F9, in World:
+  search, collapsible groups, "Nieuw om te testen", tick "getest" in `user://scenario_tested.json`; pictures:
+  `python tools/bg_godot.py --timeout 60 --path . res://scripts/debug/scenario_menu_shot.tscn`).
   A scenario restarts the host into a FRESH game on `user://scenario_test.json` (`SaveManager.use_scenario_save`,
   `scenario_mode`); the real save is written once before and never touched; the main menu switches back
   (`use_real_save`). Helpers: `_kit(me, cash, [[id, count]...])` (exact inventory), `_place(me, pos, look_at, dn, hours)`,
