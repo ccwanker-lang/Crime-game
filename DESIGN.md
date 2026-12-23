@@ -635,6 +635,8 @@ Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages
       (`price_card` off, own `paint`), classic hip-roof or modern flat-roof house, pool + deck, garden + verge trees;
       townhouse rows facing the city; promenade + jetty on the water; traffic loop route. Scenario bayview).
   109. Re-review (top-down + eye height) and fix what still looks empty or odd; before / after shots in docs/.
+  110. New compact map (coastal town in a valley, 0.19 km2) - PROPOSAL ONLY, WAITS FOR THE USER'S OK. Build nothing on the
+      map before that. Analysis: docs/map_analysis.md, sketch: docs/map_concept.png (tools/map_concept.py).
 Session B, merged 2026-12-23 (part 40, NOTES_feature-b.md) - DONE: no tyre screech or brake squeal at all (user):
 every car has only its engine loops; the "never disturb the user" rule + B's tools/render_run.sh (same checks as A's
 tools/bg_godot.py). Scenario car_sounds.
