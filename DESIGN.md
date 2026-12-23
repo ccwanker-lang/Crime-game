@@ -662,6 +662,13 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Bayview markers for session B (B.md ronde 25): VillaDistrict (x -72..140, z 329..441), VillaGate1-3 (guards on the
+  verge beside three gates, facing the street), VillaGarden1-6 (hedge / lawn), VillaJog1-4 (the inner block's
+  pavement), VillaPatrol1-4 (both pavements of Bay Avenue; the middle = Bay Avenue), VillaChat1-2 (promenade, lane).
+  Driveways: every second villa gets a VillaDriveway marker and no DisplayCar (B parks its luxury car there), the
+  others keep their static car - never two cars on one drive, and the drives are not empty before B's merge. The
+  sliding gates are now VillaAutoGate<i> (the name VillaGate is B's guard marker). Pools moved right behind the
+  house (deck 7 m, shorter driveways on the 32 m east lots): with the old depths no pool ever fitted.
 - Merge of B part 40: both sessions had written the "never disturb the user" rule into CLAUDE.md; one section stays
   (A's, with tools/bg_godot.py) and names B's render_run.sh as an equal alternative. Brake squeal goes too (user:
   "volledig weg"), the engine alone carries the feel of speed.
