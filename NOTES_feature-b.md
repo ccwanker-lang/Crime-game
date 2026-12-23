@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-38 MERGED (A; 34-38 on 2026-12-14): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 39 (rain sound + people in the rain), part 40 (no tyre / brake squeal + the never-disturb rule in CLAUDE.md), part 41 (villa district prep + map-marker overrides).
+Parts 25-39 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 40 (no tyre / brake squeal), part 41 (villa district + map-marker overrides).
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 
@@ -1718,15 +1718,14 @@ Done: self-test check `staff_assign`, scenario `staff_assign` (screenshot flags 
 - Check engine_sound: bend + handbrake slide + emergency stop = engine only; the two files are gone; every car in the
   world has only engine players. Scenario car_sounds text updated.
 - CLAUDE.md: new HARD RULE "Never disturb the user" (CS2 was alt-tabbed by one of my perf windows): no window while a
-  game runs (tasklist check), render runs only minimized + no_focus via `tools/render_run.sh` (override.cfg, `start
-  /min`, removed afterwards, `/override.cfg` git-ignored), every run `--audio-driver Dummy`, never open / close the
+  game runs (tasklist check), render runs only minimized + no_focus (after the merge: A's shared `tools/bg_godot.py`; my
+  render_run.sh was removed in its favour), every run `--audio-driver Dummy`, never open / close the
   user's game.
 
 ## Decisions (what + why)
 - Brake squeal removed too: the user wants "het piepende geluid ... VOLLEDIG weg", braking included; the engine
   carries the feel of speed on its own.
-- `tools/render_run.sh` refuses with exit 3 instead of waiting: the session queues the run in B.md and re-checks
-  every 10 minutes, so it never blocks headless work.
+- One shared tool (A's `tools/bg_godot.py`) instead of my own render_run.sh: same behaviour, one place to fix.
 
 ## Te testen door Curry
 - `car_sounds` (F9): rij hard door een bocht, trek de handrem en rem keihard: je hoort alleen nog de motor, geen

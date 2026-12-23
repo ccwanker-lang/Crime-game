@@ -12,6 +12,11 @@ var junctions: Array[Array] = []
 var curve := Curve3D.new()
 var _points := PackedVector3Array()
 var _dist := PackedFloat32Array()  # distance along the line at each point
+## Perf (2026-12-23): curvature looked up from a table (TABLE_STEP m apart, built on first use) instead of 6 curve
+## samples per call; `bend_table` = Car's bend speed limit per table step (filled by Car on first use).
+const TABLE_STEP: float = 0.5
+var _curv := PackedFloat32Array()
+var bend_table := PackedFloat32Array()
 
 
 ## corners: Vector2 (x, z) in driving order; radii: one per corner. (Empty = fill it with from_points.)
@@ -87,8 +92,26 @@ func _at(d: float) -> Vector3:
 	return curve.sample_baked(fposmod(d, length), true)
 
 
-## Signed curvature at d (1/m; + = bending to the left, seen from above).
+## Position only (one curve sample instead of three).
+func pos_at(d: float) -> Vector3:
+	return _at(d)
+
+
+## Signed curvature at d (1/m; + = bending to the left, seen from above). From the table, linearly interpolated.
 func curvature(d: float) -> float:
+	if _curv.is_empty():
+		var n: int = maxi(1, ceili(length / TABLE_STEP))
+		_curv.resize(n)
+		for i: int in n:
+			_curv[i] = curvature_exact(i * TABLE_STEP)
+	var x: float = fposmod(d, length) / TABLE_STEP
+	var i: int = int(x)
+	var c: int = _curv.size()
+	return lerpf(_curv[i % c], _curv[(i + 1) % c], x - float(i))
+
+
+## The same, measured on the curve (6 samples).
+func curvature_exact(d: float) -> float:
 	var a: Vector3 = sample(d - 1.0)[1]
 	var b: Vector3 = sample(d + 1.0)[1]
 	var ang: float = Vector2(a.x, a.z).angle_to(Vector2(b.x, b.z))

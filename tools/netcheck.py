@@ -24,7 +24,9 @@ EXTRA = ["--verbose"] if "--verbose" in sys.argv else []
 
 
 def start(args):
-    return subprocess.Popen([G, "--headless", "--path", ROOT] + EXTRA + ["--"] + args, stdout=subprocess.PIPE,
+    # Never disturb the user (CLAUDE.md): no sound, no console window.
+    return subprocess.Popen([G, "--headless", "--audio-driver", "Dummy", "--path", ROOT] + EXTRA + ["--"] + args,
+                            creationflags=0x08000000, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
 
 

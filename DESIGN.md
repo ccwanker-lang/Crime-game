@@ -608,6 +608,33 @@ fps_army / fps_busy) with the numbers in CHANGELOG; below the performance target
       `PropScatter` street detail (flower planters, bike racks with bikes, bins, bollards, post boxes, manholes:
       262 props in 8 MultiMeshes); scenarios rain, dawn_mist, street_detail; checks weather, street_detail.
       B: the quality setting in the Settings menu (part 32))
+Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages; one whole that grows together"):
+  104. Map review tool + analysis + new layout plan - DONE (`-- --map-dump` headless footprints -> tools/map_plan.py
+      top-down; `-- --map-review` window tour (aerial grid, oblique per zone, eye height along every route);
+      docs/map_review.md, docs/map_before_top.png, docs/map_plan.png). Eye-height part queued until the pc is free.
+  105. City scale: height steps up from the village (row houses -> apartments -> one core block of 7-10 floors), the
+      stray skyline towers removed, one car park, a city park - DONE (gen_world PLAN "houses" / "park"; map revision
+      section: `house_block` = row houses round back gardens + corner shops (blocks (0,0), (2,0)), `city_park` (paths,
+      pond, playground, benches = CityBench*, lamps) in (0,2); apartments 4-6 round the middle, core (1,1) 7-10,
+      east strip 3-5; Skyscraper1-5 + the ParkingGarage in (0,2) removed; `NPARENT` puts city houses under City).
+  106. Links + ring: coast road x -66 and Market Street x 66 from the village into the city, Southgate row houses
+      between Garden Row and the city, traffic loops over them (a full ring village - city - Bayview - coast) - DONE
+      (coast road (-66, 84) -> (-66, 144) curve -> the first avenue; Market Street (66, 84) T -> (66, 144) crossing,
+      zebra at z 120; Southgate: corner shops + row houses fronting z 138, back gardens + hedge against Southfield;
+      houses along both new roads; CITYFUEL moved to the highway (113, 122); traffic: ring route (Garden Row ->
+      highway -> city south avenue -> x -54 -> coast road) + Market Street loop; Southfield villa lot 58 gone).
+  107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks - DONE
+      (East Lane x 126 from Estate Lane's east end (90, -84) to Garden Row's end (102, 84), spur to Main Road's bend
+      (102, 0); semis + terraces both sides north of z 0, ribbon facing the highway south of it, corner shop + pocket
+      park (z -34..-15), a terrace at z 90; tree belt gone; traffic: east loop route, junctions (90,-84) (102,0)
+      (126,0). The city east strip stays 3-5 floor blocks. Scenario eastside).
+  108. Bayview: the rich villa quarter by the water and the mountain foot (land to z 440, pools, gates, hedges,
+      driveways, expensive cars, tree-lined lanes) - DONE (land + GroundCity to z 440; three roads down from the last
+      avenue (x -54, Bay Avenue x 6 with a double tree row, x 102) to Bayview Lane z 396; 13 villas on 24-36 m lots:
+      high hedge, stone gate pillars + lamps, SlidingGate `lazy` on the cobbled driveway, a parked DisplayCar
+      (`price_card` off, own `paint`), classic hip-roof or modern flat-roof house, pool + deck, garden + verge trees;
+      townhouse rows facing the city; promenade + jetty on the water; traffic loop route. Scenario bayview).
+  109. Re-review (top-down + eye height) and fix what still looks empty or odd; before / after shots in docs/.
 Session B, merged 2026-12-14 (parts 34-38, NOTES_feature-b.md, "city life" list) - DONE: guests in bakeries / snack
 bars / cafes / restaurants / bars (DinerLife; A's DinerSeat markers), CityWalker roles (shoppers with bags into A's
 walk-in shops, joggers, prams, dog walkers, night owls), builders on A's building sites (SiteCrew, BuilderSpot1-6,
@@ -632,6 +659,57 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Map revision 107 (Eastside): one lane (East Lane x 126) instead of filling the strip with blocks - the strip is only
+  37 m wide, one street with houses on both sides fits it, and it becomes the third north-south road on the east
+  (Estate Lane -> Garden Row) plus a spur to Main Road, so the east side is a loop and no dead end. North of z 0 there
+  is no highway, so both rows face the lane; south of it the west row faces the highway (ribbon, the user's wish).
+  Houses vary: pairs of semis with a side path or terrace houses of 5.2-7 m. The 36 belt trees went (their random
+  draws are still taken, so the rest of the map keeps its look). The self-test's walk to the mountain foot now goes
+  along the pocket park's path (z -24.5), the only gap in the eastern row.
+- Map revision 108 (Bayview): the land moved from z 400 to z 440 (gen_border LAND + GroundCity) so the villas get
+  deep lots with the mountain foot behind the south row. Lots face the lane with a 3 m verge (trees) before the
+  hedge; the driveway gate is a SlidingGate with the new `lazy` flag: it only looks for walkers / cars while a
+  player or this peer's camera is within 50 m (16 gates must cost nothing far away; army / prison gates keep the old
+  behaviour because soldiers and guards walk through them unseen). Gate check times are spread at random.
+  Driveway cars are DisplayCars (static, world layer: the navmesh goes round them) with no price card and a paint
+  per villa - not PlayerCars, so they are never saved, stolen or driven. Modern villas use Tower style "apartment"
+  2-3 floors (flat roof, big windows); classic ones a hip-roof Building. Pools are boxes (water material, no
+  collision on the water itself). No property for sale here yet (a villa property needs an interior: later). The
+  border check's south sample moved from z 470 to z 510 (it now lay on the mountain foot next to the new land).
+- Map revision 106 (links): Market Street on x 66 instead of the planned x 30 - x 30 would cut through the Southfield
+  square, x 66 IS the city's own x 66 street carried north, so village and city share one street. The coast road
+  keeps to x -66 (the old South Street line) and curves into the city's corner (-54, 144). Southgate fills the plaza
+  strip with the same row houses back to back with Southfield (gardens meet gardens, a hedge between): no gap left
+  between village and city. CITYFUEL moved off the strip to the highway's east side (a gas station belongs on the
+  through road). Garden Row's zebra at x 66 became the T; Market Street has its own zebra (z 120). The village
+  house looks after the villas shift slightly (the random stream changed when one villa lot went) - cosmetic only.
+- Map revision 105 (city scale): the north blocks (the ones the village looks at) became row houses with corner
+  shops round back gardens - the same houses as Garden Row, so the village simply carries on into the city; only the
+  middle block keeps tall buildings (7-10 floors), the ring round it 4-6, the east edge 3-5. The south-west block is a
+  park instead of a car park (one car park is enough for ~10 blocks, and green next to the core is "bewust" green).
+  Houses are non-enterable (cheap) and sit under City (no navmesh in the city; B's walkers use their sidewalk graph).
+  Kept: ShopTower* (6 walk-in shops), ApartmentBlock1-3 (3 enterable), BuildingSite1-3 - the self-test minimums
+  (100 shop signs, 5 walk-in shops, 8 terrace seats, 2+4 apartment blocks, 3 sites) all still hold.
+- Map revision 104 (2026-12-23): looked first, built after. Because the user was playing (CS2), the review had to
+  start headless: `--map-dump` writes every footprint (owner = nearest scripted / instanced node, one rect per
+  building / tile / tree), routes, properties and markers; `tools/map_plan.py` draws a top-down plan with the border
+  mountains hatched from gen_border's LAND. The window tour (`--map-review`) exists but waits for a free pc.
+  Findings + plan in docs/map_review.md / docs/map_plan.png. Choices: (1) keep the city's road grid and change the
+  blocks, not the streets: traffic routes 6-8, the lights, B's CityLife sidewalk graph (CX/CZ consts) and every
+  marker inside the city buildings keep working, and the grid already has the right size for a town of ~10 blocks
+  once the heights step up; (2) height from the village inward (row houses -> apartments -> ONE core block), so
+  the "city" reads as the centre of one town, not a separate island; (3) the skyline towers in the grass go;
+  (4) the rich quarter (Bayview) goes south of the city between the water and the mountain foot: the only place
+  with both water and a hillside, it closes the ring road, and it is the quiet far end of town (no through traffic
+  except the ring); the land is extended to z 440 (the sea already reaches there); (5) the empty highway strip
+  becomes ribbon housing (lintbebouwing) because a road with nothing on it is what makes the zones feel like islands.
+- Merge of B 39 (2026-12-23: rain sound, townsfolk hurry / go home in the rain) + traffic car perf (B's request: the 24
+  traffic cars cost ~3 ms in the village). The cost was the route maths, not the physics: every car took ~145 baked-
+  curve samples per physics tick (bend look-ahead 21 curvatures x 6 samples). `TrafficRoute.curvature` now reads a
+  table (0.5 m steps, built once per route, linear in between; `curvature_exact` keeps the old maths) and
+  `Car._bend_speed` a per-route `bend_table` (the lower of the two neighbouring steps: never late for a bend);
+  `_place_on` samples positions only (`pos_at`); the lane-sensing query is made once per car. Village A-B: car
+  processing 3.0 -> 0.9 ms/frame; same driving (traffic / lights / vehicles / pass / city checks pass).
 - Merge of B 34-38 (2026-12-14), performance after it (rule: optimise first). Measured with an explicit
   `--quality=high` (the probe without it runs the project's own sun shadow, not a quality level). Fixes, all cheap
   in look: (1) NPCs further than the FULL radius (45 m) cast no shadow (`Pedestrian._lod_shadows`, on LOD change):

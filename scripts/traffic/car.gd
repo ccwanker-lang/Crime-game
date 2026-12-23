@@ -579,10 +579,24 @@ func _exit_tree() -> void:
 ## Host: fastest speed that still lets the car brake gently for every bend in
 ## the next 30 m and take it at sqrt(LAT_ACCEL * radius).
 func _bend_speed(route: TrafficRoute) -> float:
+	var t: PackedFloat32Array = route.bend_table
+	if t.is_empty():
+		# Perf (2026-12-23): the limit only depends on where we are on the route: work it out once per table step.
+		var n: int = maxi(1, ceili(route.length / TrafficRoute.TABLE_STEP))
+		t.resize(n)
+		for i: int in n:
+			t[i] = _bend_speed_at(route, i * TrafficRoute.TABLE_STEP)
+		route.bend_table = t
+	var x: float = fposmod(progress, route.length) / TrafficRoute.TABLE_STEP
+	var i: int = int(x)
+	return minf(t[i % t.size()], t[(i + 1) % t.size()])  # the lower neighbour: never late for a bend
+
+
+static func _bend_speed_at(route: TrafficRoute, at: float) -> float:
 	var limit: float = CRUISE
 	var x: float = 0.0
 	while x <= 30.0:
-		var k: float = absf(route.curvature(progress + x))
+		var k: float = absf(route.curvature(at + x))
 		if k > 0.01:
 			var v_bend: float = sqrt(LAT_ACCEL / k)
 			limit = minf(limit, sqrt(v_bend * v_bend + 2.0 * BEND_BRAKE * maxf(0.0, x - 1.0)))
@@ -595,8 +609,8 @@ func _bend_speed(route: TrafficRoute) -> float:
 ## wheels steered into the bend.
 func _place_on(route: TrafficRoute) -> void:
 	var half_base: float = float(ProcCar.SPECS[kind]["base"]) / 2.0
-	var front: Vector3 = route.sample(progress + half_base)[0]
-	var rear: Vector3 = route.sample(progress - half_base)[0]
+	var front: Vector3 = route.pos_at(progress + half_base)
+	var rear: Vector3 = route.pos_at(progress - half_base)
 	global_position = (front + rear) * 0.5
 	var dir: Vector3 = front - rear
 	rotation.y = atan2(-dir.x, -dir.z)
@@ -618,6 +632,7 @@ const FAR_SENSE_EVERY: int = 2
 var far: bool = false
 var _sense_tick: int = 0
 var _sense_cache: Array = []
+var _sense_q: PhysicsShapeQueryParameters3D = null
 
 
 func _sense(route: TrafficRoute) -> Array:
@@ -633,11 +648,13 @@ func _sense(route: TrafficRoute) -> Array:
 func _sense_now(route: TrafficRoute) -> Array:
 	var half_len: float = ProcCar.collision_size(kind).z / 2.0
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var q := PhysicsShapeQueryParameters3D.new()
-	_sense_shape.size = Vector3(1.7, 1.4, SENSE_LEN)
-	q.shape = _sense_shape
-	q.collision_mask = SENSE_MASK
-	q.exclude = [get_rid()]
+	if _sense_q == null:  # (made once: no allocations per tick)
+		_sense_q = PhysicsShapeQueryParameters3D.new()
+		_sense_shape.size = Vector3(1.7, 1.4, SENSE_LEN)
+		_sense_q.shape = _sense_shape
+		_sense_q.collision_mask = SENSE_MASK
+		_sense_q.exclude = [get_rid()]
+	var q: PhysicsShapeQueryParameters3D = _sense_q
 	_ahead_stopped = false
 	_ahead_car = null
 	for k: int in SENSE_SEGMENTS:

@@ -21,6 +21,24 @@
   items, money, time of day, a place or NPCs themselves. Check every new scenario with
   `-- --scenario=<name> --scenario-quit --port=7790 --name=Tester` (headless; prints a `[ScenarioCheck]` line).
 
+## Never disturb the user (HARD RULE, user 2026-12-23; replaces every older "leave the game open" habit)
+The user often plays another game (e.g. CS2) while we work. Test and tool runs must NEVER disturb them:
+1. Before EVERY run that opens a window (screenshots, `--map-review`, FPS / perf, scenarios with an image): check
+   with `tasklist` whether a game runs (`cs2.exe`, any other process that is fullscreen / in the foreground, and the
+   user's own game instance). If something runs: open NO window. Run only `--headless` checks and put the render
+   runs in a queue in A.md / B.md ("wacht op vrije pc"). Check again every 10 minutes; run them only when no game
+   runs any more. `python tools/bg_godot.py ...` does this check itself (exit code 3 = "busy, queued").
+2. Even when no game runs: start render runs with an `override.cfg` holding `display/window/size/mode = 1`
+   (minimized) and `display/window/size/no_focus = true`, and start the process with `start /min`, so it never
+   gets the foreground focus. `tools/bg_godot.py` does all of this (writes + removes the override.cfg, adds `--bg`
+   -> `BackgroundRun` autoload: NO_FOCUS flag, master bus muted). Always launch Godot through it, never directly.
+3. Every run with `--audio-driver Dummy` (bg_godot.py adds it; also for headless runs and netcheck).
+4. Never open or close the user's own game (no "open it so you can look"). To have the user test something: give
+   the F9 scenario name; they start it themselves.
+5. Keep CPU / GPU use reasonable: never several heavy renders at once; one FPS measurement after the other.
+Check of the rule: `python tools/focus_watch.py python tools/bg_godot.py ...` prints whether the foreground window
+ever changed.
+
 ## Performance rules (HARD RULE, user 2026-11-24)
 The game must run smoothly on an average / weaker PC too, not only on the user's RTX 5060 Ti.
 - Target: at least 60 FPS on "medium" on a mid-range PC (GTX 1660 / RX 6600, 16 GB RAM), playable (30+ FPS) on "low"
@@ -57,20 +75,6 @@ The game must run smoothly on an average / weaker PC too, not only on the user's
   host validates and applies; state syncs via MultiplayerSpawner/MultiplayerSynchronizer.
   Singleplayer = host without clients.
 - Greybox geometry uses `GreyboxBlock` (box mesh + collision, editable size/color in the Inspector).
-
-## Never disturb the user (HARD RULE, user 2026-12-23)
-The user often plays a game (e.g. CS2) while the sessions work. Tests and tools must NEVER steal focus or make sound.
-1. Before EVERY run that opens a window (screenshots, --map-review, fps / perf measurements, scenario shots): check
-   with `tasklist` whether a game runs (cs2.exe, any other fullscreen / foreground game, or the user's own game
-   instance). If so: open NO window. Run only --headless checks and queue the render runs in A.md / B.md
-   ("wacht op vrije pc"); check again every 10 minutes and run them only when no game runs any more.
-   `sh tools/render_run.sh <godot args...>` does the check and refuses (exit 3) while a game runs.
-2. Even with no game running: render runs start via an `override.cfg` with `display/window/size/mode = 1`
-   (minimized) and `display/window/size/no_focus = true`, and the process is started with `start /min`, so it
-   never gets foreground focus (tools/render_run.sh does all of this and removes override.cfg afterwards).
-3. ALL runs (headless too) with `--audio-driver Dummy`.
-4. Never open or close the user's own game. To have the user test something: give the F9 scenario name, they
-   start it themselves. Keep CPU / GPU use reasonable: one heavy render at a time.
 
 ## Headless checks
 Godot console exe:
@@ -402,6 +406,13 @@ Godot console exe:
   (`scripts/procgen/tower.gd`, prefabs/city/tower.tscn, material tower_glass), `ParkingGarage` (drivable ramps).
   Traffic: routes 6-8 from data/city/city.json (`Traffic.load_city()`, `city_first_route`, static `JUNCTIONS`/`LIGHTS` =
   `VILLAGE_JUNCTIONS`/`VILLAGE_LIGHTS` + city), `spawn_cars(n, city)`. Scenario city, self-test check city, shots C0-C3.
+- Map revision 104-108: `--map-dump` (headless, scripts/debug/map_review.gd -> screenshots/map_dump.json) +
+  `python tools/map_plan.py dump out.png --scale= --crop=x0,z0,x1,z1 --labels` = top-down without a window;
+  `--map-review` (window, bg_godot only) = aerial / oblique / eye-height shots. gen_world section "map revision"
+  (`rrng`): `house_block`, `corner_shop`, `city_park`, Southgate, coast road x -66 + Market Street x 66, Eastside (East
+  Lane x 126, `east_row`), Bayview (land to z 440, `big_villa`, Bayview Lane z 396, Bay Avenue x 6). SlidingGate `lazy`
+  (checks only with a player / camera within 50 m), DisplayCar `price_card` / `paint`. Scenarios city, southgate,
+  eastside, bayview. docs/map_review.md, map_before_top.png, map_plan.png, map_after_top.png.
 - Rosehill Estate (point 80): in gen_world "new neighbourhoods" (`erng`), on the old junkyard (x 0..101, z -130..-62):
   Estate Lane z -84, x 18/54 inner loop, x 66 + Orchard Lane x 90 north end; `lamps_x(..., skip=junction xs)`.
   Scenario estate, shot H4.

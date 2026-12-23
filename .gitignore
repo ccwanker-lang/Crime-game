@@ -14,6 +14,4 @@
 .DS_Store
 Thumbs.db
 *.tmp
-
-# tools/render_run.sh writes it only while a minimized render runs
-/override.cfg
+override.cfg
