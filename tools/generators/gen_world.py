@@ -1491,7 +1491,8 @@ def nrow(a0, a1, street_edge, facing, gardens=None):
         w = nrng.uniform(5.0, 7.2)
         if a1 - (a + w) < 4.6:
             w = a1 - a
-        nhouse(a + w / 2, street_edge, facing, w)
+        # (map revision 109: the end houses get side windows - no blank gables on the corners)
+        nhouse(a + w / 2, street_edge, facing, w, props={"side_windows": "true"} if a == a0 or a + w >= a1 - 0.01 else None)
         if gardens is not None:
             gardens.append((a, a + w))
         a += w
@@ -1977,6 +1978,7 @@ for z in range(CZ[-1] + 14, BV_Z - 8, 11):
             parent="City", name=uname("AvenueTree"), props={"tree_seed": str(rrng.randint(1, 999))})
 VILLA_PAINTS = [2, 1, 3, 0, 4, 2, 7]
 _bv_i = [0]
+_bv_info = []  # per villa: gate / car / garden spots for session B's VillaLife markers
 
 
 def bv_box(name, along, depth, size_along, size_depth, h, mat, facing, front, y=0.0, collision=True, tint=None):
@@ -2019,19 +2021,30 @@ def big_villa(a0, a1, front, facing, depth=38.0, last=False):
         bv_box("GatePillar", g, hedge_d, 0.7, 0.7, 2.6, "bluestone", facing, front)
         bv_box("GateLamp", g, hedge_d, 0.32, 0.32, 0.3, "lamp_glow", facing, front, 2.6, False)
     gx, gz = _xz(drive, front + s * hedge_d, facing)
-    sc.node(f"VillaGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
+    sc.node(f"VillaAutoGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
             "transform": xform((round(gx, 2), 0.0, round(gz, 2)), FACING_ROT[facing] + (180 if left else 0)),
             "width": "4.8", "height": "2.1", "reach": "9.0", "lazy": "true"})
     # Driveway + forecourt, the car.
-    setback = 11.0
+    setback = 11.0 if depth >= 36.0 else 7.5
     dx, dz = _xz(drive, front + s * (hedge_d + setback / 2 + 0.5), facing)
     dsx, dsz = (4.2, setback + 1.0) if facing in "SN" else (setback + 1.0, 4.2)
     paved(uname("VillaDrive"), dx, dz, dsx, dsz, "cobbles", 0.05, parent="City")
     cx, cz = _xz(drive, front + s * (hedge_d + 6.0), facing)
-    sc.node(uname("VillaCar"), "StaticBody3D", "City", props={"script": sc.script("res://scripts/vehicles/display_car.gd"),
-            "transform": xform((round(cx, 2), 0.05, round(cz, 2)), FACING_ROT[facing] + 180 + rrng.uniform(-6, 6)),
-            "model_id": q(rrng.choice(["sedan", "sedan", "hatch"])), "price_card": "false",
-            "paint": str(VILLA_PAINTS[i % len(VILLA_PAINTS)])})
+    sx_, sz_ = _xz(0.0, -s, facing)  # (towards the street)
+    to_street = _math.degrees(_math.atan2(-sx_, -sz_))
+    info = {"i": i, "gate": _xz(gap1 + 1.3, front + s * (hedge_d - 1.2), facing), "street": to_street,
+            "car": (cx, cz), "hedge": _xz(a0 + 1.7, front + s * (hedge_d + 8.0), facing),
+            "hedge_rot": _math.degrees(_math.atan2(*[-v for v in _xz(-1.0, 0.0, facing)])),
+            "lawn": _xz((a1 - 4.0) if left else (a0 + 4.0), front + s * (hedge_d + 9.0), facing)}
+    _bv_info.append(info)
+    if i % 2 == 0:
+        sc.node(f"VillaDriveway{i // 2}", "Marker3D", "City", props={
+                "transform": xform((round(cx, 2), 0.1, round(cz, 2)), round(to_street, 1))})
+    else:
+        sc.node(uname("VillaCar"), "StaticBody3D", "City", props={"script": sc.script("res://scripts/vehicles/display_car.gd"),
+                "transform": xform((round(cx, 2), 0.05, round(cz, 2)), FACING_ROT[facing] + 180 + rrng.uniform(-6, 6)),
+                "model_id": q(rrng.choice(["sedan", "sedan", "hatch"])), "price_card": "false",
+                "paint": str(VILLA_PAINTS[i % len(VILLA_PAINTS)])})
     # The house (set back), beside the driveway.
     hw = min(16.0, w - 11.0)
     ha = (a0 + 8.6 + hw / 2) if left else (a1 - 8.6 - hw / 2)
@@ -2046,10 +2059,10 @@ def big_villa(a0, a1, front, facing, depth=38.0, last=False):
             "chimney": q(rrng.choice(["left", "right"])), "wall_material": q(rrng.choice(["plaster", "brick_white", "plaster"])),
             "wall_tint": rrng.choice(PLASTER_TINTS)}, name=uname("VillaClassic"))
     # Pool + deck behind the house.
-    pd = hfront + 12.0 + 6.0
-    if pd + 4.5 < depth - 1.0:
+    pd = hfront + 12.0 + 4.0
+    if pd + 3.5 < depth - 0.4:
         pa = ha + rrng.uniform(-1.5, 1.5)
-        bv_box("PoolDeck", pa, pd, 13.0, 8.0, 0.12, "floor_tiles", facing, front, 0.0, True, col(0.9, 0.88, 0.82))
+        bv_box("PoolDeck", pa, pd, 13.0, 7.0, 0.12, "floor_tiles", facing, front, 0.0, True, col(0.9, 0.88, 0.82))
         bv_box("PoolRim", pa, pd, 9.6, 5.0, 0.2, "bluestone", facing, front)
         bv_box("Pool", pa, pd, 9.0, 4.4, 0.22, "water", facing, front, 0.0, False)
     # Garden trees.
@@ -2094,6 +2107,26 @@ pbox("BayJetty", (-84.0, 0.0, 420.0), (24.0, 0.35, 3.2), "planks", col(0.55, 0.4
 for x in range(-94, -71, 4):
     for side in (-1.4, 1.4):
         pbox(uname("JettyPost"), (x, -1.4, 420.0 + side), (0.3, 1.9, 0.3), "planks", col(0.35, 0.27, 0.2), parent="City")
+# Session B's villa life markers (B.md 2026-12-23 ronde 25; found by name anywhere in the World).
+sc.node("VillaDistrict", "Node3D", "City", props={"transform": xform((34.0, 0.0, 385.0)),
+        "metadata/size": "Vector2(212, 112)"})
+for k, v in enumerate([x for x in _bv_info if x["i"] in (1, 6, 11)]):
+    sc.node(f"VillaGate{k + 1}", "Marker3D", "City", props={
+            "transform": xform((round(v["gate"][0], 2), 0.1, round(v["gate"][1], 2)), round(v["street"], 1))})
+for k, v in enumerate([x for x in _bv_info if x["i"] in (2, 3, 5, 8, 9, 12)]):
+    hedge = k % 2 == 0
+    at = v["hedge"] if hedge else v["lawn"]
+    sc.node(f"VillaGarden{k + 1}", "Marker3D", "City", props={
+            "transform": xform((round(at[0], 2), 0.1, round(at[1], 2)), round(v["hedge_rot"] if hedge else v["street"], 1)),
+            "metadata/task": q("hedge" if hedge else "lawn")})
+_JOG = [(CX[0] + 4.9, CZ[-1] + 4.9), (HWY_X - 4.9, CZ[-1] + 4.9), (HWY_X - 4.9, BV_Z - 4.9), (CX[0] + 4.9, BV_Z - 4.9)]
+for k, (x, z) in enumerate(_JOG):
+    sc.node(f"VillaJog{k + 1}", "Marker3D", "City", props={"transform": xform((x, 0.1, z))})
+_PATROL = [(CX[1] - 4.9, CZ[-1] + 4.9), (CX[1] - 4.9, BV_Z - 4.9), (CX[1] + 4.9, BV_Z - 4.9), (CX[1] + 4.9, CZ[-1] + 4.9)]
+for k, (x, z) in enumerate(_PATROL):
+    sc.node(f"VillaPatrol{k + 1}", "Marker3D", "City", props={"transform": xform((x, 0.1, z))})
+sc.node("VillaChat1", "Marker3D", "City", props={"transform": xform((-66.0, 0.1, 352.0), 90)})
+sc.node("VillaChat2", "Marker3D", "City", props={"transform": xform((40.0, 0.1, BV_Z - 4.9), 180)})
 NPARENT[0] = NAV
 city_routes.append(lane_route([(CX[0], CZ[-1]), (CX[0], BV_Z), (HWY_X, BV_Z), (HWY_X, CZ[-1])]))
 city_junctions += [[CX[1], BV_Z]]

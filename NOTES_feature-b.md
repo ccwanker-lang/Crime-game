@@ -7,7 +7,7 @@ session A when merging (B may not edit those files).
 part 8 (bulk deals) + "Roadside + fuel" (A, merge of d2d7b72, 2026-11-14), parts 9-17 + 12 (A, merge 0f632ef,
 2026-11-15): all already in DESIGN/CHANGELOG/CLAUDE.md. New parts go below a new "Open for the next merge" line.
 
-Parts 25-39 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 40 (no tyre / brake squeal), part 41 (villa district + map-marker overrides).
+Parts 25-40 MERGED (A; 34-38 on 2026-12-14, 39 on 2026-12-22, 40 on 2026-12-23): in DESIGN/CHANGELOG/CLAUDE.md. Open for the next merge: part 41 (villa district + map-marker overrides).
 
 Part 24 MERGED (A, 2026-11-24): in DESIGN/CHANGELOG.
 

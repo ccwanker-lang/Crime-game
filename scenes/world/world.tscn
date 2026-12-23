@@ -8209,6 +8209,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse2" parent="NavRegion" instance=ExtResource("38_r")]
 transform = Transform3D(0.999988, 0, 0.00480599, 0, 1, 0, -0.00480599, 0, 0.999988, -50.14, 0, 78)
@@ -8299,6 +8300,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.970, 0.970, 0.970, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence62" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -53.1866, 0, 69)
@@ -8449,6 +8451,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.989, 0.989, 0.989, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse11" parent="NavRegion" instance=ExtResource("15_r")]
 transform = Transform3D(0.999988, 0, -0.00482852, 0, 1, 0, 0.00482852, 0, 0.999988, 46.17, 0, 78)
@@ -8569,6 +8572,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.974, 0.974, 0.974, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence74" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 43.0059, 0, 69)
@@ -9115,6 +9119,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.012, 1.012, 1.012, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse20" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(0.00271912, 0, 0.999996, 0, 1, 0, -0.999996, 0, 0.00271912, 84, 0, -30.86)
@@ -9175,6 +9180,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.005, 1.005, 1.005, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="Villa7" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(-0.00263158, 0, -0.999997, 0, 1, 0, 0.999997, 0, -0.00263158, 99, 0, -35)
@@ -9526,6 +9532,7 @@ wall_material = "plaster"
 wall_tint = Color(0.958, 0.978, 1.066, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse25" parent="NavRegion" instance=ExtResource("12_r")]
 transform = Transform3D(0.999997, 0, -0.00260641, 0, 1, 0, 0.00260641, 0, 0.999997, 82.12, 0, -90)
@@ -9571,6 +9578,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.004, 1.004, 1.004, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence90" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 78.9401, 0, -99)
@@ -9772,6 +9780,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.966, 0.966, 0.966, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse29" parent="NavRegion" instance=ExtResource("37_r")]
 transform = Transform3D(-1, 0, 0.000978938, 0, 1, 0, -0.000978938, 0, -1, 9.13, 0, -78)
@@ -9907,6 +9916,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.974, 0.974, 0.974, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="GardenFence97" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6.49567, 0, -69)
@@ -9990,6 +10000,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.003, 1.003, 1.003, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse39" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(0.999999, 0, -0.00153018, 0, 1, 0, 0.00153018, 0, 0.999999, 34.14, 0, -90)
@@ -10035,6 +10046,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse42" parent="NavRegion" instance=ExtResource("15_r")]
 transform = Transform3D(-0.999988, 0, 0.00483136, 0, 1, 0, -0.00483136, 0, -0.999988, 27.97, 0, -114)
@@ -10050,6 +10062,7 @@ wall_material = "brick_white"
 wall_tint = Color(1.013, 1.013, 1.013, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse43" parent="NavRegion" instance=ExtResource("12_r")]
 transform = Transform3D(-0.999994, 0, 0.00355369, 0, 1, 0, -0.00355369, 0, -0.999994, 34.06, 0, -114)
@@ -10095,6 +10108,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.014, 1.014, 1.014, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="GardenFence114" parent="NavRegion" instance=ExtResource("19_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 31.2125, 0, -99)
@@ -10329,6 +10343,7 @@ wall_material = "plaster"
 wall_tint = Color(0.727, 0.877, 0.814, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse47" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(-0.999995, 0, 0.00312473, 0, 1, 0, -0.00312473, 0, -0.999995, -31.83, 0, 150)
@@ -10404,6 +10419,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.973, 0.973, 0.973, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NShop8" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(0.999996, 0, 0.00274108, 0, 1, 0, -0.00274108, 0, 0.999996, -3.5, 0, 198)
@@ -10438,6 +10454,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.013, 1.013, 1.013, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse53" parent="City" instance=ExtResource("15_r")]
 transform = Transform3D(0.999997, 0, 0.0026286, 0, 1, 0, -0.0026286, 0, 0.999997, -39.37, 0, 198)
@@ -10513,6 +10530,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.015, 1.015, 1.015, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse58" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00520405, 0, -0.999986, 0, 1, 0, 0.999986, 0, 0.00520405, -48, 0, 162.77)
@@ -10528,6 +10546,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(1.011, 1.011, 1.011, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse59" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(-0.000792901, 0, -1, 0, 1, 0, 1, 0, -0.000792901, -48, 0, 168.86)
@@ -10588,6 +10607,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse63" parent="City" instance=ExtResource("15_r")]
 transform = Transform3D(0.0025189, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.0025189, 0, 0, 162.07)
@@ -10603,6 +10623,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.967, 0.967, 0.967, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse64" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.000120626, 0, 1, 0, 1, 0, -1, 0, 0.000120626, 0, 0, 167.18)
@@ -10663,6 +10684,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardShrub1" parent="City" instance=ExtResource("23_r")]
 transform = Transform3D(-0.841979, 0, -0.53951, 0, 1, 0, 0.53951, 0, -0.841979, -31, 0, 170.8)
@@ -10709,6 +10731,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.991, 0.991, 0.991, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse69" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00511811, 0, -0.999987, 0, 1, 0, 0.999987, 0, 0.00511811, 72, 0, 158.46)
@@ -10814,6 +10837,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.000, 1.000, 1.000, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse76" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(-0.00505647, 0, 0.999987, 0, 1, 0, -0.999987, 0, -0.00505647, 96, 0, 153.04)
@@ -10829,6 +10853,7 @@ wall_material = "brick_white"
 wall_tint = Color(0.992, 0.992, 0.992, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse77" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.00251839, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00251839, 96, 0, 159.12)
@@ -10919,6 +10944,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardTree5" parent="City" instance=ExtResource("20_r")]
 transform = Transform3D(0.998706, 0, 0.0508478, 0, 1, 0, -0.0508478, 0, 0.998706, 84.2, 0, 164.4)
@@ -11273,6 +11299,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.978, 0.978, 0.978, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse84" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, -0.00056572, 0, 1, 0, 0.00056572, 0, 1, -43.62, 0, 138)
@@ -11513,6 +11540,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.002, 1.002, 1.002, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NShop11" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.999988, 0, 0.00490838, 0, 1, 0, -0.00490838, 0, 0.999988, 56.5, 0, 138)
@@ -11566,6 +11594,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse101" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.999998, 0, -0.0021249, 0, 1, 0, 0.0021249, 0, 0.999998, 87.29, 0, 138)
@@ -11596,6 +11625,7 @@ wall_material = "brick_old"
 wall_tint = Color(1.009, 1.009, 1.009, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NShop13" parent="City" instance=ExtResource("16_r")]
 transform = Transform3D(0.00261986, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00261986, 60, 0, 108)
@@ -11630,6 +11660,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.995, 0.995, 0.995, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse104" parent="City" instance=ExtResource("38_r")]
 transform = Transform3D(0.00250321, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00250321, 60, 0, 123.54)
@@ -11645,6 +11676,7 @@ wall_material = "plaster"
 wall_tint = Color(0.654, 0.833, 1.080, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse105" parent="City" instance=ExtResource("12_r")]
 transform = Transform3D(0.000960876, 0, -1, 0, 1, 0, 1, 0, 0.000960876, 72, 0, 106.98)
@@ -11660,6 +11692,7 @@ wall_material = "brick_mixed"
 wall_tint = Color(0.986, 0.986, 0.986, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse106" parent="City" instance=ExtResource("37_r")]
 transform = Transform3D(0.000346318, 0, -1, 0, 1, 0, 1, 0, 0.000346318, 72, 0, 112.71)
@@ -11705,6 +11738,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.007, 1.007, 1.007, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse109" parent="City" instance=ExtResource("11_r")]
 transform = Transform3D(0.00131511, 0, -0.999999, 0, 1, 0, 0.999999, 0, 0.00131511, -60, 0, 109.06)
@@ -11720,6 +11754,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(0.999, 0.999, 0.999, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="NHouse110" parent="City" instance=ExtResource("38_r")]
 transform = Transform3D(-0.00132421, 0, -0.999999, 0, 1, 0, 0.999999, 0, -0.00132421, -60, 0, 115.01)
@@ -11750,6 +11785,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.982, 0.982, 0.982, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="YardTree7" parent="City" instance=ExtResource("20_r")]
 transform = Transform3D(-0.326094, 0, -0.945337, 0, 1, 0, 0.945337, 0, -0.326094, 14.7, 0, 117.1)
@@ -12565,6 +12601,7 @@ wall_material = "brick_yellow"
 wall_tint = Color(1.003, 1.003, 1.003, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
 
 [node name="NHouse147" parent="NavRegion" instance=ExtResource("16_r")]
 transform = Transform3D(-0.999989, 0, 0.00477987, 0, 1, 0, -0.00477987, 0, -0.999989, 117.62, 0, 90)
@@ -12610,6 +12647,7 @@ wall_material = "brick_old"
 wall_tint = Color(0.979, 0.979, 0.979, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="BayRoad1" parent="City" instance=ExtResource("7_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -54, 0, 336)
@@ -12853,7 +12891,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate1" type="Node3D" parent="City"]
+[node name="VillaAutoGate1" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -44, 0, 387)
 width = 4.8
@@ -12894,13 +12932,33 @@ side_windows = true
 roof_type = "hip"
 chimney = "right"
 
+[node name="PoolDeck1" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -33.43, 0, 359)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim1" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -33.43, 0, 359)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool1" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -33.43, 0, 359)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
 [node name="VillaTree1" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.583346, 0, 0.812224, 0, 1, 0, -0.812224, 0, -0.583346, -28.24, 0, 382.36)
-tree_seed = 141
+transform = Transform3D(0.64965, 0, 0.760233, 0, 1, 0, -0.760233, 0, 0.64965, -43.8, 0, 374.7)
+tree_seed = 123
 
 [node name="LaneTree1" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.677531, 0, -0.735494, 0, 1, 0, 0.735494, 0, 0.677531, -30, 0, 388.6)
-tree_seed = 327
+transform = Transform3D(-0.416911, 0, 0.908947, 0, 1, 0, -0.908947, 0, -0.416911, -30, 0, 388.6)
+tree_seed = 41
 
 [node name="VillaHedge4" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.3, 0, 387)
@@ -12948,7 +13006,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate2" type="Node3D" parent="City"]
+[node name="VillaAutoGate2" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0, 387)
 width = 4.8
@@ -12964,87 +13022,94 @@ surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar2" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(-0.999206, 0, 0.0398441, 0, 1, 0, -0.0398441, 0, -0.999206, -4, 0.05, 381)
-model_id = "sedan"
-price_card = false
-paint = 3
+[node name="VillaDriveway1" type="Marker3D" parent="City"]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -4, 0.1, 381)
 
-[node name="VillaClassic2" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(0.999994, 0, 0.00337827, 0, 1, 0, -0.00337827, 0, 0.999994, -15.1, 0, 375)
-width = 13.00
-depth = 11
-variation_seed = 3647
-door_color = Color(0.17, 0.42, 0.32, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "plaster"
-wall_tint = Color(0.727, 0.877, 0.814, 1)
-roof_material = "roof_red"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-side_windows = true
-roof_type = "hip"
-chimney = "left"
+[node name="VillaModern1" parent="City" instance=ExtResource("77_r")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -15.1, 0, 369)
+width = 13
+depth = 12
+floors = 2
+style = "apartment"
+tint = Color(0.82, 0.76, 0.86, 1)
+variation_seed = 1779
+
+[node name="PoolDeck2" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.88, 0, 359)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim2" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.88, 0, 359)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool2" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.88, 0, 359)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
 
 [node name="VillaTree2" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.996761, 0, 0.0804265, 0, 1, 0, -0.0804265, 0, 0.996761, -13.55, 0, 383.01)
-tree_seed = 805
+transform = Transform3D(-0.47354, 0, 0.880773, 0, 1, 0, -0.880773, 0, -0.47354, -3.73, 0, 356.22)
+tree_seed = 222
 
 [node name="VillaTree3" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.275964, 0, -0.961168, 0, 1, 0, 0.961168, 0, 0.275964, -17.3, 0, 384.61)
-tree_seed = 470
+transform = Transform3D(0.512495, 0, 0.85869, 0, 1, 0, -0.85869, 0, 0.512495, -8.18, 0, 378.39)
+tree_seed = 967
 
 [node name="LaneTree2" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.417663, 0, -0.908602, 0, 1, 0, 0.908602, 0, 0.417663, -18, 0, 388.6)
-tree_seed = 699
+transform = Transform3D(0.125654, 0, -0.992074, 0, 1, 0, 0.992074, 0, 0.125654, -18, 0, 388.6)
+tree_seed = 225
 
 [node name="VillaHedge8" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29.3, 0, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 22.7, 0, 387)
 size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 44
+hedge_seed = 59
 
 [node name="VillaHedge9" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 12.45, 0, 370.25)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 63
+hedge_seed = 30
 
 [node name="VillaHedge10" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 26, 0, 353.5)
 size = Vector3(27.2, 2, 0.9)
-hedge_seed = 20
+hedge_seed = 80
 
 [node name="GatePillar5" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.2, 0, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33.2, 0, 387)
 size = Vector3(0.7, 2.6, 0.7)
 material_key = "bluestone"
 
 [node name="GateLamp5" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.2, 2.6, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33.2, 2.6, 387)
 size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
 [node name="GatePillar6" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.8, 0, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 38.8, 0, 387)
 size = Vector3(0.7, 2.6, 0.7)
 material_key = "bluestone"
 
 [node name="GateLamp6" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.8, 2.6, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 38.8, 2.6, 387)
 size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate3" type="Node3D" parent="City"]
+[node name="VillaAutoGate3" type="Node3D" parent="City"]
 script = ExtResource("85_r")
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 16, 0, 387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 36, 0, 387)
 width = 4.8
 height = 2.1
 reach = 9.0
@@ -13052,21 +13117,131 @@ lazy = true
 
 [node name="VillaDrive3" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 16, 0, 381)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 36, 0, 381)
 size = Vector2(4.2, 12)
 surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar3" type="StaticBody3D" parent="City"]
+[node name="VillaCar2" type="StaticBody3D" parent="City"]
 script = ExtResource("71_r")
-transform = Transform3D(-0.999689, 0, -0.0249394, 0, 1, 0, 0.0249394, 0, -0.999689, 16, 0.05, 381)
+transform = Transform3D(-0.999072, 0, -0.0430828, 0, 1, 0, 0.0430828, 0, -0.999072, 36, 0.05, 381)
 model_id = "sedan"
 price_card = false
 paint = 0
 
+[node name="VillaClassic2" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(0.999994, 0, 0.00337827, 0, 1, 0, -0.00337827, 0, 0.999994, 23.4, 0, 375)
+width = 16.00
+depth = 11
+variation_seed = 3647
+door_color = Color(0.17, 0.42, 0.32, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_white"
+wall_tint = Color(0.727, 0.877, 0.814, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
+roof_type = "hip"
+chimney = "right"
+
+[node name="PoolDeck3" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 23.76, 0, 359)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim3" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 23.76, 0, 359)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool3" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 23.76, 0, 359)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree4" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(0.635541, 0, -0.772067, 0, 1, 0, 0.772067, 0, 0.635541, 18.69, 0, 383.61)
+tree_seed = 823
+
+[node name="VillaTree5" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.926164, 0, -0.377121, 0, 1, 0, 0.377121, 0, -0.926164, 17.83, 0, 383.58)
+tree_seed = 199
+
+[node name="LaneTree3" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.501842, 0, 0.864959, 0, 1, 0, -0.864959, 0, -0.501842, 19, 0, 388.6)
+tree_seed = 618
+
+[node name="VillaHedge11" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 50.7, 0, 387)
+size = Vector3(20.6, 2.3, 0.9)
+hedge_seed = 80
+
+[node name="VillaHedge12" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 40.45, 0, 370.25)
+size = Vector3(33.5, 2.3, 0.9)
+hedge_seed = 44
+
+[node name="VillaHedge13" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 54, 0, 353.5)
+size = Vector3(27.2, 2, 0.9)
+hedge_seed = 15
+
+[node name="GatePillar7" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 61.2, 0, 387)
+size = Vector3(0.7, 2.6, 0.7)
+material_key = "bluestone"
+
+[node name="GateLamp7" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 61.2, 2.6, 387)
+size = Vector3(0.32, 0.3, 0.32)
+material_key = "lamp_glow"
+collision = false
+
+[node name="GatePillar8" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 66.8, 0, 387)
+size = Vector3(0.7, 2.6, 0.7)
+material_key = "bluestone"
+
+[node name="GateLamp8" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 66.8, 2.6, 387)
+size = Vector3(0.32, 0.3, 0.32)
+material_key = "lamp_glow"
+collision = false
+
+[node name="VillaAutoGate4" type="Node3D" parent="City"]
+script = ExtResource("85_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 64, 0, 387)
+width = 4.8
+height = 2.1
+reach = 9.0
+lazy = true
+
+[node name="VillaDrive4" type="StaticBody3D" parent="City"]
+script = ExtResource("30_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 64, 0, 381)
+size = Vector2(4.2, 12)
+surface = "cobbles"
+height = 0.05
+edge = false
+
+[node name="VillaDriveway2" type="Marker3D" parent="City"]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, 64, 0.1, 381)
+
 [node name="VillaClassic3" parent="City" instance=ExtResource("15_r")]
-transform = Transform3D(0.999996, 0, -0.00290314, 0, 1, 0, 0.00290314, 0, 0.999996, 28.6, 0, 375)
+transform = Transform3D(0.999996, 0, -0.00290314, 0, 1, 0, 0.00290314, 0, 0.999996, 51.4, 0, 375)
 width = 16.00
 depth = 11
 variation_seed = 3757
@@ -13075,122 +13250,61 @@ enterable = false
 upper_floors = false
 furnish = "none"
 floors = 2
-wall_material = "plaster"
-wall_tint = Color(0.727, 0.877, 0.814, 1)
+wall_material = "brick_white"
+wall_tint = Color(1.000, 1.000, 1.000, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 side_windows = true
 roof_type = "hip"
-chimney = "left"
+chimney = "right"
 
-[node name="LaneTree3" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.540643, 0, 0.841252, 0, 1, 0, -0.841252, 0, -0.540643, 33, 0, 388.6)
-tree_seed = 853
-
-[node name="VillaHedge11" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 57.3, 0, 387)
-size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 43
-
-[node name="VillaHedge12" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 40.45, 0, 370.25)
-size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 76
-
-[node name="VillaHedge13" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 54, 0, 353.5)
-size = Vector3(27.2, 2, 0.9)
-hedge_seed = 1
-
-[node name="GatePillar7" type="StaticBody3D" parent="City"]
+[node name="PoolDeck4" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 41.2, 0, 387)
-size = Vector3(0.7, 2.6, 0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 51.5, 0, 359)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim4" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 51.5, 0, 359)
+size = Vector3(9.6, 0.2, 5)
 material_key = "bluestone"
 
-[node name="GateLamp7" type="StaticBody3D" parent="City"]
+[node name="Pool4" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 41.2, 2.6, 387)
-size = Vector3(0.32, 0.3, 0.32)
-material_key = "lamp_glow"
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 51.5, 0, 359)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
 collision = false
 
-[node name="GatePillar8" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 46.8, 0, 387)
-size = Vector3(0.7, 2.6, 0.7)
-material_key = "bluestone"
-
-[node name="GateLamp8" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 46.8, 2.6, 387)
-size = Vector3(0.32, 0.3, 0.32)
-material_key = "lamp_glow"
-collision = false
-
-[node name="VillaGate4" type="Node3D" parent="City"]
-script = ExtResource("85_r")
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 44, 0, 387)
-width = 4.8
-height = 2.1
-reach = 9.0
-lazy = true
-
-[node name="VillaDrive4" type="StaticBody3D" parent="City"]
-script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 44, 0, 381)
-size = Vector2(4.2, 12)
-surface = "cobbles"
-height = 0.05
-edge = false
-
-[node name="VillaCar4" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(-0.99601, 0, -0.089246, 0, 1, 0, 0.089246, 0, -0.99601, 44, 0.05, 381)
-model_id = "sedan"
-price_card = false
-paint = 4
-
-[node name="VillaModern1" parent="City" instance=ExtResource("77_r")]
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 56.6, 0, 369)
-width = 16
-depth = 12
-floors = 3
-style = "apartment"
-tint = Color(0.82, 0.76, 0.86, 1)
-variation_seed = 1779
-
-[node name="VillaTree4" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.998113, 0, -0.0613987, 0, 1, 0, 0.0613987, 0, -0.998113, 42.62, 0, 372)
-tree_seed = 94
-
-[node name="VillaTree5" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.790973, 0, -0.611851, 0, 1, 0, 0.611851, 0, 0.790973, 60.37, 0, 382.89)
-tree_seed = 330
+[node name="VillaTree6" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.122106, 0, -0.992517, 0, 1, 0, 0.992517, 0, -0.122106, 54.22, 0, 382.31)
+tree_seed = 783
 
 [node name="LaneTree4" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.61934, 0, -0.785123, 0, 1, 0, 0.785123, 0, -0.61934, 61, 0, 388.6)
-tree_seed = 378
+transform = Transform3D(0.978447, 0, 0.206499, 0, 1, 0, -0.206499, 0, 0.978447, 47, 0, 388.6)
+tree_seed = 324
 
 [node name="VillaHedge14" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 78.7, 0, 387)
 size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 59
+hedge_seed = 48
 
 [node name="VillaHedge15" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 68.45, 0, 370.25)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 85
+hedge_seed = 53
 
 [node name="VillaHedge16" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 95.55, 0, 370.25)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 12
+hedge_seed = 59
 
 [node name="VillaHedge17" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 82, 0, 353.5)
 size = Vector3(27.2, 2, 0.9)
-hedge_seed = 47
+hedge_seed = 85
 
 [node name="GatePillar9" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -13218,7 +13332,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate5" type="Node3D" parent="City"]
+[node name="VillaAutoGate5" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 92, 0, 387)
 width = 4.8
@@ -13234,363 +13348,392 @@ surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar5" type="StaticBody3D" parent="City"]
+[node name="VillaCar3" type="StaticBody3D" parent="City"]
 script = ExtResource("71_r")
-transform = Transform3D(-0.999227, 0, -0.0393225, 0, 1, 0, 0.0393225, 0, -0.999227, 92, 0.05, 381)
+transform = Transform3D(-0.995638, 0, -0.0932995, 0, 1, 0, 0.0932995, 0, -0.995638, 92, 0.05, 381)
 model_id = "sedan"
 price_card = false
 paint = 2
 
-[node name="VillaModern2" parent="City" instance=ExtResource("77_r")]
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 79.4, 0, 369)
-width = 16
-depth = 12
-floors = 2
-style = "apartment"
-tint = Color(0.92, 0.88, 0.78, 1)
-variation_seed = 8388
-
-[node name="VillaTree6" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.53096, 0, 0.847397, 0, 1, 0, -0.847397, 0, 0.53096, 81.76, 0, 379.57)
-tree_seed = 97
-
-[node name="VillaTree7" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.0147802, 0, -0.999891, 0, 1, 0, 0.999891, 0, 0.0147802, 89.43, 0, 363.12)
-tree_seed = 600
-
-[node name="LaneTree5" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.84899, 0, 0.52841, 0, 1, 0, -0.52841, 0, -0.84899, 75, 0, 388.6)
-tree_seed = 129
-
-[node name="NHouse150" parent="City" instance=ExtResource("15_r")]
-transform = Transform3D(-0.999989, 0, 0.00470589, 0, 1, 0, -0.00470589, 0, -0.999989, -45.3, 0, 330)
-width = 5.40
-depth = 9
-variation_seed = 9429
-door_color = Color(0.66, 0.2, 0.17, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_mixed"
-wall_tint = Color(0.997, 0.997, 0.997, 1)
-roof_material = "roof_red"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse151" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-1, 0, -0.000503812, 0, 1, 0, 0.000503812, 0, -1, -39.17, 0, 330)
-width = 6.86
-depth = 9
-variation_seed = 2695
-door_color = Color(0.42, 0.28, 0.18, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_mixed"
-wall_tint = Color(0.974, 0.974, 0.974, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse152" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-0.999999, 0, 0.00144742, 0, 1, 0, -0.00144742, 0, -0.999999, -32.99, 0, 330)
-width = 5.48
-depth = 9
-variation_seed = 1603
-door_color = Color(0.19, 0.29, 0.5, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_mixed"
-wall_tint = Color(0.997, 0.997, 0.997, 1)
-roof_material = "roof_red"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse153" parent="City" instance=ExtResource("38_r")]
-transform = Transform3D(-0.999999, 0, 0.00146438, 0, 1, 0, -0.00146438, 0, -0.999999, -27.63, 0, 330)
-width = 5.24
-depth = 9
-variation_seed = 1229
-door_color = Color(0.17, 0.18, 0.21, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_old"
-wall_tint = Color(0.979, 0.979, 0.979, 1)
-roof_material = "roof_red"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse154" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-0.999998, 0, 0.001863, 0, 1, 0, -0.001863, 0, -0.999998, -21.6, 0, 330)
-width = 6.82
-depth = 9
-variation_seed = 9596
-door_color = Color(0.66, 0.2, 0.17, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_white"
-wall_tint = Color(1.011, 1.011, 1.011, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse155" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999988, 0, 0.00484475, 0, 1, 0, -0.00484475, 0, -0.999988, -15.41, 0, 330)
-width = 5.57
-depth = 9
-variation_seed = 6582
-door_color = Color(0.66, 0.2, 0.17, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "brick_old"
-wall_tint = Color(0.997, 0.997, 0.997, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse156" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999991, 0, -0.00413357, 0, 1, 0, 0.00413357, 0, -0.999991, -9.66, 0, 330)
-width = 5.94
-depth = 9
-variation_seed = 2037
+[node name="VillaClassic4" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(0.999987, 0, -0.00518465, 0, 1, 0, 0.00518465, 0, 0.999987, 79.4, 0, 375)
+width = 16.00
+depth = 11
+variation_seed = 3002
 door_color = Color(0.17, 0.42, 0.32, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "brick_old"
-wall_tint = Color(1.008, 1.008, 1.008, 1)
-roof_material = "roof_red"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse157" parent="City" instance=ExtResource("15_r")]
-transform = Transform3D(-0.999999, 0, -0.00102678, 0, 1, 0, 0.00102678, 0, -0.999999, -3.34, 0, 330)
-width = 6.69
-depth = 9
-variation_seed = 3014
-door_color = Color(0.66, 0.2, 0.17, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_white"
-wall_tint = Color(1.001, 1.001, 1.001, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse158" parent="City" instance=ExtResource("38_r")]
-transform = Transform3D(-1, 0, 3.12272e-05, 0, 1, 0, -3.12272e-05, 0, -1, 15.51, 0, 330)
-width = 7.02
-depth = 9
-variation_seed = 6254
-door_color = Color(0.19, 0.29, 0.5, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_yellow"
-wall_tint = Color(0.993, 0.993, 0.993, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse159" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-1, 0, 0.000578006, 0, 1, 0, -0.000578006, 0, -1, 22.09, 0, 330)
-width = 6.15
-depth = 9
-variation_seed = 2527
-door_color = Color(0.19, 0.29, 0.5, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_white"
-wall_tint = Color(0.998, 0.998, 0.998, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse160" parent="City" instance=ExtResource("16_r")]
-transform = Transform3D(-0.999999, 0, 0.0014777, 0, 1, 0, -0.0014777, 0, -0.999999, 27.82, 0, 330)
-width = 5.30
-depth = 9
-variation_seed = 9866
-door_color = Color(0.42, 0.28, 0.18, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "brick_mixed"
-wall_tint = Color(0.992, 0.992, 0.992, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse161" parent="City" instance=ExtResource("15_r")]
-transform = Transform3D(-0.999994, 0, 0.00351651, 0, 1, 0, -0.00351651, 0, -0.999994, 33.99, 0, 330)
-width = 7.03
-depth = 9
-variation_seed = 2168
-door_color = Color(0.17, 0.18, 0.21, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "brick_yellow"
-wall_tint = Color(0.980, 0.980, 0.980, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
-
-[node name="NHouse162" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-1, 0, -0.000876157, 0, 1, 0, 0.000876157, 0, -1, 40.2, 0, 330)
-width = 5.40
-depth = 9
-variation_seed = 5665
-door_color = Color(0.22, 0.42, 0.78, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 3
 wall_material = "plaster"
-wall_tint = Color(0.727, 0.877, 0.814, 1)
+wall_tint = Color(1.000, 1.000, 1.000, 1)
 roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
+roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
+roof_type = "hip"
+chimney = "left"
 
-[node name="NHouse163" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999991, 0, -0.00425654, 0, 1, 0, 0.00425654, 0, -0.999991, 46.23, 0, 330)
-width = 6.65
+[node name="PoolDeck5" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 79.37, 0, 359)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim5" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 79.37, 0, 359)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool5" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 79.37, 0, 359)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree7" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(0.82887, 0, 0.559441, 0, 1, 0, -0.559441, 0, 0.82887, 74.74, 0, 380.25)
+tree_seed = 557
+
+[node name="LaneTree5" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.859926, 0, -0.510418, 0, 1, 0, 0.510418, 0, -0.859926, 75, 0, 388.6)
+tree_seed = 642
+
+[node name="NHouse150" parent="City" instance=ExtResource("38_r")]
+transform = Transform3D(-0.999999, 0, -0.00148797, 0, 1, 0, 0.00148797, 0, -0.999999, -45.44, 0, 330)
+width = 5.11
 depth = 9
-variation_seed = 2722
-door_color = Color(0.17, 0.42, 0.32, 1)
+variation_seed = 5067
+door_color = Color(0.66, 0.2, 0.17, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 3
 wall_material = "brick_yellow"
-wall_tint = Color(0.984, 0.984, 0.984, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
+wall_tint = Color(1.001, 1.001, 1.001, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
-[node name="NHouse164" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999991, 0, -0.00423912, 0, 1, 0, 0.00423912, 0, -0.999991, 52.75, 0, 330)
-width = 6.39
+[node name="NHouse151" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.999993, 0, -0.00371276, 0, 1, 0, 0.00371276, 0, -0.999993, -39.79, 0, 330)
+width = 6.21
 depth = 9
-variation_seed = 8960
-door_color = Color(0.19, 0.29, 0.5, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "brick_old"
-wall_tint = Color(0.994, 0.994, 0.994, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse165" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999999, 0, -0.00127877, 0, 1, 0, 0.00127877, 0, -0.999999, 59.35, 0, 330)
-width = 6.81
-depth = 9
-variation_seed = 4553
-door_color = Color(0.66, 0.2, 0.17, 1)
+variation_seed = 3587
+door_color = Color(0.43, 0.47, 0.53, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 2
 wall_material = "brick_yellow"
-wall_tint = Color(1.009, 1.009, 1.009, 1)
+wall_tint = Color(0.985, 0.985, 0.985, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.428, 1.462, 1.364, 1)
 
-[node name="NHouse166" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-0.999998, 0, 0.00200755, 0, 1, 0, -0.00200755, 0, -0.999998, 65.86, 0, 330)
-width = 6.21
+[node name="NHouse152" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(-1, 0, 0.000352567, 0, 1, 0, -0.000352567, 0, -1, -34.02, 0, 330)
+width = 5.34
 depth = 9
-variation_seed = 6183
+variation_seed = 224
+door_color = Color(0.43, 0.47, 0.53, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_yellow"
+wall_tint = Color(1.003, 1.003, 1.003, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse153" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(-0.999996, 0, 0.00289894, 0, 1, 0, -0.00289894, 0, -0.999996, -27.8, 0, 330)
+width = 7.10
+depth = 9
+variation_seed = 4479
+door_color = Color(0.17, 0.42, 0.32, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_yellow"
+wall_tint = Color(0.984, 0.984, 0.984, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse154" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.999999, 0, 0.00102909, 0, 1, 0, -0.00102909, 0, -0.999999, -21.25, 0, 330)
+width = 6.00
+depth = 9
+variation_seed = 6601
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_yellow"
+wall_tint = Color(0.996, 0.996, 0.996, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.428, 1.462, 1.364, 1)
+
+[node name="NHouse155" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(-1, 0, -0.00077116, 0, 1, 0, 0.00077116, 0, -1, -15.2, 0, 330)
+width = 6.10
+depth = 9
+variation_seed = 1730
 door_color = Color(0.43, 0.47, 0.53, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 2
 wall_material = "plaster"
-wall_tint = Color(0.727, 0.877, 0.814, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-
-[node name="NHouse167" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999999, 0, -0.00104392, 0, 1, 0, 0.00104392, 0, -0.999999, 71.82, 0, 330)
-width = 5.72
-depth = 9
-variation_seed = 3483
-door_color = Color(0.19, 0.29, 0.5, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 3
-wall_material = "brick_old"
-wall_tint = Color(0.965, 0.965, 0.965, 1)
+wall_tint = Color(1.000, 1.000, 1.000, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 
-[node name="NHouse168" parent="City" instance=ExtResource("38_r")]
-transform = Transform3D(-0.999989, 0, -0.00465457, 0, 1, 0, 0.00465457, 0, -0.999989, 77.93, 0, 330)
-width = 6.49
+[node name="NHouse156" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(-0.999995, 0, 0.00327985, 0, 1, 0, -0.00327985, 0, -0.999995, -9.52, 0, 330)
+width = 5.26
 depth = 9
-variation_seed = 4622
+variation_seed = 9280
+door_color = Color(0.17, 0.42, 0.32, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_mixed"
+wall_tint = Color(0.996, 0.996, 0.996, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse157" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(-0.999999, 0, 0.00148155, 0, 1, 0, -0.00148155, 0, -0.999999, -3.44, 0, 330)
+width = 6.89
+depth = 9
+variation_seed = 8148
 door_color = Color(0.17, 0.18, 0.21, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 3
-wall_material = "brick_white"
-wall_tint = Color(0.994, 0.994, 0.994, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
+wall_material = "brick_mixed"
+wall_tint = Color(0.996, 0.996, 0.996, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
-[node name="NHouse169" parent="City" instance=ExtResource("37_r")]
-transform = Transform3D(-0.999987, 0, 0.00519359, 0, 1, 0, -0.00519359, 0, -0.999987, 84.47, 0, 330)
-width = 6.59
+[node name="NHouse158" parent="City" instance=ExtResource("38_r")]
+transform = Transform3D(-0.999993, 0, -0.00369784, 0, 1, 0, 0.00369784, 0, -0.999993, 14.86, 0, 330)
+width = 5.72
 depth = 9
-variation_seed = 5667
-door_color = Color(0.42, 0.28, 0.18, 1)
+variation_seed = 7967
+door_color = Color(0.19, 0.29, 0.5, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 2
-wall_material = "brick_mixed"
-wall_tint = Color(1.017, 1.017, 1.017, 1)
+wall_material = "brick_yellow"
+wall_tint = Color(0.992, 0.992, 0.992, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
+
+[node name="NHouse159" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(-0.999988, 0, -0.00493672, 0, 1, 0, 0.00493672, 0, -0.999988, 21.18, 0, 330)
+width = 6.91
+depth = 9
+variation_seed = 480
+door_color = Color(0.43, 0.47, 0.53, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_white"
+wall_tint = Color(0.988, 0.988, 0.988, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse160" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.999993, 0, 0.00385088, 0, 1, 0, -0.00385088, 0, -0.999993, 27.82, 0, 330)
+width = 6.38
+depth = 9
+variation_seed = 3052
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_old"
+wall_tint = Color(0.984, 0.984, 0.984, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse161" parent="City" instance=ExtResource("16_r")]
+transform = Transform3D(-0.999994, 0, 0.00333189, 0, 1, 0, -0.00333189, 0, -0.999994, 34.57, 0, 330)
+width = 7.11
+depth = 9
+variation_seed = 5078
+door_color = Color(0.19, 0.29, 0.5, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_yellow"
+wall_tint = Color(1.013, 1.013, 1.013, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse162" parent="City" instance=ExtResource("15_r")]
+transform = Transform3D(-0.999992, 0, 0.00407203, 0, 1, 0, -0.00407203, 0, -0.999992, 41, 0, 330)
+width = 5.76
+depth = 9
+variation_seed = 2529
+door_color = Color(0.19, 0.29, 0.5, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "plaster"
+wall_tint = Color(0.727, 0.877, 0.814, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 
-[node name="NHouse170" parent="City" instance=ExtResource("16_r")]
-transform = Transform3D(-0.999995, 0, 0.00319491, 0, 1, 0, -0.00319491, 0, -0.999995, 91.88, 0, 330)
-width = 8.24
+[node name="NHouse163" parent="City" instance=ExtResource("38_r")]
+transform = Transform3D(-0.999999, 0, 0.00117301, 0, 1, 0, -0.00117301, 0, -0.999999, 46.73, 0, 330)
+width = 5.69
 depth = 9
-variation_seed = 4407
+variation_seed = 8754
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 3
+wall_material = "brick_mixed"
+wall_tint = Color(0.998, 0.998, 0.998, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.428, 1.462, 1.364, 1)
+
+[node name="NHouse164" parent="City" instance=ExtResource("15_r")]
+transform = Transform3D(-0.999992, 0, 0.00389219, 0, 1, 0, -0.00389219, 0, -0.999992, 52.93, 0, 330)
+width = 6.71
+depth = 9
+variation_seed = 9106
+door_color = Color(0.19, 0.29, 0.5, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 3
+wall_material = "plaster"
+wall_tint = Color(0.727, 0.877, 0.814, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse165" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.999993, 0, -0.00368293, 0, 1, 0, 0.00368293, 0, -0.999993, 59.71, 0, 330)
+width = 6.85
+depth = 9
+variation_seed = 9295
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 3
+wall_material = "brick_yellow"
+wall_tint = Color(0.994, 0.994, 0.994, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.428, 1.462, 1.364, 1)
+
+[node name="NHouse166" parent="City" instance=ExtResource("38_r")]
+transform = Transform3D(-0.999995, 0, 0.00301038, 0, 1, 0, -0.00301038, 0, -0.999995, 66.05, 0, 330)
+width = 5.83
+depth = 9
+variation_seed = 1177
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "brick_white"
+wall_tint = Color(0.981, 0.981, 0.981, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse167" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-1, 0, 0.000256383, 0, 1, 0, -0.000256383, 0, -1, 72.15, 0, 330)
+width = 6.36
+depth = 9
+variation_seed = 240
+door_color = Color(0.19, 0.29, 0.5, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "plaster"
+wall_tint = Color(0.958, 0.978, 1.066, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse168" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(-0.999997, 0, -0.00232157, 0, 1, 0, 0.00232157, 0, -0.999997, 78.51, 0, 330)
+width = 6.37
+depth = 9
+variation_seed = 7814
+door_color = Color(0.22, 0.42, 0.78, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "plaster"
+wall_tint = Color(0.958, 0.978, 1.066, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse169" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(-0.999997, 0, 0.00241972, 0, 1, 0, -0.00241972, 0, -0.999997, 84.57, 0, 330)
+width = 5.76
+depth = 9
+variation_seed = 4737
 door_color = Color(0.66, 0.2, 0.17, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
 floors = 2
-wall_material = "brick_mixed"
-wall_tint = Color(0.985, 0.985, 0.985, 1)
+wall_material = "brick_white"
+wall_tint = Color(0.989, 0.989, 0.989, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
+
+[node name="NHouse170" parent="City" instance=ExtResource("37_r")]
+transform = Transform3D(-0.999993, 0, -0.0037374, 0, 1, 0, 0.0037374, 0, -0.999993, 91.73, 0, 330)
+width = 8.55
+depth = 9
+variation_seed = 3662
+door_color = Color(0.17, 0.18, 0.21, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 3
+wall_material = "brick_yellow"
+wall_tint = Color(0.965, 0.965, 0.965, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
 
 [node name="VillaHedge18" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -56.3, 0, 405)
 size = Vector3(26.6, 2.3, 0.9)
-hedge_seed = 72
+hedge_seed = 48
 
 [node name="VillaHedge19" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -69.55, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 71
+hedge_seed = 72
 
 [node name="VillaHedge20" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -53, 0, 438.5)
 size = Vector3(33.2, 2, 0.9)
-hedge_seed = 85
+hedge_seed = 71
 
 [node name="GatePillar11" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -13618,7 +13761,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate6" type="Node3D" parent="City"]
+[node name="VillaAutoGate6" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -40, 0, 405)
 width = 4.8
@@ -13634,19 +13777,15 @@ surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar6" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(0.997239, 0, -0.0742626, 0, 1, 0, 0.0742626, 0, 0.997239, -40, 0.05, 411)
-model_id = "hatch"
-price_card = false
-paint = 7
+[node name="VillaDriveway3" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -40, 0.1, 411)
 
-[node name="VillaClassic4" parent="City" instance=ExtResource("11_r")]
-transform = Transform3D(-0.999999, 0, -0.0016727, 0, 1, 0, 0.0016727, 0, -0.999999, -52.6, 0, 417)
+[node name="VillaClassic5" parent="City" instance=ExtResource("11_r")]
+transform = Transform3D(-1, 0, -0.000727782, 0, 1, 0, 0.000727782, 0, -1, -52.6, 0, 417)
 width = 16.00
 depth = 11
-variation_seed = 6664
-door_color = Color(0.43, 0.47, 0.53, 1)
+variation_seed = 9098
+door_color = Color(0.17, 0.18, 0.21, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
@@ -13654,72 +13793,88 @@ floors = 3
 wall_material = "plaster"
 wall_tint = Color(0.958, 0.788, 0.854, 1)
 roof_material = "roof_dark"
-roof_tint = Color(1.000, 1.000, 1.000, 1)
+roof_tint = Color(1.428, 1.462, 1.364, 1)
 side_windows = true
 roof_type = "hip"
 chimney = "left"
 
-[node name="VillaTree8" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.652138, 0, -0.758101, 0, 1, 0, 0.758101, 0, 0.652138, -56.94, 0, 414.08)
-tree_seed = 542
+[node name="PoolDeck6" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -52.56, 0, 433)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim6" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -52.56, 0, 433)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool6" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -52.56, 0, 433)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
 
 [node name="LaneTree6" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.616966, 0, -0.78699, 0, 1, 0, 0.78699, 0, -0.616966, -61.5, 0, 403.4)
-tree_seed = 47
+transform = Transform3D(0.907074, 0, -0.420971, 0, 1, 0, 0.420971, 0, 0.907074, -61.5, 0, 403.4)
+tree_seed = 601
 
 [node name="LaneTree7" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.0226194, 0, -0.999744, 0, 1, 0, 0.999744, 0, -0.0226194, -44.5, 0, 403.4)
-tree_seed = 929
+transform = Transform3D(0.959407, 0, 0.282027, 0, 1, 0, -0.282027, 0, 0.959407, -44.5, 0, 403.4)
+tree_seed = 374
 
 [node name="VillaHedge21" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.7, 0, 405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -21.3, 0, 405)
 size = Vector3(28.6, 2.3, 0.9)
 hedge_seed = 70
 
 [node name="VillaHedge22" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -35.55, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 40
+hedge_seed = 70
 
 [node name="VillaHedge23" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -0.45, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 4
+hedge_seed = 40
 
 [node name="VillaHedge24" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18, 0, 438.5)
 size = Vector3(35.2, 2, 0.9)
-hedge_seed = 71
+hedge_seed = 4
 
 [node name="GatePillar13" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -34.8, 0, 405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 0, 405)
 size = Vector3(0.7, 2.6, 0.7)
 material_key = "bluestone"
 
 [node name="GateLamp13" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -34.8, 2.6, 405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 2.6, 405)
 size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
 [node name="GatePillar14" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -29.2, 0, 405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 0, 405)
 size = Vector3(0.7, 2.6, 0.7)
 material_key = "bluestone"
 
 [node name="GateLamp14" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -29.2, 2.6, 405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 2.6, 405)
 size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate7" type="Node3D" parent="City"]
+[node name="VillaAutoGate7" type="Node3D" parent="City"]
 script = ExtResource("85_r")
-transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, -32, 0, 405)
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -4, 0, 405)
 width = 4.8
 height = 2.1
 reach = 9.0
@@ -13727,24 +13882,24 @@ lazy = true
 
 [node name="VillaDrive7" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -32, 0, 411)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0, 411)
 size = Vector2(4.2, 12)
 surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar7" type="StaticBody3D" parent="City"]
+[node name="VillaCar4" type="StaticBody3D" parent="City"]
 script = ExtResource("71_r")
-transform = Transform3D(0.995689, 0, -0.0927599, 0, 1, 0, 0.0927599, 0, 0.995689, -32, 0.05, 411)
+transform = Transform3D(0.999944, 0, 0.0105885, 0, 1, 0, -0.0105885, 0, 0.999944, -4, 0.05, 411)
 model_id = "hatch"
 price_card = false
 paint = 2
 
-[node name="VillaClassic5" parent="City" instance=ExtResource("16_r")]
-transform = Transform3D(-0.999995, 0, -0.00302679, 0, 1, 0, 0.00302679, 0, -0.999995, -19.4, 0, 417)
+[node name="VillaClassic6" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.99999, 0, -0.00440922, 0, 1, 0, 0.00440922, 0, -0.99999, -16.6, 0, 417)
 width = 16.00
 depth = 11
-variation_seed = 8021
+variation_seed = 1777
 door_color = Color(0.43, 0.47, 0.53, 1)
 enterable = false
 upper_floors = false
@@ -13752,38 +13907,58 @@ furnish = "none"
 floors = 2
 wall_material = "plaster"
 wall_tint = Color(0.958, 0.788, 0.854, 1)
-roof_material = "roof_dark"
+roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 side_windows = true
 roof_type = "hip"
 chimney = "right"
 
-[node name="VillaTree9" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.0622627, 0, 0.99806, 0, 1, 0, -0.99806, 0, -0.0622627, -17.78, 0, 413)
-tree_seed = 182
+[node name="PoolDeck7" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.37, 0, 433)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim7" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.37, 0, 433)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool7" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.37, 0, 433)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree8" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(0.443677, 0, 0.896187, 0, 1, 0, -0.896187, 0, 0.443677, -27.19, 0, 414.67)
+tree_seed = 63
 
 [node name="LaneTree8" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.766568, 0, 0.642164, 0, 1, 0, -0.642164, 0, -0.766568, -27, 0, 403.4)
-tree_seed = 633
+transform = Transform3D(-0.739803, 0, -0.672823, 0, 1, 0, 0.672823, 0, -0.739803, -27, 0, 403.4)
+tree_seed = 572
 
 [node name="LaneTree9" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.99293, 0, -0.118699, 0, 1, 0, 0.118699, 0, 0.99293, -9, 0, 403.4)
-tree_seed = 474
+transform = Transform3D(-0.972766, 0, 0.23179, 0, 1, 0, -0.23179, 0, -0.972766, -9, 0, 403.4)
+tree_seed = 679
 
 [node name="VillaHedge25" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 29.3, 0, 405)
 size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 54
+hedge_seed = 58
 
 [node name="VillaHedge26" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 12.45, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 13
+hedge_seed = 10
 
 [node name="VillaHedge27" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 26, 0, 438.5)
 size = Vector3(27.2, 2, 0.9)
-hedge_seed = 58
+hedge_seed = 83
 
 [node name="GatePillar15" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -13811,7 +13986,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate8" type="Node3D" parent="City"]
+[node name="VillaAutoGate8" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 16, 0, 405)
 width = 4.8
@@ -13827,101 +14002,11 @@ surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar8" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(0.996062, 0, -0.0886641, 0, 1, 0, 0.0886641, 0, 0.996062, 16, 0.05, 411)
-model_id = "hatch"
-price_card = false
-paint = 1
-
-[node name="VillaClassic6" parent="City" instance=ExtResource("12_r")]
-transform = Transform3D(-0.999996, 0, -0.00283117, 0, 1, 0, 0.00283117, 0, -0.999996, 28.6, 0, 417)
-width = 16.00
-depth = 11
-variation_seed = 7769
-door_color = Color(0.42, 0.28, 0.18, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
-floors = 2
-wall_material = "plaster"
-wall_tint = Color(0.727, 0.877, 0.814, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-side_windows = true
-roof_type = "hip"
-chimney = "left"
-
-[node name="LaneTree10" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.366163, 0, -0.930551, 0, 1, 0, 0.930551, 0, 0.366163, 33, 0, 403.4)
-tree_seed = 112
-
-[node name="VillaHedge28" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 50.7, 0, 405)
-size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 14
-
-[node name="VillaHedge29" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 40.45, 0, 421.75)
-size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 81
-
-[node name="VillaHedge30" parent="City" instance=ExtResource("22_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 54, 0, 438.5)
-size = Vector3(27.2, 2, 0.9)
-hedge_seed = 61
-
-[node name="GatePillar17" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 61.2, 0, 405)
-size = Vector3(0.7, 2.6, 0.7)
-material_key = "bluestone"
-
-[node name="GateLamp17" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 61.2, 2.6, 405)
-size = Vector3(0.32, 0.3, 0.32)
-material_key = "lamp_glow"
-collision = false
-
-[node name="GatePillar18" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 66.8, 0, 405)
-size = Vector3(0.7, 2.6, 0.7)
-material_key = "bluestone"
-
-[node name="GateLamp18" type="StaticBody3D" parent="City"]
-script = ExtResource("72_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 66.8, 2.6, 405)
-size = Vector3(0.32, 0.3, 0.32)
-material_key = "lamp_glow"
-collision = false
-
-[node name="VillaGate9" type="Node3D" parent="City"]
-script = ExtResource("85_r")
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 64, 0, 405)
-width = 4.8
-height = 2.1
-reach = 9.0
-lazy = true
-
-[node name="VillaDrive9" type="StaticBody3D" parent="City"]
-script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 64, 0, 411)
-size = Vector2(4.2, 12)
-surface = "cobbles"
-height = 0.05
-edge = false
-
-[node name="VillaCar9" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(0.999169, 0, -0.0407573, 0, 1, 0, 0.0407573, 0, 0.999169, 64, 0.05, 411)
-model_id = "sedan"
-price_card = false
-paint = 3
+[node name="VillaDriveway4" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 16, 0.1, 411)
 
 [node name="VillaClassic7" parent="City" instance=ExtResource("15_r")]
-transform = Transform3D(-0.999995, 0, 0.00327689, 0, 1, 0, -0.00327689, 0, -0.999995, 51.4, 0, 417)
+transform = Transform3D(-0.999995, 0, 0.00327689, 0, 1, 0, -0.00327689, 0, -0.999995, 28.6, 0, 417)
 width = 16.00
 depth = 11
 variation_seed = 9101
@@ -13929,38 +14014,176 @@ door_color = Color(0.43, 0.47, 0.53, 1)
 enterable = false
 upper_floors = false
 furnish = "none"
-floors = 3
+floors = 2
 wall_material = "plaster"
-wall_tint = Color(1.000, 1.000, 1.000, 1)
+wall_tint = Color(0.727, 0.877, 0.814, 1)
 roof_material = "roof_red"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 side_windows = true
 roof_type = "hip"
+chimney = "left"
+
+[node name="PoolDeck8" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 27.21, 0, 433)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim8" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 27.21, 0, 433)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool8" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 27.21, 0, 433)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree9" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.101785, 0, -0.994806, 0, 1, 0, 0.994806, 0, -0.101785, 14.73, 0, 425.82)
+tree_seed = 558
+
+[node name="VillaTree10" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.706196, 0, 0.708016, 0, 1, 0, -0.708016, 0, -0.706196, 16.74, 0, 435.3)
+tree_seed = 929
+
+[node name="LaneTree10" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.987511, 0, 0.157553, 0, 1, 0, -0.157553, 0, -0.987511, 33, 0, 403.4)
+tree_seed = 210
+
+[node name="VillaHedge28" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 57.3, 0, 405)
+size = Vector3(20.6, 2.3, 0.9)
+hedge_seed = 70
+
+[node name="VillaHedge29" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 40.45, 0, 421.75)
+size = Vector3(33.5, 2.3, 0.9)
+hedge_seed = 42
+
+[node name="VillaHedge30" parent="City" instance=ExtResource("22_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 54, 0, 438.5)
+size = Vector3(27.2, 2, 0.9)
+hedge_seed = 40
+
+[node name="GatePillar17" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 41.2, 0, 405)
+size = Vector3(0.7, 2.6, 0.7)
+material_key = "bluestone"
+
+[node name="GateLamp17" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 41.2, 2.6, 405)
+size = Vector3(0.32, 0.3, 0.32)
+material_key = "lamp_glow"
+collision = false
+
+[node name="GatePillar18" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 46.8, 0, 405)
+size = Vector3(0.7, 2.6, 0.7)
+material_key = "bluestone"
+
+[node name="GateLamp18" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 46.8, 2.6, 405)
+size = Vector3(0.32, 0.3, 0.32)
+material_key = "lamp_glow"
+collision = false
+
+[node name="VillaAutoGate9" type="Node3D" parent="City"]
+script = ExtResource("85_r")
+transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 44, 0, 405)
+width = 4.8
+height = 2.1
+reach = 9.0
+lazy = true
+
+[node name="VillaDrive9" type="StaticBody3D" parent="City"]
+script = ExtResource("30_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 44, 0, 411)
+size = Vector2(4.2, 12)
+surface = "cobbles"
+height = 0.05
+edge = false
+
+[node name="VillaCar5" type="StaticBody3D" parent="City"]
+script = ExtResource("71_r")
+transform = Transform3D(0.996122, 0, -0.0879772, 0, 1, 0, 0.0879772, 0, 0.996122, 44, 0.05, 411)
+model_id = "sedan"
+price_card = false
+paint = 3
+
+[node name="VillaClassic8" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(-0.999994, 0, 0.00337173, 0, 1, 0, -0.00337173, 0, -0.999994, 56.6, 0, 417)
+width = 16.00
+depth = 11
+variation_seed = 3276
+door_color = Color(0.43, 0.47, 0.53, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "plaster"
+wall_tint = Color(0.654, 0.833, 1.080, 1)
+roof_material = "roof_dark"
+roof_tint = Color(1.428, 1.462, 1.364, 1)
+side_windows = true
+roof_type = "hip"
 chimney = "right"
 
+[node name="PoolDeck9" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 57.91, 0, 433)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim9" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 57.91, 0, 433)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool9" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 57.91, 0, 433)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree11" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(0.774696, 0, -0.632333, 0, 1, 0, 0.632333, 0, 0.774696, 65.34, 0, 430.21)
+tree_seed = 695
+
 [node name="LaneTree11" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.658149, 0, -0.752888, 0, 1, 0, 0.752888, 0, -0.658149, 47, 0, 403.4)
-tree_seed = 85
+transform = Transform3D(0.229385, 0, -0.973336, 0, 1, 0, 0.973336, 0, 0.229385, 61, 0, 403.4)
+tree_seed = 79
 
 [node name="VillaHedge31" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 78.7, 0, 405)
 size = Vector3(20.6, 2.3, 0.9)
-hedge_seed = 2
+hedge_seed = 20
 
 [node name="VillaHedge32" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 68.45, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 49
+hedge_seed = 34
 
 [node name="VillaHedge33" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 95.55, 0, 421.75)
 size = Vector3(33.5, 2.3, 0.9)
-hedge_seed = 81
+hedge_seed = 58
 
 [node name="VillaHedge34" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 82, 0, 438.5)
 size = Vector3(27.2, 2, 0.9)
-hedge_seed = 56
+hedge_seed = 95
 
 [node name="GatePillar19" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -13988,7 +14211,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate10" type="Node3D" parent="City"]
+[node name="VillaAutoGate10" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 92, 0, 405)
 width = 4.8
@@ -14004,62 +14227,69 @@ surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar10" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(0.999552, 0, 0.0299156, 0, 1, 0, -0.0299156, 0, 0.999552, 92, 0.05, 411)
-model_id = "sedan"
-price_card = false
-paint = 0
+[node name="VillaDriveway5" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 92, 0.1, 411)
 
-[node name="VillaClassic8" parent="City" instance=ExtResource("12_r")]
-transform = Transform3D(-0.999994, 0, 0.00337173, 0, 1, 0, -0.00337173, 0, -0.999994, 79.4, 0, 417)
-width = 16.00
-depth = 11
-variation_seed = 3276
-door_color = Color(0.43, 0.47, 0.53, 1)
-enterable = false
-upper_floors = false
-furnish = "none"
+[node name="VillaModern2" parent="City" instance=ExtResource("77_r")]
+transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 79.4, 0, 423)
+width = 16
+depth = 12
 floors = 2
-wall_material = "brick_white"
-wall_tint = Color(0.654, 0.833, 1.080, 1)
-roof_material = "roof_dark"
-roof_tint = Color(1.428, 1.462, 1.364, 1)
-side_windows = true
-roof_type = "hip"
-chimney = "right"
+style = "apartment"
+tint = Color(0.92, 0.88, 0.78, 1)
+variation_seed = 8388
 
-[node name="VillaTree10" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.88591, 0, 0.463856, 0, 1, 0, -0.463856, 0, -0.88591, 71.27, 0, 433.46)
-tree_seed = 952
+[node name="PoolDeck10" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 80.67, 0, 433)
+size = Vector3(13, 0.12, 7)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
 
-[node name="VillaTree11" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.648096, 0, 0.761559, 0, 1, 0, -0.761559, 0, 0.648096, 75.98, 0, 411.41)
-tree_seed = 104
+[node name="PoolRim10" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 80.67, 0, 433)
+size = Vector3(9.6, 0.2, 5)
+material_key = "bluestone"
+
+[node name="Pool10" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 80.67, 0, 433)
+size = Vector3(9, 0.22, 4.4)
+material_key = "water"
+collision = false
+
+[node name="VillaTree12" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(0.0726749, 0, 0.997356, 0, 1, 0, -0.997356, 0, 0.0726749, 84.91, 0, 410.79)
+tree_seed = 153
+
+[node name="VillaTree13" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.0407792, 0, 0.999168, 0, 1, 0, -0.999168, 0, -0.0407792, 77.58, 0, 408.01)
+tree_seed = 895
 
 [node name="LaneTree12" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.35625, 0, 0.934391, 0, 1, 0, -0.934391, 0, -0.35625, 75, 0, 403.4)
-tree_seed = 35
+transform = Transform3D(-0.344049, 0, 0.938952, 0, 1, 0, -0.938952, 0, -0.344049, 75, 0, 403.4)
+tree_seed = 424
 
 [node name="VillaHedge35" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 111, 0, 350.3)
 size = Vector3(22.6, 2.3, 0.9)
-hedge_seed = 88
+hedge_seed = 7
 
 [node name="VillaHedge36" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 332.45)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 40
+hedge_seed = 99
 
 [node name="VillaHedge37" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 361.55)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 3
+hedge_seed = 7
 
 [node name="VillaHedge38" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 139.5, 0, 347)
 size = Vector3(29.2, 2, 0.9)
-hedge_seed = 53
+hedge_seed = 84
 
 [node name="GatePillar21" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -14087,7 +14317,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate11" type="Node3D" parent="City"]
+[node name="VillaAutoGate11" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 111, 0, 336)
 width = 4.8
@@ -14097,21 +14327,21 @@ lazy = true
 
 [node name="VillaDrive11" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 117, 0, 336)
-size = Vector2(12, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 115.25, 0, 336)
+size = Vector2(8.5, 4.2)
 surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar11" type="StaticBody3D" parent="City"]
+[node name="VillaCar6" type="StaticBody3D" parent="City"]
 script = ExtResource("71_r")
-transform = Transform3D(0.0861137, 0, 0.996285, 0, 1, 0, -0.996285, 0, 0.0861137, 117, 0.05, 336)
+transform = Transform3D(0.0866426, 0, 0.996239, 0, 1, 0, -0.996239, 0, 0.0866426, 117, 0.05, 336)
 model_id = "sedan"
 price_card = false
 paint = 4
 
 [node name="VillaClassic9" parent="City" instance=ExtResource("38_r")]
-transform = Transform3D(0.00278209, 0, -0.999996, 0, 1, 0, 0.999996, 0, 0.00278209, 123, 0, 348.6)
+transform = Transform3D(0.00278209, 0, -0.999996, 0, 1, 0, 0.999996, 0, 0.00278209, 119.5, 0, 348.6)
 width = 16.00
 depth = 11
 variation_seed = 1467
@@ -14121,40 +14351,60 @@ upper_floors = false
 furnish = "none"
 floors = 2
 wall_material = "plaster"
-wall_tint = Color(1.000, 1.000, 1.000, 1)
+wall_tint = Color(0.958, 0.978, 1.066, 1)
 roof_material = "roof_dark"
 roof_tint = Color(1.000, 1.000, 1.000, 1)
 side_windows = true
 roof_type = "hip"
 chimney = "left"
 
-[node name="VillaTree12" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.660689, 0, 0.750659, 0, 1, 0, -0.750659, 0, 0.660689, 118.64, 0, 352.2)
-tree_seed = 964
+[node name="PoolDeck11" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 348.58)
+size = Vector3(7, 0.12, 13)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim11" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 348.58)
+size = Vector3(5, 0.2, 9.6)
+material_key = "bluestone"
+
+[node name="Pool11" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 348.58)
+size = Vector3(4.4, 0.22, 9)
+material_key = "water"
+collision = false
+
+[node name="VillaTree14" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.99138, 0, -0.131016, 0, 1, 0, 0.131016, 0, -0.99138, 113.66, 0, 342.01)
+tree_seed = 756
 
 [node name="LaneTree13" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(0.970033, 0, -0.242973, 0, 1, 0, 0.242973, 0, 0.970033, 109.4, 0, 354.5)
-tree_seed = 804
+transform = Transform3D(-0.946535, 0, 0.3226, 0, 1, 0, -0.3226, 0, -0.946535, 109.4, 0, 354.5)
+tree_seed = 931
 
 [node name="VillaHedge39" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 111, 0, 375.7)
 size = Vector3(22.6, 2.3, 0.9)
-hedge_seed = 47
+hedge_seed = 45
 
 [node name="VillaHedge40" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 364.45)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 47
+hedge_seed = 43
 
 [node name="VillaHedge41" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 393.55)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 54
+hedge_seed = 63
 
 [node name="VillaHedge42" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 139.5, 0, 379)
 size = Vector3(29.2, 2, 0.9)
-hedge_seed = 40
+hedge_seed = 29
 
 [node name="GatePillar23" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -14182,7 +14432,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate12" type="Node3D" parent="City"]
+[node name="VillaAutoGate12" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 390)
 width = 4.8
@@ -14192,55 +14442,80 @@ lazy = true
 
 [node name="VillaDrive12" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 117, 0, 390)
-size = Vector2(12, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 115.25, 0, 390)
+size = Vector2(8.5, 4.2)
 surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar12" type="StaticBody3D" parent="City"]
-script = ExtResource("71_r")
-transform = Transform3D(0.0887301, 0, 0.996056, 0, 1, 0, -0.996056, 0, 0.0887301, 117, 0.05, 390)
-model_id = "sedan"
-price_card = false
-paint = 2
+[node name="VillaDriveway6" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 117, 0.1, 390)
 
-[node name="VillaModern3" parent="City" instance=ExtResource("77_r")]
-transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 129, 0, 377.4)
-width = 16
-depth = 12
-floors = 3
-style = "apartment"
-tint = Color(0.88, 0.72, 0.6, 1)
-variation_seed = 4447
+[node name="VillaClassic10" parent="City" instance=ExtResource("12_r")]
+transform = Transform3D(0.00518851, 0, -0.999987, 0, 1, 0, 0.999987, 0, 0.00518851, 119.5, 0, 377.4)
+width = 16.00
+depth = 11
+variation_seed = 7865
+door_color = Color(0.43, 0.47, 0.53, 1)
+enterable = false
+upper_floors = false
+furnish = "none"
+floors = 2
+wall_material = "plaster"
+wall_tint = Color(0.727, 0.877, 0.814, 1)
+roof_material = "roof_red"
+roof_tint = Color(1.000, 1.000, 1.000, 1)
+side_windows = true
+roof_type = "hip"
+chimney = "left"
 
-[node name="VillaTree13" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.969496, 0, -0.245108, 0, 1, 0, 0.245108, 0, -0.969496, 116.69, 0, 380.43)
-tree_seed = 185
+[node name="PoolDeck12" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 377.93)
+size = Vector3(7, 0.12, 13)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
+
+[node name="PoolRim12" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 377.93)
+size = Vector3(5, 0.2, 9.6)
+material_key = "bluestone"
+
+[node name="Pool12" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 377.93)
+size = Vector3(4.4, 0.22, 9)
+material_key = "water"
+collision = false
+
+[node name="VillaTree15" parent="City" instance=ExtResource("28_r")]
+transform = Transform3D(-0.945121, 0, -0.32672, 0, 1, 0, 0.32672, 0, -0.945121, 137.46, 0, 386.95)
+tree_seed = 620
 
 [node name="LaneTree14" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.651793, 0, 0.758397, 0, 1, 0, -0.758397, 0, -0.651793, 109.4, 0, 371.5)
-tree_seed = 259
+transform = Transform3D(0.955301, 0, 0.295634, 0, 1, 0, -0.295634, 0, 0.955301, 109.4, 0, 371.5)
+tree_seed = 85
 
 [node name="VillaHedge43" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 111, 0, 415.7)
 size = Vector3(26.6, 2.3, 0.9)
-hedge_seed = 73
+hedge_seed = 39
 
 [node name="VillaHedge44" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 402.45)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 12
+hedge_seed = 24
 
 [node name="VillaHedge45" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 125.25, 0, 435.55)
 size = Vector3(28.5, 2.3, 0.9)
-hedge_seed = 93
+hedge_seed = 13
 
 [node name="VillaHedge46" parent="City" instance=ExtResource("22_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 139.5, 0, 419)
 size = Vector3(33.2, 2, 0.9)
-hedge_seed = 13
+hedge_seed = 38
 
 [node name="GatePillar25" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -14268,7 +14543,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaGate13" type="Node3D" parent="City"]
+[node name="VillaAutoGate13" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 432)
 width = 4.8
@@ -14278,47 +14553,59 @@ lazy = true
 
 [node name="VillaDrive13" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 117, 0, 432)
-size = Vector2(12, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 115.25, 0, 432)
+size = Vector2(8.5, 4.2)
 surface = "cobbles"
 height = 0.05
 edge = false
 
-[node name="VillaCar13" type="StaticBody3D" parent="City"]
+[node name="VillaCar7" type="StaticBody3D" parent="City"]
 script = ExtResource("71_r")
-transform = Transform3D(-0.104228, 0, 0.994553, 0, 1, 0, -0.994553, 0, -0.104228, 117, 0.05, 432)
-model_id = "hatch"
+transform = Transform3D(-0.0160795, 0, 0.999871, 0, 1, 0, -0.999871, 0, -0.0160795, 117, 0.05, 432)
+model_id = "sedan"
 price_card = false
 paint = 7
 
-[node name="VillaModern4" parent="City" instance=ExtResource("77_r")]
-transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 129, 0, 419.4)
+[node name="VillaModern3" parent="City" instance=ExtResource("77_r")]
+transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 125.5, 0, 419.4)
 width = 16
 depth = 12
-floors = 2
+floors = 3
 style = "apartment"
-tint = Color(0.82, 0.76, 0.86, 1)
-variation_seed = 7325
+tint = Color(0.88, 0.72, 0.6, 1)
+variation_seed = 4447
 
-[node name="VillaTree14" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.327767, 0, 0.944759, 0, 1, 0, -0.944759, 0, -0.327767, 129.11, 0, 407.84)
-tree_seed = 814
+[node name="PoolDeck13" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 418.16)
+size = Vector3(7, 0.12, 13)
+material_key = "floor_tiles"
+tint = Color(0.9, 0.88, 0.82, 1)
 
-[node name="VillaTree15" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.754378, 0, 0.65644, 0, 1, 0, -0.65644, 0, -0.754378, 127.13, 0, 407.36)
-tree_seed = 622
+[node name="PoolRim13" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 418.16)
+size = Vector3(5, 0.2, 9.6)
+material_key = "bluestone"
+
+[node name="Pool13" type="StaticBody3D" parent="City"]
+script = ExtResource("72_r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 135.5, 0, 418.16)
+size = Vector3(4.4, 0.22, 9)
+material_key = "water"
+collision = false
 
 [node name="VillaTree16" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.999748, 0, -0.0224564, 0, 1, 0, 0.0224564, 0, -0.999748, 115.13, 0, 424.37)
-tree_seed = 871
+transform = Transform3D(0.266768, 0, -0.963761, 0, 1, 0, 0.963761, 0, 0.266768, 130.2, 0, 405.48)
+tree_seed = 281
 
 [node name="LaneTree15" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.602692, 0, 0.797974, 0, 1, 0, -0.797974, 0, -0.602692, 109.4, 0, 410.5)
-tree_seed = 958
+transform = Transform3D(0.450499, 0, 0.892777, 0, 1, 0, -0.892777, 0, 0.450499, 109.4, 0, 410.5)
+tree_seed = 356
 
 [node name="LaneTree16" parent="City" instance=ExtResource("28_r")]
-transform = Transform3D(-0.215701, 0, 0.976459, 0, 1, 0, -0.976459, 0, -0.215701, 109.4, 0, 427.5)
-tree_seed = 35
+transform = Transform3D(0.532948, 0, -0.846148, 0, 1, 0, 0.846148, 0, 0.532948, 109.4, 0, 427.5)
+tree_seed = 747
 
 [node name="BayPromenade" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
@@ -14332,29 +14619,29 @@ edge = false
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -70.4, 0.06, 336)
 
 [node name="PromenadeTree1" parent="City" instance=ExtResource("20_r")]
-transform = Transform3D(-0.997355, 0, 0.0726839, 0, 1, 0, -0.0726839, 0, -0.997355, -62, 0, 344)
-tree_seed = 367
+transform = Transform3D(0.348211, 0, 0.937416, 0, 1, 0, -0.937416, 0, 0.348211, -62, 0, 344)
+tree_seed = 831
 
 [node name="CityBench18" parent="City" instance=ExtResource("44_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -70.4, 0.06, 352)
 
 [node name="PromenadeTree2" parent="City" instance=ExtResource("20_r")]
-transform = Transform3D(0.266768, 0, -0.963761, 0, 1, 0, 0.963761, 0, 0.266768, -62, 0, 360)
-tree_seed = 281
+transform = Transform3D(-0.780204, 0, -0.625525, 0, 1, 0, 0.625525, 0, -0.780204, -62, 0, 360)
+tree_seed = 562
 
 [node name="CityBench19" parent="City" instance=ExtResource("44_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -70.4, 0.06, 368)
 
 [node name="PromenadeTree3" parent="City" instance=ExtResource("20_r")]
-transform = Transform3D(0.450499, 0, 0.892777, 0, 1, 0, -0.892777, 0, 0.450499, -62, 0, 376)
-tree_seed = 356
+transform = Transform3D(0.774612, 0, -0.632436, 0, 1, 0, 0.632436, 0, 0.774612, -62, 0, 376)
+tree_seed = 267
 
 [node name="CityBench20" parent="City" instance=ExtResource("44_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -70.4, 0.06, 384)
 
 [node name="PromenadeTree4" parent="City" instance=ExtResource("20_r")]
-transform = Transform3D(0.532948, 0, -0.846148, 0, 1, 0, 0.846148, 0, 0.532948, -62, 0, 392)
-tree_seed = 747
+transform = Transform3D(0.101364, 0, 0.994849, 0, 1, 0, -0.994849, 0, 0.101364, -62, 0, 392)
+tree_seed = 494
 
 [node name="BayJetty" type="StaticBody3D" parent="City"]
 script = ExtResource("72_r")
@@ -14446,6 +14733,73 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -74, -1.4, 421.4)
 size = Vector3(0.3, 1.9, 0.3)
 material_key = "planks"
 tint = Color(0.35, 0.27, 0.2, 1)
+
+[node name="VillaDistrict" type="Node3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 34, 0, 385)
+metadata/size = Vector2(212, 112)
+
+[node name="VillaGate1" type="Marker3D" parent="City"]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -40.1, 0.1, 388.2)
+
+[node name="VillaGate2" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -36.1, 0.1, 403.8)
+
+[node name="VillaGate3" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 109.8, 0.1, 339.9)
+
+[node name="VillaGarden1" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -22.3, 0.1, 379)
+metadata/task = "hedge"
+
+[node name="VillaGarden2" type="Marker3D" parent="City"]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, 16, 0.1, 378)
+metadata/task = "lawn"
+
+[node name="VillaGarden3" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 69.7, 0.1, 379)
+metadata/task = "hedge"
+
+[node name="VillaGarden4" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 36, 0.1, 414)
+metadata/task = "lawn"
+
+[node name="VillaGarden5" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 41.7, 0.1, 413)
+metadata/task = "hedge"
+
+[node name="VillaGarden6" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 120, 0.1, 368)
+metadata/task = "lawn"
+
+[node name="VillaJog1" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -49.1, 0.1, 328.9)
+
+[node name="VillaJog2" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 97.1, 0.1, 328.9)
+
+[node name="VillaJog3" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 97.1, 0.1, 391.1)
+
+[node name="VillaJog4" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -49.1, 0.1, 391.1)
+
+[node name="VillaPatrol1" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.1, 0.1, 328.9)
+
+[node name="VillaPatrol2" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.1, 0.1, 391.1)
+
+[node name="VillaPatrol3" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.9, 0.1, 391.1)
+
+[node name="VillaPatrol4" type="Marker3D" parent="City"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.9, 0.1, 328.9)
+
+[node name="VillaChat1" type="Marker3D" parent="City"]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -66, 0.1, 352)
+
+[node name="VillaChat2" type="Marker3D" parent="City"]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 40, 0.1, 391.1)
 
 [node name="Markers" type="Node3D" parent="."]
 

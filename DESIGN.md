@@ -635,6 +635,9 @@ Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages
       (`price_card` off, own `paint`), classic hip-roof or modern flat-roof house, pool + deck, garden + verge trees;
       townhouse rows facing the city; promenade + jetty on the water; traffic loop route. Scenario bayview).
   109. Re-review (top-down + eye height) and fix what still looks empty or odd; before / after shots in docs/.
+Session B, merged 2026-12-23 (part 40, NOTES_feature-b.md) - DONE: no tyre screech or brake squeal at all (user):
+every car has only its engine loops; the "never disturb the user" rule + B's tools/render_run.sh (same checks as A's
+tools/bg_godot.py). Scenario car_sounds.
 Session B, merged 2026-12-14 (parts 34-38, NOTES_feature-b.md, "city life" list) - DONE: guests in bakeries / snack
 bars / cafes / restaurants / bars (DinerLife; A's DinerSeat markers), CityWalker roles (shoppers with bags into A's
 walk-in shops, joggers, prams, dog walkers, night owls), builders on A's building sites (SiteCrew, BuilderSpot1-6,
@@ -659,6 +662,16 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Bayview markers for session B (B.md ronde 25): VillaDistrict (x -72..140, z 329..441), VillaGate1-3 (guards on the
+  verge beside three gates, facing the street), VillaGarden1-6 (hedge / lawn), VillaJog1-4 (the inner block's
+  pavement), VillaPatrol1-4 (both pavements of Bay Avenue; the middle = Bay Avenue), VillaChat1-2 (promenade, lane).
+  Driveways: every second villa gets a VillaDriveway marker and no DisplayCar (B parks its luxury car there), the
+  others keep their static car - never two cars on one drive, and the drives are not empty before B's merge. The
+  sliding gates are now VillaAutoGate<i> (the name VillaGate is B's guard marker). Pools moved right behind the
+  house (deck 7 m, shorter driveways on the 32 m east lots): with the old depths no pool ever fitted.
+- Merge of B part 40: both sessions had written the "never disturb the user" rule into CLAUDE.md; one section stays
+  (A's, with tools/bg_godot.py) and names B's render_run.sh as an equal alternative. Brake squeal goes too (user:
+  "volledig weg"), the engine alone carries the feel of speed.
 - Map revision 107 (Eastside): one lane (East Lane x 126) instead of filling the strip with blocks - the strip is only
   37 m wide, one street with houses on both sides fits it, and it becomes the third north-south road on the east
   (Estate Lane -> Garden Row) plus a spur to Main Road, so the east side is a loop and no dead end. North of z 0 there

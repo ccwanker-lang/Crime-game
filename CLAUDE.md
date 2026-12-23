@@ -340,9 +340,9 @@ Godot console exe:
   `player_data.range_loan`, `covers(pos)` = legal gunfire, `spread_factor(name)` in PlayerCombat._spread), local build
   `ShootingRange` (marker `ShootingRangeSpot` or FALLBACK_POS) + `RangeTarget` + `RangeDesk` (Walt) + `RangeWindow`.
   Scenario shooting_range, self-test check range.
-- Car sound (Roadmap 66): `Ambience` autoload attaches `VehicleSound` (engine loops by simulated rpm `rpm_for`, tyre
-  screech, brake squeal; sounds from gen_engine_sounds.py) to every Car / PlayerCar. Check engine_sound, scenario
-  car_sounds; point 94: screech only on `PlayerCar.net_skid` (handbrake / past GRIP) or a panicking traffic stop. Run over (64): `PlayerCar.impact_speed` (any side), check run_over. Standing on cars (65):
+- Car sound (Roadmap 66): `Ambience` autoload attaches `VehicleSound` (engine loops by simulated rpm `rpm_for`; sounds
+  from gen_engine_sounds.py) to every Car / PlayerCar. B part 40: NO tyre screech / brake squeal at all (user), only the
+  engine (`VehicleSound.sound_players()`). Check engine_sound, scenario car_sounds. Run over (64): `PlayerCar.impact_speed` (any side), check run_over. Standing on cars (65):
   `CarShapes.add` (body + cabin boxes), check car_roof.
 - Dogs (Roadmap 67): `Dog` (scripts/npc/dog.gd, layer 3, World/Dogs/Dog_<owner>, made by `Ambience` on every peer,
   host drives + `_net` RPC), `Dog.of(npc)`, `host_fetch`, `Dog.auto_fetch`, states FOLLOW/FETCH/MOURN/FLEE/DEAD,
