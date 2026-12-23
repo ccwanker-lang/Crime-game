@@ -142,3 +142,35 @@
 - 2026-12-23: merged B 39 (rain). Traffic cars: curvature / bend tables (3.0 -> 0.9 ms in the village). NEXT: the user's big map
   revision (map review tool --map-review, docs/map_review.md, new layout plan, smaller city, links, rich quarter) and
   the fixed "never disturb the user" rule (CLAUDE.md).
+
+## STAND 2026-12-23 einde sessie A (gebruiker stopt om te upgraden) - LEES DIT EERST
+### Klaar + gepusht
+- Map revision 104-108 DONE (review tool, kleinere stad, links + ring, Eastside, Bayview). 109 grotendeels: review op
+  ooghoogte + schuin + lucht gedaan (docs/map_review.md part 2, docs/map_compare before/after, docs/map_after_top.png),
+  hoekhuizen zijramen. Merge B part 40 (d8c59c7). Bayview-markers voor B (fbf4904). Zwembaden passen nu.
+- tools/bg_godot.py werkt: geminimaliseerd renderen geeft echt beeld, focus_watch bevestigde: focus blijft weg.
+### In de laatste commit (WIP, NOG NIET GETEST - eerst testen!)
+- gen_world: `lamps_z` / `city_lamps_z` kregen `skip=` (geen lamp in een kruisingsmond) + snelweglamp bij (106, 84):
+  fix voor B's 4 FAILs "lamp zweeft 0.15 m" (NLamp38 (122,-6), NLamp39 (130,6), HighwayLamp6 (106,84), CityLamp30 (-50,396)).
+- Namen gelijk met B: schuifpoorten weer `VillaGate<i>` (B's VillaLife leest die), bewakermarkers `VillaGuard1-3`
+  (was VillaGate1-3). VillaDriveway1-6 markers blijven (B: markers winnen).
+- tools/bg_godot.py: `no_power_throttling(pid)` = Windows EcoQoS uit voor venster-runs (eerlijke FPS).
+### Nog te doen (volgorde)
+1. Self-test `--only=lamps,roads,city,ground` (+ check welke lamp-check-naam het is) op de nieuwe wereld; dan
+   volledige self-test + `python tools/netcheck.py 7794`.
+2. Merge feature-b part 41 (B.md "KLAAR OM TE MERGEN ronde 25": VillaLife, luxe auto's, Zones/Staff markers;
+   conflicten alleen .gitignore + NOTES_feature-b.md). NOTES part 41 naar DESIGN/CHANGELOG. B.md zegt: houd namen
+   VillaGate*/VillaCar*/VillaClassic*/VillaModern*.
+3. PERFORMANCE (onder doel!): A-B-meting zelfde code, High, 1600x900, EcoQoS uit:
+   OUD kaart: docks 81 / city 99 / army 130 / village 80.  NIEUW: docks 74 / city 75 / army 128 / village 75.
+   Stad: 3503 draws tegen 2320 (veel kleine rijtjeshuizen ipv paar torens). Doel High >= 90. Ideeen: kortere
+   visibility_range voor row houses / NHouse in de stad (WorldLod), occluders per huizenblok, StaticBatcher/MultiMesh
+   voor herhaalde huisdelen, minder ModelPart-surfaces per huis, schaduw uit op kleine huizen op afstand.
+   Perf: `python tools/bg_godot.py --timeout 1500 --path . --resolution 1600x900 -- --perf --quality=high
+   --perf-spots=city --port=7790` (zonder --perf-quick = ablaties). A-B-script: scratchpad ab_map.sh (git show
+   40dceca + `git lfs smudge` voor height.bin, daarna git checkout). NOOIT tegelijk met B's meting (poort 7778).
+4. Daarna DESIGN Roadmap 109 DONE + Decisions (lampen-skip, namen, perf) + CHANGELOG met FPS, A.md, push.
+5. Eindsamenvatting voor de gebruiker (NL) met F9-scenario's: city, southgate, eastside, bayview.
+### Regels (kort)
+- Altijd via tools/bg_godot.py (check 'free' eerst; exit 3 = bezet -> wachtrij). Gebruiker speelt vaak CS2 / kijkt
+  YouTube fullscreen: dan GEEN venster. Nooit B's Godot (--port=7778) killen.

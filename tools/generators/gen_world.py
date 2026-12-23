@@ -965,7 +965,8 @@ for (x, z) in arms:
     put("props/street_lamp.tscn", (x - 4.8, 0.15, z - 3.95), 180, parent="City", name=uname("CityLamp"))
 for z in range(24, CZ[0], 24):
     put("props/street_lamp.tscn", (HWY_X - 3.95, 0.15, z), 90, parent="City", name=uname("HighwayLamp"))
-    put("props/street_lamp.tscn", (HWY_X + 3.95, 0.15, z + 12), 270, parent="City", name=uname("HighwayLamp"))
+    if abs(z + 12 - 84) > 6.5:  # (map revision 107: East Lane opens east of the highway at z 84)
+        put("props/street_lamp.tscn", (HWY_X + 3.95, 0.15, z + 12), 270, parent="City", name=uname("HighwayLamp"))
 
 # Buildings per block (x0, x1, z0, z1 between the road tiles).
 # User feedback (2026-11-15): the towers were 3-4x too tall and too alike. Now 6-15 floors (a few 16-22 in the
@@ -1548,10 +1549,12 @@ def lamps_x(x0, x1, z_road, step=24, skip=()):
                 put("props/street_lamp.tscn", (lx, 0.15, lz), r, name=uname("NLamp"))
 
 
-def lamps_z(z0, z1, x_road, step=24):
+def lamps_z(z0, z1, x_road, step=24, skip=()):
+    """`skip` = z of junctions (no lamp in their mouths: there is no pavement under it)."""
     for z in range(int(z0), int(z1), step):
-        put("props/street_lamp.tscn", (x_road - 3.95, 0.15, z), 90, name=uname("NLamp"))
-        put("props/street_lamp.tscn", (x_road + 3.95, 0.15, z + step // 2), 270, name=uname("NLamp"))
+        for lx, lz, r in ((x_road - 3.95, z, 90), (x_road + 3.95, z + step // 2, 270)):
+            if all(abs(lz - j) > 6.5 for j in skip):
+                put("props/street_lamp.tscn", (lx, 0.15, lz), r, name=uname("NLamp"))
 
 
 # Roads: Southfield.
@@ -1851,10 +1854,11 @@ city_park(-48, 0, 270, 318)
 # 106: links between the village and the city + a ring. The coast road (x -66) runs on from Garden Row's west end
 # down to the city's first avenue; Market Street (x 66) carries the city's x 66 street up to Garden Row. Between
 # Garden Row's back gardens and the city: Southgate, row houses back to back with Southfield, fronts on the avenue.
-def city_lamps_z(z0, z1, x_road, step=24):
+def city_lamps_z(z0, z1, x_road, step=24, skip=()):
     for z in range(int(z0), int(z1), step):
-        put("props/street_lamp.tscn", (x_road - 3.95, 0.15, z), 90, parent="City", name=uname("CityLamp"))
-        put("props/street_lamp.tscn", (x_road + 3.95, 0.15, z + step // 2), 270, parent="City", name=uname("CityLamp"))
+        for lx, lz, r in ((x_road - 3.95, z, 90), (x_road + 3.95, z + step // 2, 270)):
+            if all(abs(lz - j) > 6.5 for j in skip):
+                put("props/street_lamp.tscn", (lx, 0.15, lz), r, parent="City", name=uname("CityLamp"))
 
 
 for z in (96, 108, 120, 132):
@@ -1906,7 +1910,7 @@ road_tile(126, 0, {"N", "S", "W"}, parent=NAV)
 put(R + "road_straight.tscn", (114, 0, 0), 0, name=uname("EastLane"))
 road_tile(126, 84, {"N", "W"}, parent=NAV)
 put(R + "road_straight.tscn", (114, 0, 84), 0, name=uname("EastLane"))
-lamps_z(-78, 78, 126)
+lamps_z(-78, 78, 126, skip=(0, 84))
 put("props/sign_post.tscn", (120.4, 0.15, -77.0), 90, name="EastLaneSign", props={"sign_text": q("EAST LANE")})
 
 
@@ -1961,8 +1965,8 @@ road_tile(HWY_X, BV_Z, {"N", "W"})
 for x in range(CX[0] + 12, HWY_X, 12):
     if x != CX[1]:
         put(R + "road_straight.tscn", (x, 0, BV_Z), 0, parent="City", name=uname("BayRoad"))
-city_lamps_z(CZ[-1] + 12, BV_Z - 6, CX[0])
-city_lamps_z(CZ[-1] + 12, BV_Z - 6, HWY_X)
+city_lamps_z(CZ[-1] + 12, BV_Z - 6, CX[0], skip=(BV_Z,))
+city_lamps_z(CZ[-1] + 12, BV_Z - 6, HWY_X, skip=(BV_Z,))
 for x in range(CX[0] + 18, HWY_X - 6, 24):
     if abs(x - CX[1]) > 8:
         put("props/street_lamp.tscn", (x, 0.15, BV_Z - 3.95), 180, parent="City", name=uname("CityLamp"))
@@ -2021,7 +2025,7 @@ def big_villa(a0, a1, front, facing, depth=38.0, last=False):
         bv_box("GatePillar", g, hedge_d, 0.7, 0.7, 2.6, "bluestone", facing, front)
         bv_box("GateLamp", g, hedge_d, 0.32, 0.32, 0.3, "lamp_glow", facing, front, 2.6, False)
     gx, gz = _xz(drive, front + s * hedge_d, facing)
-    sc.node(f"VillaAutoGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
+    sc.node(f"VillaGate{i}", "Node3D", "City", props={"script": sc.script("res://scripts/world/sliding_gate.gd"),
             "transform": xform((round(gx, 2), 0.0, round(gz, 2)), FACING_ROT[facing] + (180 if left else 0)),
             "width": "4.8", "height": "2.1", "reach": "9.0", "lazy": "true"})
     # Driveway + forecourt, the car.
@@ -2111,7 +2115,7 @@ for x in range(-94, -71, 4):
 sc.node("VillaDistrict", "Node3D", "City", props={"transform": xform((34.0, 0.0, 385.0)),
         "metadata/size": "Vector2(212, 112)"})
 for k, v in enumerate([x for x in _bv_info if x["i"] in (1, 6, 11)]):
-    sc.node(f"VillaGate{k + 1}", "Marker3D", "City", props={
+    sc.node(f"VillaGuard{k + 1}", "Marker3D", "City", props={
             "transform": xform((round(v["gate"][0], 2), 0.1, round(v["gate"][1], 2)), round(v["street"], 1))})
 for k, v in enumerate([x for x in _bv_info if x["i"] in (2, 3, 5, 8, 9, 12)]):
     hedge = k % 2 == 0

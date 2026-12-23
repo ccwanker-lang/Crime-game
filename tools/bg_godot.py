@@ -175,10 +175,34 @@ def main() -> int:
                 os.remove(override)
 
 
+def no_power_throttling(pid: int) -> bool:
+    """Windows 11 runs minimized / unfocused processes under EcoQoS (lower CPU clocks), which skews FPS numbers.
+    Opt this process out of execution-speed throttling (focus and window stay untouched)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class State(ctypes.Structure):
+            _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x0200, False, pid)  # PROCESS_SET_INFORMATION
+        if not h:
+            return False
+        st = State(1, 0x1, 0x0)  # PROCESS_POWER_THROTTLING_EXECUTION_SPEED off
+        ok = bool(k32.SetProcessInformation(h, 4, ctypes.byref(st), ctypes.sizeof(st)))  # ProcessPowerThrottling
+        k32.CloseHandle(h)
+        return ok
+    except Exception:
+        return False
+
+
 def _run(cmd, si, timeout, log) -> int:
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                             startupinfo=si, creationflags=CREATE_NO_WINDOW, text=True, encoding="utf-8",
                             errors="replace")
+    if "--headless" not in cmd:
+        print("[bg_godot] EcoQoS off: %s" % no_power_throttling(proc.pid))
 
     def pump() -> None:
         for line in proc.stdout:
