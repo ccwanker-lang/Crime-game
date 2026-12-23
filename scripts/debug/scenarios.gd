@@ -71,7 +71,10 @@ const LIST: Array = [
 	["army_inside", "Point 100: inside Fort Halden with a pass - walk into every building", "You have a pass (the soldiers leave you alone for an hour) and stand inside the gate. Walk out and back: the steel gate slides open for you and the boom lifts with it (without a pass it stays shut). Then: the two hangars are open at the front (a truck, a workbench, shelves, oil drums); the three barracks are dormitories (8 bunk beds, lockers, a table); behind them the ARMOURY (weapon racks with rifles, a caged issue counter, ammo crates) and the COMMAND POST (map table, desks with screens, radio cabinets). Sandbags at the gate and a machine-gun nest at the east end of the parade ground."],
 	["army_base", "Map zone 2: Fort Halden, the army base behind the mountain", "You stand on the pass road at the gate of the army base (east of the prison, out of sight of the village), next to your car. The base is closed: fence all round with razor wire, the steel gate shut (only cars, soldiers and pass holders open it), a boom, a guard booth, sandbags. Look through the fence: barracks, two hangars, army trucks and jeeps, a helipad, four watchtowers (their searchlights sweep at night - F7 to speed up time). Guards and missions come later. Drive back over the pass to the farm."],
 	["slums", "Map zone 3: the slums north of the centre (Rosehill Park)", "Evening (19:00) in the yard in the middle of the shanty town: shacks of tin and planks, rubbish, fire barrels burning. North: the caravan park; east: the junkyard and container homes; west by the road: the Rosehill Shack, FOR SALE for €4,000 (the cheapest property; E on the door, buy it at the estate agent). A car drives round the loop road. Turn north from North Road at the barber's corner to get here."],
-	["city", "Map zone 7: the city + the highway", "You stand on the plaza between the village and the city next to your car. Drive into the city: a grid of avenues with office towers and skyscrapers, traffic lights at the 4 inner crossings, city traffic. Drive up a multi-storey car park (blue P; the ramp lane is at the right-hand side, entrance from the avenue). Back to the village over the highway: from the city's north-east corner north along the east side to Main Road. Phone map (Tab > Map) shows the city too. Rough layout: no shops or people in the city yet."],
+	["city", "Map zone 7: the city (map revision 105: row houses -> apartments -> one core block)", "You stand on the city's first avenue next to your car, Southgate's row houses behind you. Drive in: row-house blocks with corner shops first, then apartment blocks round the one tall core block in the middle, the city park with its pond (south-west), the car park (south-east). Traffic lights at the 4 inner crossings. Back to the village by any of three roads: the coast road (west), Market Street (x 66, straight north) or the highway (east)."],
+	["southgate", "Map revision 106: Market Street - from the village straight into the city", "You stand at Garden Row's new T on Market Street with a car. Walk or drive south: houses and corner shops on both sides, a zebra, Southgate's row houses (back to back with Southfield's gardens), then the city's row-house blocks and the apartments. The coast road (x -66) is the other new link, along the water. Look: is there still an empty or odd spot between village and city?"],
+	["eastside", "Map revision 107: Eastside - East Lane and the houses along the highway", "You stand on East Lane (x 126) with a car. The old empty strip east of the highway is a street now: semis and terraces, a corner shop + pocket park, ribbon houses facing the highway. East Lane runs from Rosehill's Estate Lane down to Garden Row, with a spur to Main Road: drive it as a round."],
+	["bayview", "Map revision 108: Bayview - the rich villa quarter by the water", "You stand on Bayview Lane at 17:00 with a car. Big villas behind high hedges: walk up to a gate - it slides open; cobbled driveways with expensive cars, pools behind the houses, tree-lined lanes (Bay Avenue), townhouses on the city side, a promenade + jetty on the water (west end). The lane loops back to the city by x -54 and the highway."],
 	["border_mountains", "Map zone 9: snowy mountains round the whole map", "You stand on the empty strip east of the village (where the highway will come) next to your car, facing the border mountains. Walk or drive east: no invisible wall, you get onto the grassy foot and then the slope is too steep. Look round: snowy peaks with pines on every side; at the sea the mountains rise out of the water. F10 (fly) to see it from above."],
 	["mountain_pass", "Point 49b: the mountain pass behind the farm to the prison", "You stand on Country Lane south of the farm next to your own car (full tank). Drive north past the barn: the road turns east, then climbs the mountain in hairpin bends (guardrails, rocks, pines; snow near the top). Over the top it winds down to the prison on the far side (turn round in front of the gate). A traffic car also drives the pass. From the village and the farm you can't see the prison: the mountain is in the way. The prison intro bus now really drives this road (scenario prison_intro, or F2 skips the ride)."],
 	["traffic_lights", "Point 63: traffic lights, fewer cars, overtaking", "13:00 on Main Road. Traffic lights at the 3 busy junctions (Main Road x Mill Lane, x Station Road, x Industrial Road): cars stop at red (and at amber when they can), the cross street goes on green. A broken-down car stands in the lane in front of you: cars behind it wait a moment, then overtake on the left when nothing comes the other way, and pull back in. Fewer cars on the streets (5)."],
@@ -668,8 +671,26 @@ static func run(world: Node, id: String) -> bool:
 			_kit(me, 300, [])
 			var veh: Vehicles = Vehicles.current
 			if veh:
-				veh.host_spawn("sedan", 4, Vector3(12, 0.2, 131.5), PI / 2.0, "", 1.0)
-			_place(me, Vector3(14, 0.3, 128), Vector3(14, 25, 260), dn, 13.0)
+				veh.host_spawn("sedan", 4, Vector3(12, 0.2, 141.2), PI / 2.0, "", 1.0)
+			_place(me, Vector3(16, 0.3, 139.2), Vector3(36, 20, 260), dn, 13.0)
+		"southgate":
+			_kit(me, 300, [])
+			var veh: Vehicles = Vehicles.current
+			if veh:
+				veh.host_spawn("sedan", 2, Vector3(68.0, 0.2, 100.0), PI, "", 1.0)
+			_place(me, Vector3(62.2, 0.3, 92.0), Vector3(66, 2, 180), dn, 11.0)
+		"eastside":
+			_kit(me, 300, [])
+			var veh: Vehicles = Vehicles.current
+			if veh:
+				veh.host_spawn("hatch", 5, Vector3(127.8, 0.2, -40.0), PI, "", 1.0)
+			_place(me, Vector3(121.8, 0.3, -46.0), Vector3(126, 2, 40), dn, 10.0)
+		"bayview":
+			_kit(me, 300, [])
+			var veh: Vehicles = Vehicles.current
+			if veh:
+				veh.host_spawn("sedan", 2, Vector3(30.0, 0.2, 397.8), -PI / 2.0, "", 1.0)
+			_place(me, Vector3(24.0, 0.3, 391.0), Vector3(30, 2, 372), dn, 17.0)
 		"border_mountains":
 			_kit(me, 200, [])
 			var veh: Vehicles = Vehicles.current

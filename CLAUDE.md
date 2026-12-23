@@ -406,6 +406,13 @@ Godot console exe:
   (`scripts/procgen/tower.gd`, prefabs/city/tower.tscn, material tower_glass), `ParkingGarage` (drivable ramps).
   Traffic: routes 6-8 from data/city/city.json (`Traffic.load_city()`, `city_first_route`, static `JUNCTIONS`/`LIGHTS` =
   `VILLAGE_JUNCTIONS`/`VILLAGE_LIGHTS` + city), `spawn_cars(n, city)`. Scenario city, self-test check city, shots C0-C3.
+- Map revision 104-108: `--map-dump` (headless, scripts/debug/map_review.gd -> screenshots/map_dump.json) +
+  `python tools/map_plan.py dump out.png --scale= --crop=x0,z0,x1,z1 --labels` = top-down without a window;
+  `--map-review` (window, bg_godot only) = aerial / oblique / eye-height shots. gen_world section "map revision"
+  (`rrng`): `house_block`, `corner_shop`, `city_park`, Southgate, coast road x -66 + Market Street x 66, Eastside (East
+  Lane x 126, `east_row`), Bayview (land to z 440, `big_villa`, Bayview Lane z 396, Bay Avenue x 6). SlidingGate `lazy`
+  (checks only with a player / camera within 50 m), DisplayCar `price_card` / `paint`. Scenarios city, southgate,
+  eastside, bayview. docs/map_review.md, map_before_top.png, map_plan.png, map_after_top.png.
 - Rosehill Estate (point 80): in gen_world "new neighbourhoods" (`erng`), on the old junkyard (x 0..101, z -130..-62):
   Estate Lane z -84, x 18/54 inner loop, x 66 + Orchard Lane x 90 north end; `lamps_x(..., skip=junction xs)`.
   Scenario estate, shot H4.

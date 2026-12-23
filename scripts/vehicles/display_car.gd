@@ -9,6 +9,10 @@ extends StaticBody3D
 		model_id = v
 		_queue_rebuild()
 
+## Map revision 108: parked cars in Bayview's driveways - no price card, own paint (index into ProcCar.PAINTS).
+@export var price_card: bool = true
+@export var paint: int = -1
+
 var _pending: bool = false
 
 
@@ -31,7 +35,8 @@ func _rebuild() -> void:
 	var kind: int = int(m["kind"])
 	var visual := Node3D.new()
 	add_child(visual)
-	ProcCar.build(visual, kind, ProcCar.PAINTS[int(CarCatalog.LOT_PAINT.get(model_id, 0))])
+	var pi: int = paint if paint >= 0 else int(CarCatalog.LOT_PAINT.get(model_id, 0))
+	ProcCar.build(visual, kind, ProcCar.PAINTS[clampi(pi, 0, ProcCar.PAINTS.size() - 1)])
 	var size: Vector3 = ProcCar.collision_size(kind)
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -39,6 +44,8 @@ func _rebuild() -> void:
 	shape.shape = box
 	shape.position.y = size.y / 2.0 + 0.1
 	add_child(shape)
+	if not price_card:
+		return
 	var card := Label3D.new()
 	card.text = "%s\n€%s" % [m["name"], CarCatalog.money(int(m["price"]))]
 	card.font_size = 56

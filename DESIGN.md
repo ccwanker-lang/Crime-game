@@ -623,9 +623,17 @@ Map revision (user 2026-12-23: "the city is too big and doesn't fit the villages
       zebra at z 120; Southgate: corner shops + row houses fronting z 138, back gardens + hedge against Southfield;
       houses along both new roads; CITYFUEL moved to the highway (113, 122); traffic: ring route (Garden Row ->
       highway -> city south avenue -> x -54 -> coast road) + Market Street loop; Southfield villa lot 58 gone).
-  107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks.
+  107. Eastside: ribbon houses along the highway (x 103..140), city east strip as semis / small blocks - DONE
+      (East Lane x 126 from Estate Lane's east end (90, -84) to Garden Row's end (102, 84), spur to Main Road's bend
+      (102, 0); semis + terraces both sides north of z 0, ribbon facing the highway south of it, corner shop + pocket
+      park (z -34..-15), a terrace at z 90; tree belt gone; traffic: east loop route, junctions (90,-84) (102,0)
+      (126,0). The city east strip stays 3-5 floor blocks. Scenario eastside).
   108. Bayview: the rich villa quarter by the water and the mountain foot (land to z 440, pools, gates, hedges,
-      driveways, expensive cars, tree-lined lanes).
+      driveways, expensive cars, tree-lined lanes) - DONE (land + GroundCity to z 440; three roads down from the last
+      avenue (x -54, Bay Avenue x 6 with a double tree row, x 102) to Bayview Lane z 396; 13 villas on 24-36 m lots:
+      high hedge, stone gate pillars + lamps, SlidingGate `lazy` on the cobbled driveway, a parked DisplayCar
+      (`price_card` off, own `paint`), classic hip-roof or modern flat-roof house, pool + deck, garden + verge trees;
+      townhouse rows facing the city; promenade + jetty on the water; traffic loop route. Scenario bayview).
   109. Re-review (top-down + eye height) and fix what still looks empty or odd; before / after shots in docs/.
 Session B, merged 2026-12-14 (parts 34-38, NOTES_feature-b.md, "city life" list) - DONE: guests in bakeries / snack
 bars / cafes / restaurants / bars (DinerLife; A's DinerSeat markers), CityWalker roles (shoppers with bags into A's
@@ -651,6 +659,23 @@ Session B, merged 2026-11-15 (parts 18-22, NOTES_feature-b.md) - DONE:
 Polish, later: animations for planting, watering, harvesting and packaging.
 
 ## Decisions
+- Map revision 107 (Eastside): one lane (East Lane x 126) instead of filling the strip with blocks - the strip is only
+  37 m wide, one street with houses on both sides fits it, and it becomes the third north-south road on the east
+  (Estate Lane -> Garden Row) plus a spur to Main Road, so the east side is a loop and no dead end. North of z 0 there
+  is no highway, so both rows face the lane; south of it the west row faces the highway (ribbon, the user's wish).
+  Houses vary: pairs of semis with a side path or terrace houses of 5.2-7 m. The 36 belt trees went (their random
+  draws are still taken, so the rest of the map keeps its look). The self-test's walk to the mountain foot now goes
+  along the pocket park's path (z -24.5), the only gap in the eastern row.
+- Map revision 108 (Bayview): the land moved from z 400 to z 440 (gen_border LAND + GroundCity) so the villas get
+  deep lots with the mountain foot behind the south row. Lots face the lane with a 3 m verge (trees) before the
+  hedge; the driveway gate is a SlidingGate with the new `lazy` flag: it only looks for walkers / cars while a
+  player or this peer's camera is within 50 m (16 gates must cost nothing far away; army / prison gates keep the old
+  behaviour because soldiers and guards walk through them unseen). Gate check times are spread at random.
+  Driveway cars are DisplayCars (static, world layer: the navmesh goes round them) with no price card and a paint
+  per villa - not PlayerCars, so they are never saved, stolen or driven. Modern villas use Tower style "apartment"
+  2-3 floors (flat roof, big windows); classic ones a hip-roof Building. Pools are boxes (water material, no
+  collision on the water itself). No property for sale here yet (a villa property needs an interior: later). The
+  border check's south sample moved from z 470 to z 510 (it now lay on the mountain foot next to the new land).
 - Map revision 106 (links): Market Street on x 66 instead of the planned x 30 - x 30 would cut through the Southfield
   square, x 66 IS the city's own x 66 street carried north, so village and city share one street. The coast road
   keeps to x -66 (the old South Street line) and curves into the city's corner (-54, 144). Southgate fills the plaza

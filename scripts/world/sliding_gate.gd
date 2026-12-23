@@ -35,6 +35,7 @@ var _t: float = 0.0
 
 func _ready() -> void:
 	_rebuild()
+	_t = randf() * CHECK_EVERY  # (spread the gates' checks over the frames)
 	if needs_army_pass and not Engine.is_editor_hint():
 		add_to_group(&"net_state")
 
@@ -118,8 +119,28 @@ func _physics_process(delta: float) -> void:
 		_apply()
 
 
+## Map revision 108 (16 villa gates in Bayview): nobody (no player, not this peer's camera) within WAKE m -> the gate
+## stays shut without looking at every NPC / car (they only ever drive past where someone can see it anyway).
+## Opt-in (`lazy`): the army / prison gates keep checking (soldiers and guards walk through them unseen).
+const WAKE: float = 50.0
+@export var lazy: bool = false
+
+
+func _anyone_close(at: Vector3) -> bool:
+	var w2: float = WAKE * WAKE
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam and cam.global_position.distance_squared_to(at) < w2:
+		return true
+	for n: Node in get_tree().get_nodes_in_group(&"players"):
+		if (n as Node3D).global_position.distance_squared_to(at) < w2:
+			return true
+	return false
+
+
 func someone_near() -> bool:
 	var at: Vector3 = global_position
+	if lazy and not _anyone_close(at):
+		return false
 	var r2: float = reach * reach
 	var groups: Array = GROUPS.duplicate()
 	for g: String in also_groups:
