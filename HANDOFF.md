@@ -143,7 +143,7 @@
   revision (map review tool --map-review, docs/map_review.md, new layout plan, smaller city, links, rich quarter) and
   the fixed "never disturb the user" rule (CLAUDE.md).
 
-## STAND 2026-12-23 einde sessie A (gebruiker stopt om te upgraden) - LEES DIT EERST
+## STAND 2026-12-23 sessie A, OUDERE STAND (achterhaald, zie de sectie hieronder)
 ### Klaar + gepusht
 - Map revision 104-108 DONE (review tool, kleinere stad, links + ring, Eastside, Bayview). 109 grotendeels: review op
   ooghoogte + schuin + lucht gedaan (docs/map_review.md part 2, docs/map_compare before/after, docs/map_after_top.png),
@@ -174,3 +174,32 @@
 ### Regels (kort)
 - Altijd via tools/bg_godot.py (check 'free' eerst; exit 3 = bezet -> wachtrij). Gebruiker speelt vaak CS2 / kijkt
   YouTube fullscreen: dan GEEN venster. Nooit B's Godot (--port=7778) killen.
+
+## STAND 2026-12-23 16:45 - gebruiker stopt, Unreal-vergelijking komt - LEES DIT EERST
+### Opdracht van de gebruiker (akkoord in principe met de kustplaats in een vallei, docs/map_analysis.md)
+De gebruiker test eerst Unreal Engine 5 en kiest daarna Godot of Unreal. Bouw de grote nieuwe kaart NIET. Alleen:
+1. Huizen-versnelling meten (als de gebruiker niet speelt): werkt hij -> commit + push op main, anders terugdraaien.
+2. De volledige test van de huidige kaart afronden + commit.
+3. Een proefstraat als F9-scenario "proefstraat" (bochtig, hoogteverschil, rivier/brug, strand, huizen, winkels, plein), zo
+   mooi mogelijk, om Godot met Unreal te vergelijken. Daarna WACHTEN op de keuze.
+### Waar het staat: geen van de drie is af
+Branch `wip-proefstraat` (gepusht, NIET in main) bevat punt 1 en 3:
+- Punt 1: building.gd + mesh_builder.gd (huis = Mesh / Detail / Shadow; uit met `--no-house-split`). Alleen headless geladen,
+  waar de splitsing uit staat: nooit gerenderd, FPS niet gemeten. Meten: aan / uit / aan, High, 1600x900, docks,city,village
+  (`--perf --perf-quick --quality=high --weather=dry`), alleen als `python tools/bg_godot.py --check` vrij is en geen andere
+  Godot draait; ook een screenshot van de huizen bekijken. Vorige cijfers: docks 74, city 75, village 75 (doel 90).
+- Punt 3: scripts/world/test_street.gd + 3 shaders (coast_water, falling_water, valley_terrain). Alleen geschreven: niet
+  geimporteerd, nooit gestart, reken op fouten. Nog te maken: scripts/debug/test_street_scenario.gd (nieuwe TestStreet onder
+  World, speler op de weg, lanes() als verkeersroutes, `_no_police`), rij + match in scenarios.gd (B werkt daaraan, zie
+  A.md (8) en B's nieuwe LIST-vorm met groepen), `--import`, headless scenario-check, screenshots, FPS, docs.
+### Punt 2: test van de huidige kaart (main, wel met de huizen-wijziging in de werkmap, headless dus zonder effect)
+- `--only=lamps,roads,ground,city`: ALL PASSED. Scenario city: OK. Netcheck: NIET gedraaid sinds de kaartrevisie.
+- Volledige test in 3 delen: elk afgekapt door mijn limiet van 1800 s, dus NIET volledig. 438 PASS, 2 FAIL:
+  - "Carlo's Cars: the dealer, 4 delivery spots, 9 cars on show" (self_test.gd:3463) - oorzaak niet onderzocht.
+  - "city life: ... 34 of 34 walkers on their way, 3 sitting, +8 cars" (zones_test.gd:159) - oorzaak niet onderzocht.
+  - Ook gezien: een Crow liep vast bij de haven rond (-177, -5.3, 105) (melding, geen FAIL).
+- Deel 1 stopte in doors (alles vanaf `player` t/m `rivals` moet nog), deel 2 in apartments (roads t/m meth moet nog),
+  deel 3 in builders (prison_life, army_day, rain_life moeten nog). Neem kleinere delen of een langere `--timeout`.
+### Unreal
+De gebruiker verwacht UE 5.9. Op 2026-12-23 16:45 stond er geen UE-map op C:, D: of E: (alleen de Epic Launcher draaide).
+Controleer dit eerst opnieuw; het spel naar Unreal overzetten is niet gevraagd.
