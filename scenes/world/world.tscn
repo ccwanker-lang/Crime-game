@@ -4466,18 +4466,15 @@ transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 72)
 
 [node name="HighwayLamp6" parent="City" instance=ExtResource("43_r")]
-transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 84)
-
-[node name="HighwayLamp7" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 96)
 
-[node name="HighwayLamp8" parent="City" instance=ExtResource("43_r")]
+[node name="HighwayLamp7" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 108)
 
-[node name="HighwayLamp9" parent="City" instance=ExtResource("43_r")]
+[node name="HighwayLamp8" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 120)
 
-[node name="HighwayLamp10" parent="City" instance=ExtResource("43_r")]
+[node name="HighwayLamp9" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 132)
 
 [node name="BlockPave1" type="StaticBody3D" parent="City"]
@@ -4556,7 +4553,7 @@ transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -12.20
 width = 18.9
 depth = 20
 floors_built = 2
-site_seed = 92
+site_seed = 91
 
 [node name="BlockPave3" type="StaticBody3D" parent="City"]
 script = ExtResource("30_r")
@@ -4663,7 +4660,7 @@ transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 49.084
 width = 16.3
 depth = 20
 floors_built = 3
-site_seed = 6
+site_seed = 5
 
 [node name="ParkingGarage1" parent="City" instance=ExtResource("79_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 84, 0, 294)
@@ -4754,7 +4751,7 @@ transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 124, 0
 width = 22.5
 depth = 23.9
 floors_built = 3
-site_seed = 16
+site_seed = 15
 
 [node name="GasStationCity" type="Node3D" parent="City"]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 113, 0, 122)
@@ -11997,28 +11994,19 @@ transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 122.05, 
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 129.95, 0.15, -18)
 
 [node name="NLamp38" parent="NavRegion" instance=ExtResource("43_r")]
-transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 122.05, 0.15, -6)
-
-[node name="NLamp39" parent="NavRegion" instance=ExtResource("43_r")]
-transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 129.95, 0.15, 6)
-
-[node name="NLamp40" parent="NavRegion" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 122.05, 0.15, 18)
 
-[node name="NLamp41" parent="NavRegion" instance=ExtResource("43_r")]
+[node name="NLamp39" parent="NavRegion" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 129.95, 0.15, 30)
 
-[node name="NLamp42" parent="NavRegion" instance=ExtResource("43_r")]
+[node name="NLamp40" parent="NavRegion" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 122.05, 0.15, 42)
 
-[node name="NLamp43" parent="NavRegion" instance=ExtResource("43_r")]
+[node name="NLamp41" parent="NavRegion" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 129.95, 0.15, 54)
 
-[node name="NLamp44" parent="NavRegion" instance=ExtResource("43_r")]
+[node name="NLamp42" parent="NavRegion" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 122.05, 0.15, 66)
-
-[node name="NLamp45" parent="NavRegion" instance=ExtResource("43_r")]
-transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 129.95, 0.15, 78)
 
 [node name="EastLaneSign" parent="NavRegion" instance=ExtResource("67_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 120.4, 0.15, -77)
@@ -12752,54 +12740,48 @@ transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -50.05
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -57.95, 0.15, 384)
 
 [node name="CityLamp30" parent="City" instance=ExtResource("43_r")]
-transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -50.05, 0.15, 396)
-
-[node name="CityLamp31" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 336)
 
-[node name="CityLamp32" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp31" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 348)
 
-[node name="CityLamp33" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp32" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 360)
 
-[node name="CityLamp34" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp33" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 372)
 
-[node name="CityLamp35" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp34" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 98.05, 0.15, 384)
 
-[node name="CityLamp36" parent="City" instance=ExtResource("43_r")]
-transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 105.95, 0.15, 396)
-
-[node name="CityLamp37" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp35" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -36, 0.15, 392.05)
 
-[node name="CityLamp38" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp36" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24, 0.15, 399.95)
 
-[node name="CityLamp39" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp37" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -12, 0.15, 392.05)
 
-[node name="CityLamp40" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp38" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.15, 399.95)
 
-[node name="CityLamp41" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp39" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 36, 0.15, 392.05)
 
-[node name="CityLamp42" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp40" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 48, 0.15, 399.95)
 
-[node name="CityLamp43" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp41" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 60, 0.15, 392.05)
 
-[node name="CityLamp44" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp42" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 72, 0.15, 399.95)
 
-[node name="CityLamp45" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp43" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 84, 0.15, 392.05)
 
-[node name="CityLamp46" parent="City" instance=ExtResource("43_r")]
+[node name="CityLamp44" parent="City" instance=ExtResource("43_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 96, 0.15, 399.95)
 
 [node name="BayAvenueSign" parent="City" instance=ExtResource("67_r")]
@@ -12891,7 +12873,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate1" type="Node3D" parent="City"]
+[node name="VillaGate1" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -44, 0, 387)
 width = 4.8
@@ -13006,7 +12988,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate2" type="Node3D" parent="City"]
+[node name="VillaGate2" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 0, 387)
 width = 4.8
@@ -13107,7 +13089,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate3" type="Node3D" parent="City"]
+[node name="VillaGate3" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 36, 0, 387)
 width = 4.8
@@ -13221,7 +13203,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate4" type="Node3D" parent="City"]
+[node name="VillaGate4" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 64, 0, 387)
 width = 4.8
@@ -13332,7 +13314,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate5" type="Node3D" parent="City"]
+[node name="VillaGate5" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 92, 0, 387)
 width = 4.8
@@ -13761,7 +13743,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate6" type="Node3D" parent="City"]
+[node name="VillaGate6" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -40, 0, 405)
 width = 4.8
@@ -13872,7 +13854,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate7" type="Node3D" parent="City"]
+[node name="VillaGate7" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -4, 0, 405)
 width = 4.8
@@ -13986,7 +13968,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate8" type="Node3D" parent="City"]
+[node name="VillaGate8" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 16, 0, 405)
 width = 4.8
@@ -14096,7 +14078,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate9" type="Node3D" parent="City"]
+[node name="VillaGate9" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(1, 0, -2.44929e-16, 0, 1, 0, 2.44929e-16, 0, 1, 44, 0, 405)
 width = 4.8
@@ -14211,7 +14193,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate10" type="Node3D" parent="City"]
+[node name="VillaGate10" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 92, 0, 405)
 width = 4.8
@@ -14317,7 +14299,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate11" type="Node3D" parent="City"]
+[node name="VillaGate11" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(3.06162e-16, 0, 1, 0, 1, 0, -1, 0, 3.06162e-16, 111, 0, 336)
 width = 4.8
@@ -14432,7 +14414,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate12" type="Node3D" parent="City"]
+[node name="VillaGate12" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 390)
 width = 4.8
@@ -14543,7 +14525,7 @@ size = Vector3(0.32, 0.3, 0.32)
 material_key = "lamp_glow"
 collision = false
 
-[node name="VillaAutoGate13" type="Node3D" parent="City"]
+[node name="VillaGate13" type="Node3D" parent="City"]
 script = ExtResource("85_r")
 transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, 111, 0, 432)
 width = 4.8
@@ -14738,13 +14720,13 @@ tint = Color(0.35, 0.27, 0.2, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 34, 0, 385)
 metadata/size = Vector2(212, 112)
 
-[node name="VillaGate1" type="Marker3D" parent="City"]
+[node name="VillaGuard1" type="Marker3D" parent="City"]
 transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, -40.1, 0.1, 388.2)
 
-[node name="VillaGate2" type="Marker3D" parent="City"]
+[node name="VillaGuard2" type="Marker3D" parent="City"]
 transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -36.1, 0.1, 403.8)
 
-[node name="VillaGate3" type="Marker3D" parent="City"]
+[node name="VillaGuard3" type="Marker3D" parent="City"]
 transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 109.8, 0.1, 339.9)
 
 [node name="VillaGarden1" type="Marker3D" parent="City"]
