@@ -117,6 +117,11 @@ const ROOM_COLORS: Array[Color] = [
 
 var _generated: Array[Node] = []
 var _mesh_instance: MeshInstance3D
+var _detail_instance: MeshInstance3D
+
+## The small trim (gutters, plinths, doorsteps, handles) is drawn up to here.
+const DETAIL_RANGE: float = 90.0
+
 var _pending: bool = false
 var _rng := RandomNumberGenerator.new()
 var _door_slots: Array[Dictionary] = []
@@ -177,14 +182,53 @@ func _rebuild() -> void:
 
 	_mesh_instance = MeshInstance3D.new()
 	_mesh_instance.name = "Mesh"
-	_mesh_instance.mesh = b.build()
+	# Point 109 (perf): in the game a house is three nodes: the shell, the small trim (gone beyond DETAIL_RANGE) and one
+	# merged shadow caster. In the editor it stays one mesh.
+	var split: bool = not Engine.is_editor_hint() and DisplayServer.get_name() != "headless" \
+			and not "--no-house-split" in OS.get_cmdline_user_args()  # (perf A/B)
+	var small: Array[StringName] = _detail_keys() if split else ([] as Array[StringName])
+	_mesh_instance.mesh = b.build([], small)
 	_add_generated(_mesh_instance)
+	_detail_instance = null
+	if split:
+		_split_nodes(b, small)
 	_apply_tints()
 
 	_build_collision(b)
 	_spawn_doors()
 	if enterable and furnish != "none":
 		_furnish()
+
+
+## Materials used only for small parts. Zinc also clads the dormers, metal the shop front: those stay in the shell.
+func _detail_keys() -> Array[StringName]:
+	var keys: Array[StringName] = [&"bluestone", &"door_paint", &"roof_red"]
+	if not dormer:
+		keys.append(&"zinc")
+	if ground_floor != "shop":
+		keys.append(&"metal_dark")
+	keys.erase(_wall_key)
+	keys.erase(StringName(roof_material))
+	return keys
+
+
+func _split_nodes(b: MeshBuilder, small: Array[StringName]) -> void:
+	var detail: ArrayMesh = b.build(small)
+	if detail.get_surface_count() > 0:
+		_detail_instance = MeshInstance3D.new()
+		_detail_instance.name = "Detail"
+		_detail_instance.mesh = detail
+		_detail_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_detail_instance.set_meta(&"lod_end", DETAIL_RANGE)  # WorldLod.set_range_scale follows the quality level
+		_detail_instance.visibility_range_end = DETAIL_RANGE * WorldLod.range_scale
+		_detail_instance.visibility_range_end_margin = 6.0
+		_add_generated(_detail_instance)
+	var caster := MeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.mesh = b.build_shadow([&"glass_clear"])
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_add_generated(caster)
+	_mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _add_generated(n: Node) -> void:
@@ -195,10 +239,13 @@ func _add_generated(n: Node) -> void:
 func _apply_tints() -> void:
 	if _mesh_instance == null or not is_instance_valid(_mesh_instance):
 		return
-	_mesh_instance.set_instance_shader_parameter(&"wall_tint", wall_tint)
-	_mesh_instance.set_instance_shader_parameter(&"roof_tint", roof_tint)
-	_mesh_instance.set_instance_shader_parameter(&"trim_tint", trim_color)
-	_mesh_instance.set_instance_shader_parameter(&"door_tint", door_color)
+	for mi: MeshInstance3D in [_mesh_instance, _detail_instance]:
+		if mi == null or not is_instance_valid(mi):
+			continue
+		mi.set_instance_shader_parameter(&"wall_tint", wall_tint)
+		mi.set_instance_shader_parameter(&"roof_tint", roof_tint)
+		mi.set_instance_shader_parameter(&"trim_tint", trim_color)
+		mi.set_instance_shader_parameter(&"door_tint", door_color)
 	for n: Node in _generated:
 		if n is NetDoor:
 			(n as NetDoor).set_color(door_color)

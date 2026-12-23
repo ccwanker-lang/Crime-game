@@ -37,10 +37,12 @@ func _st(key: StringName) -> SurfaceTool:
 	return _tools[key]
 
 
-## Builds the final mesh. Each material key becomes one surface.
-func build() -> ArrayMesh:
+## Builds the final mesh. Each material key becomes one surface. `only` = just these keys, `skip` = all but these.
+func build(only: Array[StringName] = [], skip: Array[StringName] = []) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for key: StringName in _tools:
+		if (not only.is_empty() and not key in only) or key in skip:
+			continue
 		var st: SurfaceTool = _tools[key]
 		var arrays: Array = st.commit_to_arrays()
 		if arrays[Mesh.ARRAY_VERTEX] == null or (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).is_empty():
@@ -48,6 +50,31 @@ func build() -> ArrayMesh:
 		st.generate_tangents()
 		st.commit(mesh)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, get_material(key))
+	return mesh
+
+
+## Every surface except `skip` as one position-only surface: a SHADOWS_ONLY stand-in that casts the same shadow in
+## one draw per cascade instead of one per material.
+func build_shadow(skip: Array[StringName] = []) -> ArrayMesh:
+	var points := PackedVector3Array()
+	for key: StringName in _tools:
+		if key in skip:
+			continue
+		var arrays: Array = (_tools[key] as SurfaceTool).commit_to_arrays()
+		if arrays[Mesh.ARRAY_VERTEX] == null:
+			continue
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		if arrays[Mesh.ARRAY_INDEX] == null or (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+			points.append_array(verts)
+		else:
+			for i: int in (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array):
+				points.append(verts[i])
+	var mesh := ArrayMesh.new()
+	if not points.is_empty():
+		var out: Array = []
+		out.resize(Mesh.ARRAY_MAX)
+		out[Mesh.ARRAY_VERTEX] = points
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
 	return mesh
 
 
